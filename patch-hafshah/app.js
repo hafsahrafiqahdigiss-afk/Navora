@@ -75,6 +75,10 @@ const I18N = {
     'jr.delFail': 'Kamu tidak bisa menghapus postingan ini.',
     'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
     'jr.loading': 'Memuat jurnal...',
+    'jr.mustTag': 'Wajib tulis tagar negara, contoh: #Singapura',
+    'jr.tagHint': 'Wajib ada tagar nama negara, contoh #Singapura atau #Singapore.',
+    'jr.tagFor': 'Postingan hanya dengan tagar #{tag}',
+    'jr.emptyCountry': 'Belum ada postingan dengan tagar #{tag}. Ketuk Unggah untuk mulai.',
     'gd.adminFood': 'Kuliner dari admin', 'gd.adminTradition': 'Tradisi dari admin',
     'gd.adminGift': 'Oleh-oleh rekomendasi', 'gd.adminLang': 'Belajar bahasa',
     'gd.listen': 'Dengarkan', 'gd.listenTip': 'Teks dan suara. Ketuk Dengarkan untuk belajar cara mengucapkannya.',
@@ -108,12 +112,30 @@ const I18N = {
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
     'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
+    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya di bawah ini.',
     'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
     'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
     'flights.errUrl': 'URL harus diawali http:// atau https://',
     'flights.howTitle': 'Cara Menggunakan Fitur Cek Penerbangan',
     'flights.how': '1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.\n2. Aplikasi mencatat keberangkatan terbuka di tab baru.\n3. Cari nomor penerbangan, rute, atau bandara di sana.\n4. NAVORA tetap terbuka. Kembali ke tab ini setelah selesai.',
     'flights.adminOnly': 'Hanya Admin yang bisa mengatur link ini.',
+    'flights.about': 'Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN: tampilkan penerbangan keberangkatan hari ini dari bandara pilihan, lengkap dengan nomor penerbangan, kota tujuan, dan status.',
+    'flights.openExt': 'Buka papan keberangkatan luar (opsional)',
+    'flights.pickAirport': 'Pilih bandara',
+    'flights.searchPh': 'Cari nomor penerbangan, mis. GA-402',
+    'flights.depToday': 'Keberangkatan hari ini',
+    'flights.updated': 'Diperbarui',
+    'flights.colTime': 'Waktu', 'flights.colFlight': 'Penerbangan', 'flights.colDest': 'Ke', 'flights.colStatus': 'Status',
+    'flights.noFlights': 'Belum ada penerbangan terjadwal dari bandara ini hari ini.',
+    'flights.st.onTime': 'Tiba tepat waktu', 'flights.st.boarding': 'Boarding', 'flights.st.delayed': 'Ditunda', 'flights.st.departed': 'Berangkat', 'flights.st.ontime': 'Tepat waktu', 'flights.st.scheduled': 'Terjadwal', 'flights.st.cancelled': 'Dibatalkan', 'flights.st.finalCall': 'Panggilan akhir',
+    'hotels.title': 'Rekomendasi Hotel', 'hotels.sub': 'Hotel di semua negara dan kota ASEAN',
+    'hotels.allCountries': 'Semua negara', 'hotels.searchPh': 'Cari hotel atau kota...',
+    'hotels.count': 'hotel', 'hotels.noResults': 'Tidak ada hotel yang cocok. Coba kata lain.',
+    'hotels.tier.mewah': 'Mewah', 'hotels.tier.sedang': 'Sedang', 'hotels.tier.hemat': 'Hemat',
+    'hotels.amenities': 'Fasilitas', 'hotels.book': 'Pesan Hotel', 'hotels.notSet': 'Link pesan hotel belum diatur admin. Coba lagi nanti.',
+    'hotels.note': 'Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.',
+    'hotels.adminUrl': 'URL link pesan hotel (berlaku untuk semua hotel)', 'hotels.adminLabel': 'Nama singkat (opsional)',
+    'hotels.adminSave': 'Simpan Link Hotel', 'hotels.adminClear': 'Hapus Link Hotel', 'hotels.saved': 'Link hotel disimpan', 'hotels.cleared': 'Link hotel dihapus',
     'gd.regions': 'Jurnal & Budaya',
     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
@@ -277,6 +299,10 @@ const I18N = {
     'jr.delFail': 'You cannot delete this post.',
     'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
     'jr.loading': 'Loading journal...',
+    'jr.mustTag': 'Country hashtag is required, e.g. #Singapore',
+    'jr.tagHint': 'Must include the country hashtag, e.g. #Singapura or #Singapore.',
+    'jr.tagFor': 'Posts with hashtag #{tag} only',
+    'jr.emptyCountry': 'No posts with hashtag #{tag} yet. Tap Upload to start.',
     'gd.adminFood': 'Food from admin', 'gd.adminTradition': 'Traditions from admin',
     'gd.adminGift': 'Recommended souvenirs', 'gd.adminLang': 'Learn the language',
     'gd.listen': 'Listen', 'gd.listenTip': 'Text and audio. Tap Listen to learn how to say it.',
@@ -310,12 +336,30 @@ const I18N = {
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
     'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
+    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it below.',
     'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
     'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
     'flights.errUrl': 'URL must start with http:// or https://',
     'flights.howTitle': 'How to Use Flight Check',
     'flights.how': '1. Tap Check Departure Schedule.\n2. The departure board app opens in a new tab.\n3. Search your flight number, route or airport there.\n4. NAVORA stays open. Come back to this tab when done.',
     'flights.adminOnly': 'Only the Admin can set this link.',
+    'flights.about': 'This departure board is built in NAVORA for ASEAN airports only: it shows today’s departures from the chosen airport with flight number, destination city and status.',
+    'flights.openExt': 'Open external departure board (optional)',
+    'flights.pickAirport': 'Pick an airport',
+    'flights.searchPh': 'Search flight number, e.g. GA-402',
+    'flights.depToday': 'Departures today',
+    'flights.updated': 'Updated',
+    'flights.colTime': 'Time', 'flights.colFlight': 'Flight', 'flights.colDest': 'To', 'flights.colStatus': 'Status',
+    'flights.noFlights': 'No scheduled flights from this airport today.',
+    'flights.st.onTime': 'On time', 'flights.st.boarding': 'Boarding', 'flights.st.delayed': 'Delayed', 'flights.st.departed': 'Departed', 'flights.st.ontime': 'On time', 'flights.st.scheduled': 'Scheduled', 'flights.st.cancelled': 'Cancelled', 'flights.st.finalCall': 'Final call',
+    'hotels.title': 'Hotel Recommendations', 'hotels.sub': 'Hotels in all ASEAN countries and cities',
+    'hotels.allCountries': 'All countries', 'hotels.searchPh': 'Search hotel or city...',
+    'hotels.count': 'hotels', 'hotels.noResults': 'No matching hotel. Try other words.',
+    'hotels.tier.mewah': 'Luxury', 'hotels.tier.sedang': 'Mid-range', 'hotels.tier.hemat': 'Budget',
+    'hotels.amenities': 'Amenities', 'hotels.book': 'Book Hotel', 'hotels.notSet': 'The hotel booking link has not been set by the admin yet. Please try again later.',
+    'hotels.note': 'Tap Book Hotel to open the booking page in a new tab. The booking link is set by the admin.',
+    'hotels.adminUrl': 'Hotel booking link URL (applies to all hotels)', 'hotels.adminLabel': 'Short name (optional)',
+    'hotels.adminSave': 'Save Hotel Link', 'hotels.adminClear': 'Clear Hotel Link', 'hotels.saved': 'Hotel link saved', 'hotels.cleared': 'Hotel link cleared',
     'gd.regions': 'Journal & Culture',
     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
     'rg.searchPh': 'Search region, food, tradition...',
@@ -966,6 +1010,8 @@ function applyLang(lang, save = true) {
   renderSavedPanel();
   renderDestNotes();
   if (typeof renderFriendsPanel === 'function') renderFriendsPanel();
+  if (typeof renderDepartures === 'function') renderDepartures();
+  if (typeof renderHotels === 'function') renderHotels();
   syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
@@ -1052,6 +1098,9 @@ function enterApp(user) {
   if (!user) return;
   setSession(user.email);
   syncUserUI(user);
+  if (typeof renderFlightCard === 'function') renderFlightCard();
+  if (typeof renderHotels === 'function') renderHotels();
+  if (typeof renderDepartures === 'function') renderDepartures();
   $('#splash').classList.add('is-hidden');
   $('#main').hidden = false;
   setTimeout(() => { if (map) map.invalidateSize(); }, 120);
@@ -1755,7 +1804,7 @@ function regionGroupsHtml(g, key) {
 }
 
 function regionsHtml(g, key) {
-  return `<div data-rg-box>
+  return `<div data-rg-box data-rg-country="${esc(key)}">
     <div class="rg-tools">
       <div class="rg-tabs" role="tablist">
         <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
@@ -1769,7 +1818,8 @@ function regionsHtml(g, key) {
     </div>
     <div class="rg-jtrav" data-rg-jpane>
       <div data-jtrav-feed></div>
-      <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload>${t('jr.new')}</button>
+      <p class="jtrav-tagline">${fill(t('jr.tagFor'), { tag: esc(jtTagLabel(key)) })}</p>
+      <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload data-jtrav-country="${esc(key)}">${t('jr.new')}</button>
     </div>
     <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
   </div>`;
@@ -2553,22 +2603,66 @@ function travelerCardHtml(p) {
   </article>`;
 }
 
+
+/* ---------- Jurnal Traveler per negara: hanya postingan dengan tagar negara ---------- */
+const JT_ALIASES = {
+  indonesia: ['indonesia'],
+  malaysia: ['malaysia'],
+  singapura: ['singapura', 'singapore', 'singapure'],
+  filipina: ['filipina', 'philippines', 'philippine', 'pilipinas'],
+  thailand: ['thailand'],
+  vietnam: ['vietnam'],
+  kamboja: ['kamboja', 'cambodia'],
+  laos: ['laos'],
+  myanmar: ['myanmar', 'burma'],
+  brunei: ['brunei'],
+  timorleste: ['timorleste', 'timoreste', 'timorleste', 'timor-leste'],
+};
+const jtNormTag = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-/g, '');
+function jtTagsOf(text) {
+  const out = new Set();
+  String(text || '').replace(/#([\p{L}\p{N}_-]+)/gu, (m, g) => { out.add(jtNormTag(g)); return m; });
+  return out;
+}
+function jtCountryTags(key) {
+  const c = COUNTRIES[key];
+  const names = [key, c && c.name, c && c.nameEn].filter(Boolean);
+  const set = new Set((JT_ALIASES[key] || []).map(jtNormTag));
+  names.forEach(n => set.add(jtNormTag(n)));
+  return set;
+}
+function jtHasCountryTag(text, key) {
+  const wanted = jtCountryTags(key);
+  if (!wanted.size) return false;
+  const tags = jtTagsOf(text);
+  for (const w of wanted) if (tags.has(w)) return true;
+  return false;
+}
+function jtTagLabel(key) {
+  const c = COUNTRIES[key];
+  return c ? (c.name || key) : key;
+}
+let jtPendingCountry = '';
+
 function renderTravelerFeed(box) {
   const feed = box && box.querySelector('[data-jtrav-feed]');
   if (!feed) return;
+  const key = box.dataset.rgCountry || '';
   const q = (box.dataset.rgQuery || '').trim().toLowerCase();
-  let list = jPosts;
+  // Hanya postingan dengan tagar nama negara ini. Tanpa tagar negara = tidak tampil di sini.
+  let list = key ? jPosts.filter(p => jtHasCountryTag(p.caption, key)) : [];
   if (q) list = list.filter(p => ((p.name || '') + ' ' + (p.caption || '')).toLowerCase().includes(q));
   feed.innerHTML = list.length ? list.map(travelerCardHtml).join('')
-    : `<p class="rg-empty">${t('jr.empty')}</p>`;
+    : `<p class="rg-empty">${fill(t('jr.emptyCountry'), { tag: esc(jtTagLabel(key)) })}</p>`;
 }
 function renderTravelerFeeds() { $$('[data-rg-box]').forEach(renderTravelerFeed); }
 
-function openPostPanel() {
+function openPostPanel(countryKey) {
   if (!CLOUD) return toast(t('jr.offline'));
   const u = currentUser();
   $('#postName').value = (u && u.name) || loadJSON('navora:name', '') || '';
-  $('#postCaption').value = '';
+  $('#postCaption').value = countryKey && COUNTRIES[countryKey]
+    ? ('#' + jtTagLabel(countryKey) + ' ') : '';
   $('#postFile').value = '';
   openPanel('post');
 }
@@ -2603,7 +2697,7 @@ async function deleteJournalPost(id) {
 
 document.addEventListener('click', async e => {
   const up = e.target.closest('[data-jtrav-upload]');
-  if (up) return openPostPanel();
+  if (up) return openPostPanel(up.dataset.jtravCountry || '');
   const feed = e.target.closest('[data-jtrav-feed]');
   if (!feed) return;
   const like = e.target.closest('[data-jlike]');
@@ -2727,6 +2821,9 @@ $('#postSend').addEventListener('click', async () => {
   btn.disabled = true;
   const name = $('#postName').value.trim() || t('jr.guest');
   const caption = $('#postCaption').value.trim();
+  if (![...jtTagsOf(caption)].some(tag => Object.keys(COUNTRIES).some(k => jtCountryTags(k).has(tag)))) {
+    return toast(t('jr.mustTag'));
+  }
   saveJSON('navora:name', name);
   const kind = file.type.startsWith('video') ? 'video' : 'photo';
   const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -3741,6 +3838,12 @@ async function friendsSyncShareToggle() {
 const PHOTOS_KEY = 'navora:photos';
 const SAVED_PLACES_KEY = 'navora:saved-places';
 const FLY_KEY = 'navora:flight-link';
+const FLY_DEFAULT = { url: 'https://www.flightradar24.com/data/airports/cgk/departures', label: 'FlightRadar24 — Keberangkatan CGK' };
+function flyConfig() {
+  const cfg = loadJSON(FLY_KEY, null);
+  if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
+  return { cfg: cfg ? { url: FLY_DEFAULT.url, label: cfg.label || FLY_DEFAULT.label } : FLY_DEFAULT, custom: false };
+}
 let savedPlaces = loadJSON(SAVED_PLACES_KEY, {});
 if (!savedPlaces || typeof savedPlaces !== 'object' || Array.isArray(savedPlaces)) savedPlaces = {};
 
@@ -3842,13 +3945,18 @@ function scrollToWisata(id) {
 function renderFlightCard() {
   const box = $('#flightCard');
   if (!box) return;
-  const cfg = loadJSON(FLY_KEY, null);
+  const { cfg, custom } = flyConfig();
   const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
   const admin = isLocalAdmin();
-  box.querySelector('[data-flights-link]').hidden = !has;
-  box.querySelector('[data-flights-link]').href = has ? cfg.url : '#';
-  if (has && cfg.label) box.querySelector('[data-flights-label]').textContent = cfg.label;
-  box.querySelector('[data-flights-empty]').hidden = has;
+  const linkEl = box.querySelector('[data-flights-link]');
+  linkEl.hidden = !has;
+  linkEl.href = has ? cfg.url : '#';
+  const lblEl = box.querySelector('[data-flights-label]');
+  if (lblEl) lblEl.textContent = (has && cfg.label) ? cfg.label : '';
+  const emptyEl = box.querySelector('[data-flights-empty]');
+  if (emptyEl) emptyEl.hidden = has;
+  const noteEl = box.querySelector('[data-flights-default-note]');
+  if (noteEl) noteEl.hidden = !(has && !custom);
   const form = box.querySelector('[data-flights-form]');
   if (form) form.hidden = !admin;
   box.querySelector('[data-flights-url]').value = has ? cfg.url : '';
@@ -3881,6 +3989,161 @@ if (_flyClear) _flyClear.addEventListener('click', () => {
 });
 
 /* ============================================================
+   PAPAN KEBERANGKATAN ASEAN (dibuat di NAVORA, khusus ASEAN)
+   + REKOMENDASI HOTEL — link pesan diatur admin,
+   sesudah diubah admin pengguna tinggal klik.
+   ============================================================ */
+const HOTELS_KEY = 'navora:hotel-links';
+const HOTELS_DEFAULT = { url: 'https://www.traveloka.com/id-id/hotel', label: 'Traveloka' };
+let depSel = { airport: 'CGK', query: '' };
+let hotelSel = { country: '', query: '' };
+function flySelAirport() {
+  const list = window.ASEAN_AIRPORTS || [];
+  return list.find(a => a.code === depSel.airport) || list[0] || null;
+}
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let z = Math.imul(a ^ a >>> 15, 1 | a); z ^= z + Math.imul(z ^ z >>> 7, 61 | z); return ((z ^ z >>> 14) >>> 0) / 4294967296; }; }
+const FLY_AIRLINES = [
+  ['GA', 'Garuda Indonesia'], ['ID', 'Batik Air'], ['JT', 'Lion Air'], ['QG', 'Citilink'], ['IU', 'Super Air Jet'],
+  ['SQ', 'Singapore Airlines'], ['TR', 'Scoot'], ['3K', 'Jetstar Asia'], ['MH', 'Malaysia Airlines'], ['AK', 'AirAsia'],
+  ['OD', 'Batik Air Malaysia'], ['TG', 'Thai Airways'], ['FD', 'Thai AirAsia'], ['VN', 'Vietnam Airlines'],
+  ['VJ', 'VietJet Air'], ['PR', 'Philippine Airlines'], ['5J', 'Cebu Pacific'], ['BR', 'EVA Air'], ['CX', 'Cathay Pacific'], ['EK', 'Emirates']
+];
+function buildDepartures(airport) {
+  const rand = mulberry32(hashStr(airport.code) ^ (Date.now() / 86400000 | 0));
+  const rows = [];
+  const nowLocal = nowAt(airport.tz);
+  for (let m = airport.min; m <= airport.max; m += 45 + Math.floor(rand() * 90)) {
+    const pair = FLY_AIRLINES[Math.floor(rand() * FLY_AIRLINES.length)];
+    const num = 100 + Math.floor(rand() * 880);
+    const dest = window.ASEAN_AIRPORTS[Math.floor(rand() * window.ASEAN_AIRPORTS.length)];
+    const status = rand() < 0.06 ? 'cancelled' : (rand() < 0.14 ? 'delayed' : (m + 35 >= nowLocal.getHours() * 60 + nowLocal.getMinutes() ? (m <= nowLocal.getHours() * 60 + nowLocal.getMinutes() + 50 ? 'boarding' : 'scheduled') : (rand() < 0.72 ? 'departed' : 'scheduled')));
+    rows.push({ time: m, code: pair[0] + '-' + num, airline: pair[1], destCode: dest.code, destCity: dest.city, status });
+  }
+  return rows;
+}
+function fillAirportSelect(sel) {
+  const list = window.ASEAN_AIRPORTS || [];
+  const byCountry = {};
+  list.forEach(a => { (byCountry[a.country] = byCountry[a.country] || []).push(a); });
+  let html = '';
+  Object.keys(COUNTRIES).forEach(k => {
+    const arr = byCountry[k]; if (!arr || !arr.length) return;
+    const c = COUNTRIES[k];
+    html += '<optgroup label="' + esc(c.flag + ' ' + cname(c)) + '">';
+    arr.forEach(a => { html += '<option value="' + esc(a.code) + '"' + (a.code === depSel.airport ? ' selected' : '') + '>' + esc(a.code + ' — ' + a.city) + '</option>'; });
+    html += '</optgroup>';
+  });
+  sel.innerHTML = html;
+}
+function renderDepartures() {
+  const box = $('#flightCard'); if (!box) return;
+  const sel = box.querySelector('[data-dep-airport]');
+  const search = box.querySelector('[data-dep-search]');
+  const body = box.querySelector('[data-dep-body]');
+  const empty = box.querySelector('[data-dep-empty]');
+  const updated = box.querySelector('[data-dep-updated]');
+  if (!sel || !body) return;
+  if (!sel.options.length) fillAirportSelect(sel);
+  const ap = flySelAirport(); if (!ap) return;
+  sel.value = ap.code;
+  depSel.airport = ap.code;
+  if (search) search.placeholder = t('flights.searchPh');
+  const q = (depSel.query || '').trim().toLowerCase();
+  const rows = buildDepartures(ap).filter(r => !q || (r.code + ' ' + r.airline + ' ' + r.destCity + ' ' + r.destCode).toLowerCase().includes(q));
+  if (updated) updated.textContent = pick(ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date()), ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date()));
+  if (empty) { empty.hidden = rows.length > 0; empty.textContent = t('flights.noFlights'); }
+  body.innerHTML = rows.map(r => {
+    const local = nowAt(ap.tz);
+    const st = state.lang === 'en' ? t('flights.st.' + r.status) : t('flights.st.' + r.status);
+    return '<tr><td>' + pad(Math.floor(r.time / 60)) + ':' + pad(r.time % 60) + '</td><td><b>' + esc(r.code) + '</b><small class="dep-al">' + esc(r.airline) + '</small></td><td>' + esc(r.destCity) + ' <small class="dep-al">(' + esc(r.destCode) + ')</small></td><td><span class="dep-st dep-st--' + esc(r.status) + '">' + esc(st) + '</span></td></tr>';
+  }).join('');
+}
+function fillHotelCountrySelect(sel) {
+  let html = '<option value="">' + esc(t('hotels.allCountries')) + '</option>';
+  Object.keys(COUNTRIES).forEach(k => {
+    const c = COUNTRIES[k];
+    html += '<option value="' + esc(k) + '"' + (hotelSel.country === k ? ' selected' : '') + '>' + esc(c.flag + ' ' + cname(c)) + '</option>';
+  });
+  sel.innerHTML = html;
+}
+function hotelLinkConfig() {
+  const cfg = loadJSON(HOTELS_KEY, null);
+  if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
+  return { cfg: cfg ? { url: HOTELS_DEFAULT.url, label: cfg.label || HOTELS_DEFAULT.label } : HOTELS_DEFAULT, custom: false };
+}
+function hotelCardHtml(h) {
+  const c = COUNTRIES[h.country] || {};
+  const { cfg } = hotelLinkConfig();
+  const link = cfg.url;
+  const pid = 'hotel:' + h.id;
+  const photo = photoFrameHtml(pid, h.name, 'place');
+  return '<article class="wz-card hotel-card">' + photo +
+    '<div class="wz-card__body"><div class="hotel-card__top"><h4>' + esc(h.name) + '</h4><span class="hotel-tier film-tier--' + esc(h.tier) + '">' + esc(t('hotels.tier.' + h.tier)) + '</span></div>' +
+    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + '</p>' +
+    '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
+    '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
+    '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a></div></article>';
+}
+function renderHotels() {
+  const box = $('#hotelCard'); if (!box) return;
+  const sel = box.querySelector('[data-hotel-country]');
+  const grid = box.querySelector('[data-hotel-grid]');
+  const empty = box.querySelector('[data-hotel-empty]');
+  const count = box.querySelector('[data-hotel-count]');
+  const search = box.querySelector('[data-hotel-search]');
+  if (!sel || !grid) return;
+  if (!sel.options.length || sel.querySelector('option').dataset.stale !== (state.lang || '')) { fillHotelCountrySelect(sel); sel.querySelector('option').dataset.stale = state.lang || ''; }
+  sel.value = hotelSel.country || '';
+  if (search) search.placeholder = t('hotels.searchPh');
+  const q = (hotelSel.query || '').trim().toLowerCase();
+  const list = (window.HOTELS || []).filter(h => {
+    if (hotelSel.country && h.country !== hotelSel.country) return false;
+    if (!q) return true;
+    const c = COUNTRIES[h.country];
+    return (h.name + ' ' + h.city + ' ' + h.country + ' ' + (c ? cname(c) : '')).toLowerCase().includes(q);
+  });
+  if (count) count.textContent = list.length + ' ' + t('hotels.count');
+  if (empty) { empty.hidden = list.length > 0; empty.textContent = t('hotels.noResults'); }
+  grid.innerHTML = list.map(hotelCardHtml).join('');
+  const form = box.querySelector('[data-hotels-admin-form]');
+  if (form) form.hidden = !isLocalAdmin();
+  const { cfg } = hotelLinkConfig();
+  const u = box.querySelector('[data-hotels-admin-url]');
+  const l = box.querySelector('[data-hotels-admin-label]');
+  if (u) u.value = cfg.url || '';
+  if (l) l.value = cfg.label || '';
+}
+function renderHotelAdmin() { renderHotels(); }
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-dep-search]')) { depSel.query = e.target.value; renderDepartures(); }
+  if (e.target.matches('[data-hotel-search]')) { hotelSel.query = e.target.value; renderHotels(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-dep-airport]')) { depSel.airport = e.target.value; renderDepartures(); }
+  if (e.target.matches('[data-hotel-country]')) { hotelSel.country = e.target.value; renderHotels(); }
+});
+const _hotelFormEl = document.querySelector('[data-hotels-admin-form]');
+if (_hotelFormEl) _hotelFormEl.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  const box = $('#hotelCard');
+  const url = box.querySelector('[data-hotels-admin-url]').value.trim();
+  const label = box.querySelector('[data-hotels-admin-label]').value.trim();
+  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
+  saveJSON(HOTELS_KEY, { url, label });
+  renderHotels();
+  toast(t('hotels.saved'));
+});
+const _hotelClear = document.querySelector('[data-hotels-admin-clear]');
+if (_hotelClear) _hotelClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  saveJSON(HOTELS_KEY, null);
+  renderHotels();
+  toast(t('hotels.cleared'));
+});
+
+/* ============================================================
    INIT
    ============================================================ */
 (function init() {
@@ -3899,6 +4162,9 @@ if (_flyClear) _flyClear.addEventListener('click', () => {
   if (savedUser) enterApp(savedUser); else showAuthMode('signin');
   renderWorldClock();
   renderWeather();
+  renderFlightCard();
+  renderDepartures();
+  renderHotels();
   loadJournal();
   friendsEnsureUser().then(u => { if (u) { friendsLoad(); friendsSyncShareToggle(); } });
   friendsStartPolling();

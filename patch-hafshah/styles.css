@@ -1249,3 +1249,44 @@ img{display:block}
 .app.dark .wz-card__fact{background:#16211f;color:#d8e6e2}
 .app.dark .flight-card{background:#1a2725;border-color:rgba(255,255,255,.08)}
 .app.dark .flight-how p{color:#9db8b4}
+
+/* ---------- papan keberangkatan ASEAN + hotel ---------- */
+.dep-controls{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 4px}
+.dep-select,.dep-search{width:100%;border:1px solid var(--line);background:var(--cream);border-radius:14px;padding:12px 14px;font-size:13px;outline:none;color:var(--ink)}
+.dep-select:focus,.dep-search:focus{border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(47,139,131,.12)}
+.dep-search{font-family:inherit}
+.dep-table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px}
+.dep-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:340px}
+.dep-table th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 12px;background:var(--cream);border-bottom:1px solid var(--line)}
+.dep-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dep-table tr:last-child td{border-bottom:none}
+.dep-al{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.dep-st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-deep)}
+.dep-st--boarding{background:#fdeeda;color:#8a5a12}
+.dep-st--delayed{background:#fde4e4;color:#8f1d1d}
+.dep-st--cancelled{background:#f3e8e8;color:#6b3a3a;text-decoration:line-through}
+.dep-st--departed{background:#d8efe6;color:#0d5c3a}
+.hotel-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+.hotel-card__top{display:flex;align-items:flex-start;gap:10px}
+.hotel-card__top h4{flex:1}
+.hotel-tier{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:var(--cream-2);color:var(--teal-deep)}
+.film-tier--mewah{background:#f6e8c8;color:#7a5b12}
+.film-tier--sedang{background:var(--teal-soft);color:var(--teal-deep)}
+.film-tier--hemat{background:#e6f0e8;color:#2c5f3a}
+@media(min-width:640px){.dep-controls{grid-template-columns:1fr 1fr}.hotel-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.hotel-grid{grid-template-columns:1fr 1fr 1fr}}
+.app.dark .dep-table{background:#1a2725}
+.app.dark .dep-table th{background:#223330;color:#9db8b4}
+.app.dark .dep-table td{border-bottom-color:rgba(255,255,255,.08)}
+.app.dark .dep-select,.app.dark .dep-search{background:#1c2b29;border-color:rgba(255,255,255,.1);color:#eae5db}
+.app.dark .dep-st{background:#243634;color:#8fd0c7}
+.app.dark .dep-st--boarding{background:#3a2d10;color:#f5c86e}
+.app.dark .dep-st--delayed{background:#3a1717;color:#f2a3a3}
+.app.dark .dep-st--cancelled{background:#2e2222;color:#c9a5a5}
+.app.dark .dep-st--departed{background:#143d2a;color:#7fd6a8}
+.app.dark .hotel-tier{background:#243634;color:#cfe0dc}
+.app.dark .film-tier--mewah{background:#3d2f0e;color:#f0d48a}
+.app.dark .film-tier--sedang{background:#1f3a37;color:#8fd0c7}
+.app.dark .film-tier--hemat{background:#1d3323;color:#9fd6ae}
+
+.jtrav-tagline{font-size:.82rem;opacity:.75;margin:.4rem 0 .5rem;text-align:center}
