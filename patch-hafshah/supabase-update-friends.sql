@@ -109,8 +109,8 @@ begin
   end if;
   pat := '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%';
   -- Email dicocokkan persis (tanpa beda huruf besar/kecil), diambil dari
-  -- auth.users supaya akun lama yang emailnya belum tercatat di profiles
-  -- tetap bisa ditemukan. Nama dicocokkan sebagian.
+  -- auth.users, auth.identities (email lama/berubah setelah daftar), dan
+  -- profiles supaya akun lama tetap bisa ditemukan. Nama dicocokkan sebagian.
   return query
   select
     u.id,
@@ -131,6 +131,15 @@ begin
       or coalesce(u.raw_user_meta_data ->> 'name', '') ilike pat
       or coalesce(u.raw_user_meta_data ->> 'display_name', '') ilike pat
       or lower(btrim(coalesce(u.email, p.email, ''))) = lower(term)
+      or exists (
+        select 1
+        from auth.identities i
+        where i.user_id = u.id
+          and (
+            lower(btrim(coalesce(i.identity_data ->> 'email', ''))) = lower(term)
+            or (i.provider = 'email' and lower(btrim(coalesce(i.provider_id, ''))) = lower(term))
+          )
+      )
     )
   order by 2 nulls last, 1
   limit 10;
