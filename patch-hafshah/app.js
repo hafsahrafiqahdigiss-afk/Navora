@@ -76,7 +76,7 @@ const I18N = {
     'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
     'jr.loading': 'Memuat jurnal...',
     'jr.mustTag': 'Wajib tulis tagar negara, contoh: #Singapura',
-    'jr.tagHint': 'Wajib ada tagar nama negara, contoh #Singapura atau #Singapore.',
+    'jr.tagHint': 'Wajib ada tagar negara, contoh #Indonesia. Postingan masuk ke Jurnal dan hanya ke Jurnal Traveler negara itu.',
     'jr.tagFor': 'Postingan hanya dengan tagar #{tag}',
     'jr.emptyCountry': 'Belum ada postingan dengan tagar #{tag}. Ketuk Unggah untuk mulai.',
     'gd.adminFood': 'Kuliner dari admin', 'gd.adminTradition': 'Tradisi dari admin',
@@ -107,6 +107,8 @@ const I18N = {
     'detail.plan': 'Rencanakan Perjalanan',
     'wz.tab': 'Tempat Wisata', 'wz.title': 'Tempat Wisata', 'wz.fact': 'Fakta Wisata',
     'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
+    'wz.locBtn': 'Lihat lokasi', 'wz.locTitle': 'Lokasi Rinci', 'wz.locCountry': 'Negara', 'wz.locArea': 'Kota / Wilayah', 'wz.locDesc': 'Keterangan lokasi',
+    'wz.locNote': 'Lokasi ditampilkan sebagai keterangan rinci, tanpa peta, karena peta tidak bisa diperbesar sampai titik tempat ini.',
     'wz.photoNone': 'Belum ada foto. Admin bisa memasangnya dengan Ganti Foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
     'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
@@ -223,6 +225,8 @@ const I18N = {
     'friends.needOnlineMsg': 'Hubungkan email aslimu dulu di bagian atas panel ini.',
     'friends.errFields': 'Email dan kata sandi wajib diisi.',
     'friends.errBad': 'Email atau kata sandi salah, atau email ini sudah dipakai akun lain.',
+    'friends.errConfirm': 'Akun online dibuat. Buka email untuk konfirmasi akun, lalu masuk lagi di panel ini supaya bisa mencari teman.',
+    'friends.errServer': 'Pencarian teman belum aktif di server. Jalankan file supabase-update-friends.sql di Supabase, lalu coba lagi.',
     'friends.errShort': 'Tulis minimal 2 huruf, atau email persis temanmu.',
     'friends.errLoad': 'Tidak bisa memuat teman. Periksa internet, lalu coba lagi.',
     'friends.errSend': 'Gagal mengirim. Coba lagi sebentar.',
@@ -300,7 +304,7 @@ const I18N = {
     'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
     'jr.loading': 'Loading journal...',
     'jr.mustTag': 'Country hashtag is required, e.g. #Singapore',
-    'jr.tagHint': 'Must include the country hashtag, e.g. #Singapura or #Singapore.',
+    'jr.tagHint': 'Must include a country hashtag, e.g. #Indonesia. The post goes to Journal and only to that country’s Traveler Journal.',
     'jr.tagFor': 'Posts with hashtag #{tag} only',
     'jr.emptyCountry': 'No posts with hashtag #{tag} yet. Tap Upload to start.',
     'gd.adminFood': 'Food from admin', 'gd.adminTradition': 'Traditions from admin',
@@ -331,6 +335,8 @@ const I18N = {
     'detail.plan': 'Plan a Trip',
     'wz.tab': 'Tourist Attractions', 'wz.title': 'Tourist Attractions', 'wz.fact': 'Attraction Fact',
     'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
+    'wz.locBtn': 'View location', 'wz.locTitle': 'Detailed Location', 'wz.locCountry': 'Country', 'wz.locArea': 'City / Area', 'wz.locDesc': 'Location details',
+    'wz.locNote': 'The location is shown as text, without a map, because the map cannot zoom to this place.',
     'wz.photoNone': 'No photo yet. The Admin can add one with Change Photo.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
     'wz.photoSaved': 'Photo saved', 'wz.photoRemoved': 'Photo removed', 'wz.photoErr': 'Photo could not be saved. Use a smaller photo.',
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
@@ -447,6 +453,8 @@ const I18N = {
     'friends.needOnlineMsg': 'Connect your real email first at the top of this panel.',
     'friends.errFields': 'Email and password are required.',
     'friends.errBad': 'Wrong email or password, or this email is used by another account.',
+    'friends.errConfirm': 'The online account is created. Open your email to confirm it, then sign in again in this panel to search for friends.',
+    'friends.errServer': 'Friend search is not active on the server yet. Run supabase-update-friends.sql in Supabase, then try again.',
     'friends.errShort': 'Type at least 2 letters, or your friend exact email.',
     'friends.errLoad': 'Could not load friends. Check your connection and try again.',
     'friends.errSend': 'Failed to send. Try again in a moment.',
@@ -2616,7 +2624,7 @@ const JT_ALIASES = {
   laos: ['laos'],
   myanmar: ['myanmar', 'burma'],
   brunei: ['brunei'],
-  timorleste: ['timorleste', 'timoreste', 'timorleste', 'timor-leste'],
+  timorleste: ['timorleste', 'timoreste', 'timor-leste'],
 };
 const jtNormTag = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-/g, '');
 function jtTagsOf(text) {
@@ -2660,9 +2668,10 @@ function renderTravelerFeeds() { $$('[data-rg-box]').forEach(renderTravelerFeed)
 function openPostPanel(countryKey) {
   if (!CLOUD) return toast(t('jr.offline'));
   const u = currentUser();
+  const key = countryKey && COUNTRIES[countryKey] ? countryKey : '';
+  jtPendingCountry = key;
   $('#postName').value = (u && u.name) || loadJSON('navora:name', '') || '';
-  $('#postCaption').value = countryKey && COUNTRIES[countryKey]
-    ? ('#' + jtTagLabel(countryKey) + ' ') : '';
+  $('#postCaption').value = key ? ('#' + jtTagLabel(key) + ' ') : '';
   $('#postFile').value = '';
   openPanel('post');
 }
@@ -2818,27 +2827,37 @@ $('#postSend').addEventListener('click', async () => {
   if (file.size > 50 * 1024 * 1024) return toast(t('jr.tooBig'));
   if (!sb) return toast(t('jr.offline'));
   const btn = $('#postSend');
-  btn.disabled = true;
+  const input = $('#postCaption');
+  // Unggah dari bagian Jurnal Traveler suatu negara: pastikan tagar negara asal selalu ada.
+  if (jtPendingCountry && COUNTRIES[jtPendingCountry] && !jtHasCountryTag(input.value, jtPendingCountry)) {
+    input.value = ('#' + jtTagLabel(jtPendingCountry) + ' ' + input.value.trim()).trim();
+  }
   const name = $('#postName').value.trim() || t('jr.guest');
-  const caption = $('#postCaption').value.trim();
+  const caption = input.value.trim();
+  // Unggah dari tab Jurnal utama: tagar negara wajib ada, supaya hanya masuk ke negara itu.
   if (![...jtTagsOf(caption)].some(tag => Object.keys(COUNTRIES).some(k => jtCountryTags(k).has(tag)))) {
     return toast(t('jr.mustTag'));
   }
-  saveJSON('navora:name', name);
-  const kind = file.type.startsWith('video') ? 'video' : 'photo';
-  const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-  toast(t('jr.uploading'));
-  const up = await sb.storage.from('journal').upload(path, file, { cacheControl: '31536000', upsert: false });
-  if (up.error) { btn.disabled = false; return toast(t('jr.failed')); }
-  const url = sb.storage.from('journal').getPublicUrl(path).data.publicUrl;
-  const ins = await sb.from('posts').insert({ name, kind, media_url: url, caption, owner_token: clientToken });
-  btn.disabled = false;
-  if (ins.error) return toast(t('jr.failed'));
-  closePanel('post');
-  toast(t('jr.posted'));
-  loadJournal();
-  renderFlightCard();
+  btn.disabled = true;
+  try {
+    saveJSON('navora:name', name);
+    const kind = file.type.startsWith('video') ? 'video' : 'photo';
+    const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    toast(t('jr.uploading'));
+    const up = await sb.storage.from('journal').upload(path, file, { cacheControl: '31536000', upsert: false });
+    if (up.error) return toast(t('jr.failed'));
+    const url = sb.storage.from('journal').getPublicUrl(path).data.publicUrl;
+    const ins = await sb.from('posts').insert({ name, kind, media_url: url, caption, owner_token: clientToken });
+    if (ins.error) return toast(t('jr.failed'));
+    jtPendingCountry = '';
+    closePanel('post');
+    toast(t('jr.posted'));
+    loadJournal();
+    renderFlightCard();
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 /* ---------- komentar ---------- */
@@ -3603,6 +3622,7 @@ async function friendsEnsureUser() {
   if (!sb) return null;
   const du = await sb.auth.getUser();
   if (du.data && du.data.user) { friendUid = du.data.user.id; return du.data.user; }
+  friendUid = null;
   return null;
 }
 async function friendsConnect(email, pass) {
@@ -3615,10 +3635,13 @@ async function friendsConnect(email, pass) {
     r = await sb.auth.signUp({ email, password: pass, options: { data: { name: nm } } });
     if (r.error) throw new Error(t('friends.errBad'));
     if (!r.data.user) throw new Error(t('friends.errBad'));
+    if (Array.isArray(r.data.user.identities) && r.data.user.identities.length === 0) throw new Error(t('friends.errBad'));
+    if (!r.data.session) throw new Error(t('friends.errConfirm'));
   }
   const du = await sb.auth.getUser();
   const user = (du.data && du.data.user) || r.data.user;
   if (!user) throw new Error(t('friends.errBad'));
+  if (!du.data || !du.data.user) throw new Error(t('friends.errConfirm'));
   try { localStorage.setItem('navora:friends-email', email); } catch {}
   friendUid = user.id;
   return user;
@@ -3633,7 +3656,7 @@ async function friendsLoad() {
     status.hidden = !connected;
     if (connected) status.textContent = fill(t('friends.connectedAs'), { n: me.email || '' });
   }
-  if (!connected) { renderFriendsPanel(); return; }
+  if (!connected) { friendUid = null; friendRows = []; friendNames = {}; renderFriendsPanel(); return; }
   friendsMsg('');
   const { data, error } = await sb.from('friendships').select('*');
   if (error) { friendsMsg(t('friends.errLoad')); return; }
@@ -3735,7 +3758,13 @@ async function friendsSearch(q) {
   if (q.length < 2) { friendsMsg(t('friends.errShort')); return; }
   friendsMsg('');
   const { data, error } = await sb.rpc('search_profiles', { q });
-  if (error) { friendsMsg(t('friends.errLoad')); return; }
+  if (error) {
+    const m = String(error.message || '');
+    if (error.code === 'PGRST202' || /search_profiles|Could not find the function/i.test(m)) friendsMsg(t('friends.errServer'));
+    else if (/permission denied|not authenticated|JWT|invalid claim/i.test(m)) friendsMsg(t('friends.needOnlineMsg'));
+    else friendsMsg(t('friends.errLoad'));
+    return;
+  }
   renderFriendsPanel(data || []);
 }
 async function friendsSetSharing(on) {
@@ -3921,9 +3950,35 @@ function wisataCardHtml(w, countryKey) {
       <p class="wz-card__city">${esc(w.city)}</p>
       <p class="wz-card__desc">${esc(w.desc)}</p>
       <p class="wz-card__fact"><b>${esc(t('wz.fact'))}:</b> ${esc(w.fact)}</p>
-      <button type="button" class="mini-btn wz-save ${saved ? 'is-saved' : ''}" data-wz-save="${esc(w.id)}">${esc(saved ? t('wz.unsave') : t('wz.save'))}</button>
+      <div class="wz-acts">
+        <button type="button" class="mini-btn wz-save ${saved ? 'is-saved' : ''}" data-wz-save="${esc(w.id)}">${esc(saved ? t('wz.unsave') : t('wz.save'))}</button>
+        <button type="button" class="mini-btn wz-loc" data-wz-loc="${esc(w.id)}">${esc(t('wz.locBtn'))}</button>
+      </div>
     </div>
   </article>`;
+}
+function openWisataLocation(id) {
+  const w = findWisata(id);
+  if (!w) return;
+  const c = COUNTRIES[w.country];
+  const body = $('#wzLocBody');
+  if (!body) return;
+  const title = $('#wzLocTitle');
+  if (title) title.textContent = t('wz.locTitle');
+  const pt = photoOf('wz:' + w.id);
+  const countryLabel = c ? (c.flag + ' ' + cname(c)) : w.country;
+  // Tanpa peta: data wisata hanya memuat kota/wilayah, bukan koordinat yang bisa di-zoom.
+  body.innerHTML = `
+    ${pt ? `<div class="wz-loc__photo"><img src="${esc(pt)}" alt="${esc(w.name)}" loading="lazy"></div>` : ''}
+    <h4 class="wz-loc__name">${esc(w.name)}</h4>
+    <dl class="wz-loc__list">
+      <div><dt>${esc(t('wz.locCountry'))}</dt><dd>${esc(countryLabel)}</dd></div>
+      <div><dt>${esc(t('wz.locArea'))}</dt><dd>${esc(w.city)}</dd></div>
+      <div><dt>${esc(t('wz.locDesc'))}</dt><dd>${esc(w.desc)}</dd></div>
+    </dl>
+    <p class="wz-loc__fact"><b>${esc(t('wz.fact'))}:</b> ${esc(w.fact)}</p>
+    <p class="wz-loc__note">${esc(t('wz.locNote'))}</p>`;
+  openPanel('wzLoc');
 }
 function renderDetailWisata(key) {
   const box = $('#detailWisata');
@@ -3965,9 +4020,15 @@ function renderFlightCard() {
 document.addEventListener('click', e => {
   const how = e.target.closest('[data-flights-how]');
   if (how) { toast(t('flights.how')); return; }
+  const wloc = e.target.closest('[data-wz-loc]');
+  if (wloc) { openWisataLocation(wloc.dataset.wzLoc); return; }
   const rem = e.target.closest('[data-wz-remove]');
   if (rem) { toggleSavedPlace(rem.dataset.wzRemove); }
 });
+const _wzLocClose = $('#wzLocClose');
+if (_wzLocClose) _wzLocClose.addEventListener('click', () => closePanel('wzLoc'));
+const _wzLocBackdrop = $('#wzLocBackdrop');
+if (_wzLocBackdrop) _wzLocBackdrop.addEventListener('click', () => closePanel('wzLoc'));
 const _flyFormEl = document.querySelector('[data-flights-form]');
 if (_flyFormEl) _flyFormEl.addEventListener('submit', e => {
   e.preventDefault();

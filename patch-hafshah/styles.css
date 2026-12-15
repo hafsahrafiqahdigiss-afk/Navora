@@ -1223,7 +1223,19 @@ img{display:block}
 .photo-frame__acts{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
 .photo-btn{border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(10,45,42,.25)}
 .photo-btn--ghost{background:rgba(255,255,255,.92);color:var(--ink)}
+.wz-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wz-save.is-saved{background:var(--teal);color:#fff;border-color:var(--teal)}
+.wz-loc{color:var(--teal-deep)}
+.wz-loc__photo{border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--cream)}
+.wz-loc__photo img{display:block;width:100%;height:170px;object-fit:cover}
+.wz-loc__name{font-size:16px;margin:0 0 8px}
+.wz-loc__list{display:grid;gap:8px;margin:0 0 10px}
+.wz-loc__list>div{background:var(--cream);border-radius:12px;padding:9px 11px}
+.wz-loc__list dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--teal-deep);margin:0 0 3px}
+.wz-loc__list dd{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}
+.wz-loc__fact{font-size:12.5px;line-height:1.55;background:var(--cream);border-radius:12px;padding:9px 11px;margin:0 0 8px}
+.wz-loc__fact b{color:var(--teal-deep)}
+.wz-loc__note{font-size:11.5px;line-height:1.5;color:var(--muted);margin:0 0 12px}
 .saved-places{display:grid;gap:12px;margin-top:12px}
 .saved-place-thumb{min-height:110px;background:var(--cream);border-radius:14px;overflow:hidden;display:block}
 .saved-place-thumb img{width:100%;height:130px;object-fit:cover;display:block}
@@ -1247,6 +1259,9 @@ img{display:block}
 .app.dark .photo-frame{background:#16211f;border-color:rgba(255,255,255,.08)}
 .app.dark .photo-frame__empty{color:#9db8b4}
 .app.dark .wz-card__fact{background:#16211f;color:#d8e6e2}
+.app.dark .wz-loc__photo,.app.dark .wz-loc__list>div,.app.dark .wz-loc__fact{background:#16211f;border-color:rgba(255,255,255,.08)}
+.app.dark .wz-loc__list dd{color:#d8e6e2}
+.app.dark .wz-loc__note{color:#9db8b4}
 .app.dark .flight-card{background:#1a2725;border-color:rgba(255,255,255,.08)}
 .app.dark .flight-how p{color:#9db8b4}
 

@@ -12,6 +12,8 @@ Isi folder:
 1. Buka Supabase → SQL Editor.
 2. Tempel isi `supabase-update-friends.sql`, lalu Run.
    SQL ini aman dijalankan ulang. SQL ini tidak menghapus data lama.
+   Jalankan ulang file ini setelah pembaruan agar pencarian teman lewat email
+   menemukan akun lama juga.
 3. Terapkan patch ke repo Hafshah:
    `git apply navora-friends-gps.patch`
    atau salin `app.js`, `index.html`, `styles.css` ke root repo.

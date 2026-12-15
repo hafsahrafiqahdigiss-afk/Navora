@@ -55,6 +55,29 @@ update public.profiles
 set display_name = left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50)
 where display_name is not null and display_name <> left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50);
 
+-- Akun lama yang belum punya baris profil atau emailnya kosong:
+-- buat lengkapi dari auth.users, supaya pencarian lewat email selalu menemukan akun.
+insert into public.profiles (id, email, display_name, is_admin)
+select
+  u.id,
+  u.email,
+  left(regexp_replace(coalesce(
+    nullif(btrim(u.raw_user_meta_data ->> 'name'), ''),
+    nullif(btrim(u.raw_user_meta_data ->> 'display_name'), ''),
+    'Teman'
+  ), '<[^>]*>', '', 'g'), 50),
+  false
+from auth.users u
+on conflict (id) do update
+  set email = excluded.email,
+      display_name = case
+        when public.profiles.display_name is null
+          or btrim(public.profiles.display_name) = ''
+          or public.profiles.display_name = 'Teman'
+        then excluded.display_name
+        else public.profiles.display_name
+      end;
+
 -- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
 alter table public.profiles enable row level security;
 
@@ -76,6 +99,7 @@ returns table (id uuid, display_name text)
 language plpgsql security definer set search_path = public as $$
 declare
   term text := btrim(coalesce(q, ''));
+  pat text;
 begin
   if auth.uid() is null then
     return;
@@ -83,15 +107,32 @@ begin
   if length(term) < 2 then
     return;
   end if;
+  pat := '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%';
+  -- Email dicocokkan persis (tanpa beda huruf besar/kecil), diambil dari
+  -- auth.users supaya akun lama yang emailnya belum tercatat di profiles
+  -- tetap bisa ditemukan. Nama dicocokkan sebagian.
   return query
-  select p.id, coalesce(p.display_name, 'Teman')
-  from public.profiles p
-  where p.id <> auth.uid()
+  select
+    u.id,
+    coalesce(
+      nullif(btrim(p.display_name), ''),
+      left(regexp_replace(coalesce(
+        nullif(btrim(u.raw_user_meta_data ->> 'name'), ''),
+        nullif(btrim(u.raw_user_meta_data ->> 'display_name'), ''),
+        'Teman'
+      ), '<[^>]*>', '', 'g'), 50),
+      'Teman'
+    ) as display_name
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where u.id <> auth.uid()
     and (
-      p.display_name ilike '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%'
-      or lower(p.email) = lower(term)
+      coalesce(p.display_name, '') ilike pat
+      or coalesce(u.raw_user_meta_data ->> 'name', '') ilike pat
+      or coalesce(u.raw_user_meta_data ->> 'display_name', '') ilike pat
+      or lower(btrim(coalesce(u.email, p.email, ''))) = lower(term)
     )
-  order by p.display_name nulls last, p.id
+  order by 2 nulls last, 1
   limit 10;
 end $$;
 
