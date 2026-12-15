@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=asean1">
+<link rel="stylesheet" href="styles.css?v=sync1">
 </head>
 <body>
 
@@ -190,145 +190,166 @@
         <button class="icon-btn" id="exploreFilter" aria-label="Filter"><svg><use href="#ic-layers"/></svg></button>
       </header>
 
-      <div class="exs" id="expSearch">
-        <div class="exs-box">
-          <svg><use href="#ic-search"/></svg>
-          <input id="expSearchInput" type="search" data-i18n-ph="exs.ph" placeholder="Cari budaya, wisata, kuliner, kota…" aria-label="Pencarian Eksplorasi" autocomplete="off">
-          <button type="button" class="exs-clear" id="expSearchClear" data-i18n="exs.clear" hidden>Bersihkan</button>
-        </div>
-        <div class="exs-chips" id="expSearchChips">
-          <button type="button" data-exs-chip="budaya" data-i18n="exs.chipBudaya">Budaya</button>
-          <button type="button" data-exs-chip="kuliner" data-i18n="exs.chipKuliner">Kuliner</button>
-          <button type="button" data-exs-chip="bahasa" data-i18n="exs.chipBahasa">Bahasa daerah</button>
-          <button type="button" data-exs-chip="oleh-oleh" data-i18n="exs.chipOleh">Oleh-oleh khas</button>
-          <button type="button" data-exs-chip="kuala lumpur">Kuala Lumpur</button>
-          <button type="button" data-exs-chip="bali">Bali</button>
-        </div>
-        <p class="exs-hint" data-i18n="exs.hint">Satu pencarian untuk semua negara: budaya, wisata, kuliner, bahasa, dan oleh-oleh.</p>
+      <div class="segmented exp-tabs" id="expTabs" role="tablist" aria-label="Fitur Eksplorasi">
+        <button type="button" class="is-active" data-etab="budaya" data-i18n="exp.tabCulture">Budaya</button>
+        <button type="button" data-etab="pesawat" data-i18n="exp.tabFlights">Pesawat</button>
+        <button type="button" data-etab="hotel" data-i18n="exp.tabHotels">Hotel</button>
+        <button type="button" data-etab="cuaca" data-i18n="exp.tabWeather">Cuaca</button>
       </div>
 
-      <div class="exs-results" id="expSearchResults" hidden>
-        <div class="section-head exs-results__head">
-          <h3 data-i18n="exs.results">Hasil pencarian</h3>
-          <span class="muted" id="expSearchCount"></span>
-        </div>
-        <div class="exs-grid" id="expSearchGrid"></div>
-        <p class="exs-empty" id="expSearchEmpty" hidden></p>
-      </div>
+      <!-- ===== Panel 1: Budaya & Wisata ===== -->
+      <div class="exp-panel is-active" data-epanel="budaya">
 
-      <div class="feature-card" id="featureCard" role="button" tabindex="0">
-        <img id="featureImg" src="img/hero.jpg" alt="Bangkok, Thailand">
-        <div class="feature-card__shade"></div>
-        <div class="feature-card__body">
-          <span class="pill pill--light" data-i18n="feature.pill">Populer minggu ini</span>
-          <h3 id="featureTitle">Bangkok, Thailand</h3>
-          <p class="feature__meta"><span id="featureDesc">Nagara Seribu Pagoda</span><em id="featureWeather">32°C · --:--</em></p>
-          <div class="feature-dots" id="featureDots"></div>
+        <div class="exs" id="expSearch">
+          <div class="exs-box">
+            <svg><use href="#ic-search"/></svg>
+            <input id="expSearchInput" type="search" data-i18n-ph="exs.ph" placeholder="Cari budaya, wisata, kuliner, kota…" aria-label="Pencarian Eksplorasi" autocomplete="off">
+            <button type="button" class="exs-clear" id="expSearchClear" data-i18n="exs.clear" hidden>Bersihkan</button>
+          </div>
+          <div class="exs-chips" id="expSearchChips">
+            <button type="button" data-exs-chip="budaya" data-i18n="exs.chipBudaya">Budaya</button>
+            <button type="button" data-exs-chip="kuliner" data-i18n="exs.chipKuliner">Kuliner</button>
+            <button type="button" data-exs-chip="bahasa" data-i18n="exs.chipBahasa">Bahasa daerah</button>
+            <button type="button" data-exs-chip="oleh-oleh" data-i18n="exs.chipOleh">Oleh-oleh khas</button>
+            <button type="button" data-exs-chip="fakta menarik" data-i18n="exs.chipFakta">Fakta menarik</button>
+            <button type="button" data-exs-chip="mata uang" data-i18n="exs.chipCur">Mata uang</button>
+          </div>
+          <p class="exs-hint" data-i18n="exs.hint">Satu pencarian untuk semua negara: budaya, wisata, kuliner, bahasa, dan oleh-oleh.</p>
         </div>
-      </div>
-      <p class="swipe-hint" data-i18n="feature.hint">Geser atau tunggu, foto berganti ke negara lain.</p>
 
-      <div class="quick">
-        <button class="quick__card" id="openTranslator">
-          <span class="quick__ic"><svg><use href="#ic-lang"/></svg></span>
-          <b data-i18n="quick.translator">Penerjemah Offline</b>
-          <small data-i18n="quick.translatorSub">Indonesia ⇄ Inggris</small>
+        <div class="exs-results" id="expSearchResults" hidden>
+          <div class="section-head exs-results__head">
+            <h3 data-i18n="exs.results">Hasil pencarian</h3>
+            <span class="muted" id="expSearchCount"></span>
+          </div>
+          <div class="exs-grid" id="expSearchGrid"></div>
+          <p class="exs-empty" id="expSearchEmpty" hidden></p>
+        </div>
+
+        <div class="feature-card" id="featureCard" role="button" tabindex="0">
+          <img id="featureImg" src="img/hero.jpg" alt="Bangkok, Thailand">
+          <div class="feature-card__shade"></div>
+          <div class="feature-card__body">
+            <span class="pill pill--light" data-i18n="feature.pill">Populer minggu ini</span>
+            <h3 id="featureTitle">Bangkok, Thailand</h3>
+            <p class="feature__meta"><span id="featureDesc">Nagara Seribu Pagoda</span><em id="featureWeather">32°C · --:--</em></p>
+            <div class="feature-dots" id="featureDots"></div>
+          </div>
+        </div>
+        <p class="swipe-hint" data-i18n="feature.hint">Geser atau tunggu, foto berganti ke negara lain.</p>
+
+        <div class="quick">
+          <button class="quick__card" id="openTranslator">
+            <span class="quick__ic"><svg><use href="#ic-lang"/></svg></span>
+            <b data-i18n="quick.translator">Penerjemah Offline</b>
+            <small data-i18n="quick.translatorSub">Indonesia ⇄ Inggris</small>
+          </button>
+          <button class="quick__card" id="openWeather">
+            <span class="quick__ic quick__ic--orange"><svg><use href="#ic-sun"/></svg></span>
+            <b data-i18n="quick.weather">Cuaca</b>
+            <small id="quickWeatherSub">Bangkok 32°C, Cerah</small>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <h3 data-i18n="sync.title">Budaya Langsung</h3>
+          <span class="muted" data-i18n="sync.source">Sumber: Wikipedia · Wikidata · Wikimedia Commons</span>
+        </div>
+        <p class="exp-panel__hint" data-i18n="sync.hint">Ringkasan budaya, bahasa resmi, dan foto diambil dari Wikipedia, Wikidata, dan Wikimedia Commons.</p>
+        <div class="culture-sync" id="cultureSync"></div>
+
+        <div class="section-head">
+          <h3 data-i18n="saved.title">Destinasi Tersimpan</h3>
+          <span class="muted" id="savedCount">0 tersimpan</span>
+        </div>
+        <div class="saved-panel" id="savedPanel"></div>
+
+        <button class="guide-banner" id="openGuide">
+          <span class="guide-banner__ic"><svg><use href="#ic-book"/></svg></span>
+          <span class="guide-banner__txt">
+            <b data-i18n="gd.entry">Ensiklopedia ASEAN</b>
+            <small data-i18n="gd.entrySub">Fakta negara, provinsi, kuliner, budaya, dan mata uang</small>
+          </span>
+          <svg class="chev"><use href="#ic-right"/></svg>
         </button>
-        <button class="quick__card" id="openWeather">
-          <span class="quick__ic quick__ic--orange"><svg><use href="#ic-sun"/></svg></span>
-          <b data-i18n="quick.weather">Cuaca</b>
-          <small id="quickWeatherSub">Bangkok 32°C, Cerah</small>
-        </button>
-      </div>
 
-      <div class="flight-card" id="flightCard">
-        <div class="flight-card__head">
-          <span class="quick__ic"><svg><use href="#ic-compass"/></svg></span>
-          <div>
-            <b data-i18n="flights.title">Cek Keberangkatan Pesawat</b>
-            <small data-i18n="flights.open">Cek Jadwal Keberangkatan Pesawat</small>
-          </div>
-          <button type="button" class="icon-btn icon-btn--plain flight-help" data-flights-how aria-label="Cara menggunakan"><svg><use href="#ic-help"/></svg></button>
+        <div class="section-head">
+          <h3 data-i18n="exp.dest">Destinasi Pilihan</h3>
+          <span class="dest-head__right"><button class="friends-open-btn" type="button" data-open-friends><svg><use href="#ic-friends"/></svg><span data-i18n="friends.open">Cari Teman</span></button><span class="muted" id="destCount">11 negara</span></span>
         </div>
-        <a class="btn btn--soft2 flight-open" data-flights-link href="https://www.flightradar24.com/data/airports/cgk/departures" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="flights.openExt">Buka papan keberangkatan luar (opsional)</span><span data-flights-label></span></a>
-        <p class="flight-empty" data-flights-empty data-i18n="flights.notSet" hidden>Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.</p>
-        <p class="flight-empty" data-flights-default-note data-i18n="flights.defaultNote">Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN. Link di atas adalah tautan luar opsional; admin bisa mengganti atau menghapusnya.</p>
-        <div class="dep-controls">
-          <select class="dep-select" data-dep-airport aria-label="Pilih bandara"></select>
-          <input type="search" class="dep-search" data-dep-search placeholder="Cari nomor penerbangan, mis. GA-402" autocomplete="off" aria-label="Cari nomor penerbangan">
+        <div class="grid" id="destGrid"></div>
+
+        <div class="section-head">
+          <h3 data-i18n="exp.cities">Kota Populer</h3>
+          <span class="muted" data-i18n="exp.clear">Cuaca cerah</span>
         </div>
-        <p class="flight-empty" data-dep-updated></p>
-        <div class="dep-table-wrap"><table class="dep-table"><thead><tr><th data-i18n="flights.colTime">Waktu</th><th data-i18n="flights.colFlight">Penerbangan</th><th data-i18n="flights.colDest">Ke</th><th data-i18n="flights.colStatus">Status</th></tr></thead><tbody data-dep-body></tbody></table></div>
-        <p class="flight-empty" data-dep-empty hidden></p>
-        <form class="flight-admin" data-flights-form hidden>
-          <label class="field"><small data-i18n="flights.url">URL situs/aplikasi cek penerbangan</small><input type="url" data-flights-url placeholder="https://contoh.com/jadwal" autocomplete="off"></label>
-          <label class="field"><small data-i18n="flights.label">Nama singkat (opsional)</small><input type="text" data-flights-name maxlength="60" placeholder="Contoh: Jadwal Bandara" autocomplete="off"></label>
-          <div class="flight-admin__acts">
-            <button class="btn btn--teal" type="submit" data-i18n="flights.save">Simpan Link</button>
-            <button class="btn btn--soft2" type="button" data-flights-clear data-i18n="flights.clear">Hapus Link</button>
-          </div>
-        </form>
-        <details class="flight-how"><summary data-i18n="flights.howTitle">Cara Menggunakan Fitur Cek Penerbangan</summary><p data-i18n="flights.how">1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.</p></details>
+        <div class="city-row" id="cityRow"></div>
       </div>
 
-      <div class="flight-card" id="hotelCard">
-        <div class="flight-card__head">
-          <span class="quick__ic"><svg><use href="#ic-pin"/></svg></span>
-          <div>
-            <b data-i18n="hotels.title">Rekomendasi Hotel</b>
-            <small data-i18n="hotels.sub">Hotel di semua negara dan kota ASEAN</small>
+      <!-- ===== Panel 2: Tiket Pesawat ===== -->
+      <div class="exp-panel" data-epanel="pesawat" hidden>
+        <p class="exp-panel__hint" data-i18n="flights.panelHint">Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya aktif; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.</p>
+        <div class="flight-card" id="flightCard">
+          <div class="flight-card__head">
+            <span class="quick__ic"><svg><use href="#ic-compass"/></svg></span>
+            <div>
+              <b data-i18n="flights.title">Cek Keberangkatan Pesawat</b>
+              <small data-i18n="flights.open">Cek Jadwal Keberangkatan Pesawat</small>
+            </div>
+            <button type="button" class="icon-btn icon-btn--plain flight-help" data-flights-how aria-label="Cara menggunakan"><svg><use href="#ic-help"/></svg></button>
           </div>
+          <a class="btn btn--soft2 flight-open" data-flights-link href="https://www.flightradar24.com/data/airports/cgk/departures" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="flights.openExt">Buka papan keberangkatan luar (opsional)</span><span data-flights-label></span></a>
+          <p class="flight-empty" data-flights-empty data-i18n="flights.notSet" hidden>Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.</p>
+          <p class="flight-empty" data-flights-default-note data-i18n="flights.defaultNote">Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN. Link di atas adalah tautan luar opsional; admin bisa mengganti atau menghapusnya dari panel admin.</p>
+          <div class="dep-controls">
+            <select class="dep-select" data-dep-airport aria-label="Pilih bandara"></select>
+            <input type="search" class="dep-search" data-dep-search placeholder="Cari nomor penerbangan, mis. GA-402" autocomplete="off" aria-label="Cari nomor penerbangan">
+          </div>
+          <p class="flight-empty" data-dep-updated></p>
+          <p class="flight-empty" data-dep-source></p>
+          <div class="dep-table-wrap"><table class="dep-table"><thead><tr><th data-i18n="flights.colTime">Waktu</th><th data-i18n="flights.colFlight">Penerbangan</th><th data-i18n="flights.colDest">Ke</th><th data-i18n="flights.colStatus">Status</th></tr></thead><tbody data-dep-body></tbody></table></div>
+          <p class="flight-empty" data-dep-empty hidden></p>
+          <details class="flight-how"><summary data-i18n="flights.howTitle">Cara Menggunakan Fitur Cek Penerbangan</summary><p data-i18n="flights.how">1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.</p></details>
         </div>
-        <div class="dep-controls">
-          <select class="dep-select" data-hotel-country aria-label="Pilih negara"></select>
-          <input type="search" class="dep-search" data-hotel-search placeholder="Cari hotel atau kota..." autocomplete="off" aria-label="Cari hotel atau kota">
-        </div>
-        <p class="flight-empty" data-hotel-count></p>
-        <div class="hotel-grid" data-hotel-grid></div>
-        <p class="flight-empty" data-hotel-empty hidden></p>
-        <p class="flight-empty" data-i18n="hotels.note">Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.</p>
-        <form class="flight-admin" data-hotels-admin-form hidden>
-          <label class="field"><small data-i18n="hotels.adminUrl">URL link pesan hotel (berlaku untuk semua hotel)</small><input type="url" data-hotels-admin-url placeholder="https://contoh.com/pesan-hotel" autocomplete="off"></label>
-          <label class="field"><small data-i18n="hotels.adminLabel">Nama singkat (opsional)</small><input type="text" data-hotels-admin-label maxlength="60" placeholder="Contoh: Traveloka" autocomplete="off"></label>
-          <div class="flight-admin__acts">
-            <button class="btn btn--teal" type="submit" data-i18n="hotels.adminSave">Simpan Link Hotel</button>
-            <button class="btn btn--soft2" type="button" data-hotels-admin-clear data-i18n="hotels.adminClear">Hapus Link Hotel</button>
+      </div>
+
+      <!-- ===== Panel 3: Hotel ===== -->
+      <div class="exp-panel" data-epanel="hotel" hidden>
+        <p class="exp-panel__hint" data-i18n="hotels.panelHint">Cari hotel di semua negara dan kota ASEAN, lalu tekan Pesan Hotel. Info dan link pesan hotel diatur admin.</p>
+        <div class="flight-card" id="hotelCard">
+          <div class="flight-card__head">
+            <span class="quick__ic"><svg><use href="#ic-pin"/></svg></span>
+            <div>
+              <b data-i18n="hotels.title">Rekomendasi Hotel</b>
+              <small data-i18n="hotels.sub">Hotel di semua negara dan kota ASEAN</small>
+            </div>
           </div>
-        </form>
+          <div class="dep-controls">
+            <select class="dep-select" data-hotel-country aria-label="Pilih negara"></select>
+            <input type="search" class="dep-search" data-hotel-search placeholder="Cari hotel atau kota..." autocomplete="off" aria-label="Cari hotel atau kota">
+          </div>
+          <p class="flight-empty" data-hotel-count></p>
+          <p class="flight-empty" id="hotelSyncNote" data-i18n="hotels.syncNote">Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.</p>
+          <div class="hotel-grid" data-hotel-grid></div>
+          <p class="flight-empty" data-hotel-empty hidden></p>
+          <p class="flight-empty" data-i18n="hotels.note">Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.</p>
+        </div>
       </div>
 
-      <div class="section-head">
-        <h3 data-i18n="wc.title">Waktu di ASEAN</h3>
-        <span class="muted" data-i18n="wc.note">Waktu setempat</span>
+      <!-- ===== Panel 4: Cuaca & Waktu ===== -->
+      <div class="exp-panel" data-epanel="cuaca" hidden>
+        <p class="exp-panel__hint" data-i18n="wx.aseanHint">Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.</p>
+        <div class="section-head">
+          <h3 data-i18n="wx.aseanTitle">Cuaca ASEAN Hari Ini</h3>
+          <span class="muted" data-i18n="wx.aseanSub">Data nyata</span>
+        </div>
+        <div class="wx-grid" id="aseanWeather"></div>
+        <div class="section-head">
+          <h3 data-i18n="wc.title">Waktu di ASEAN</h3>
+          <span class="muted" data-i18n="wc.note">Waktu setempat</span>
+        </div>
+        <div class="worldclock" id="worldClock"></div>
       </div>
-      <div class="worldclock" id="worldClock"></div>
-
-      <div class="section-head">
-        <h3 data-i18n="saved.title">Destinasi Tersimpan</h3>
-        <span class="muted" id="savedCount">0 tersimpan</span>
-      </div>
-      <div class="saved-panel" id="savedPanel"></div>
-
-      <button class="guide-banner" id="openGuide">
-        <span class="guide-banner__ic"><svg><use href="#ic-book"/></svg></span>
-        <span class="guide-banner__txt">
-          <b data-i18n="gd.entry">Ensiklopedia ASEAN</b>
-          <small data-i18n="gd.entrySub">Fakta negara, provinsi, kuliner, budaya, dan mata uang</small>
-        </span>
-        <svg class="chev"><use href="#ic-right"/></svg>
-      </button>
-
-      <div class="section-head">
-        <h3 data-i18n="exp.dest">Destinasi Pilihan</h3>
-        <span class="dest-head__right"><button class="friends-open-btn" type="button" data-open-friends><svg><use href="#ic-friends"/></svg><span data-i18n="friends.open">Cari Teman</span></button><span class="muted" id="destCount">11 negara</span></span>
-      </div>
-      <div class="grid" id="destGrid"></div>
-
-      <div class="section-head">
-        <h3 data-i18n="exp.cities">Kota Populer</h3>
-        <span class="muted" data-i18n="exp.clear">Cuaca cerah</span>
-      </div>
-      <div class="city-row" id="cityRow"></div>
     </section>
 
     <!-- ---------- JURNAL ---------- -->
@@ -564,6 +585,8 @@
           <div><svg><use href="#ic-download"/></svg><small data-i18n="w.rain">Hujan</small><strong id="wxRain">10%</strong></div>
           <div><svg><use href="#ic-location"/></svg><small data-i18n="w.humidity">Kelembapan</small><strong id="wxHum">70%</strong></div>
           <div><svg><use href="#ic-arrows"/></svg><small data-i18n="w.wind">Angin</small><strong id="wxWind">12 km/j</strong></div>
+          <div><svg><use href="#ic-sun"/></svg><small data-i18n="w.sunrise">Matahari terbit</small><strong id="wxSunrise">--:--</strong></div>
+          <div><svg><use href="#ic-moon"/></svg><small data-i18n="w.sunset">Matahari terbenam</small><strong id="wxSunset">--:--</strong></div>
         </div>
 
         <div class="segmented segmented--dark" id="weatherTabs">
@@ -631,6 +654,7 @@
           <button class="icon-btn icon-btn--plain" id="speakBtn" aria-label="Dengarkan"><svg><use href="#ic-speaker"/></svg></button>
         </div>
       </div>
+      <p class="trans-source" id="transSource"></p>
 
       <h3 class="phrase-head" data-i18n="tr.phrases">Frasa Populer untuk Traveler</h3>
       <div class="phrases" id="phrases"></div>
@@ -778,21 +802,108 @@
       </div>
     </div>
     <div class="adm__body">
-      <form class="adm-card" id="aLogin">
-        <h3>Masuk</h3>
-        <p class="adm-sub">Khusus pengelola NAVORA.</p>
-        <label class="field"><small>Email</small><input id="aEmail" type="email" autocomplete="username" placeholder="email@contoh.com"></label>
+      <form class="adm-card adm-login" id="aLogin">
+        <h3>Masuk Admin</h3>
+        <p class="adm-sub">Khusus pengelola NAVORA. Masuk dengan akun admin Hafsah (Admin 1) atau Icha (Admin 2), atau akun admin online.</p>
+        <label class="field"><small>Email / Username admin</small><input id="aEmail" type="text" autocomplete="username" placeholder="hafsah atau icha"></label>
         <label class="field"><small>Kata sandi</small><input id="aPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
         <button class="btn btn--teal" type="submit" id="aLoginBtn">Masuk</button>
         <p class="adm-msg" id="aMsg"></p>
       </form>
 
       <section id="aPanel" hidden>
-        <div class="segmented" id="aTabs">
-          <button class="is-active" data-atab="isi">Isi ASEAN</button>
-          <button data-atab="jurnal">Jurnal</button>
+        <div class="adm-tabs" id="aTabs" role="tablist" aria-label="Menu Admin">
+          <button type="button" class="is-active" data-atab="hotel">Hotel</button>
+          <button type="button" data-atab="pesawat">Penerbangan</button>
+          <button type="button" data-atab="foto">Foto Wisata &amp; Hotel</button>
+          <button type="button" data-atab="isi">Isi ASEAN</button>
+          <button type="button" data-atab="jurnal">Jurnal</button>
         </div>
-        <div id="aTabIsi">
+
+        <!-- ===== Admin: Hotel ===== -->
+        <div class="adm-pane" id="aTabHotel">
+          <form class="adm-card" id="aHotelLinkForm">
+            <h3>Link Pesan Hotel</h3>
+            <p class="adm-sub">Link ini dipakai tombol "Pesan Hotel" di semua hotel. Hanya admin yang bisa mengubahnya.</p>
+            <label class="field"><small>URL link pesan hotel (berlaku untuk semua hotel)</small><input type="url" id="aHotelUrl" placeholder="https://contoh.com/pesan-hotel" autocomplete="off"></label>
+            <label class="field"><small>Nama singkat (opsional)</small><input type="text" id="aHotelLabel" maxlength="60" placeholder="Contoh: Traveloka" autocomplete="off"></label>
+            <div class="adm-row">
+              <button class="btn btn--teal" type="submit">Simpan Link Hotel</button>
+              <button class="btn btn--soft2" type="button" id="aHotelLinkClear">Hapus Link Hotel</button>
+            </div>
+            <p class="adm-msg" id="aHotelLinkMsg"></p>
+          </form>
+
+          <div class="adm-card">
+            <div class="adm-card__head">
+              <div>
+                <h3>Info Hotel</h3>
+                <p class="adm-sub">Tambah, ubah, atau hapus hotel di semua negara ASEAN. Foto hotel diatur di tab Foto Wisata &amp; Hotel.</p>
+              </div>
+              <button class="btn btn--teal adm-btn-sm" type="button" id="aHotelAdd">+ Tambah Hotel</button>
+            </div>
+            <input type="search" class="adm-search" id="aHotelSearch" placeholder="Cari hotel, kota, atau negara..." autocomplete="off" aria-label="Cari hotel">
+            <form class="adm-inline-form" id="aHotelForm" hidden>
+              <h4 id="aHotelFormTitle">Edit Info Hotel</h4>
+              <div class="adm-cols">
+                <label class="field"><small>Nama hotel</small><input type="text" id="aHotelName" maxlength="80" autocomplete="off"></label>
+                <label class="field"><small>Kota / wilayah</small><input type="text" id="aHotelCity" maxlength="80" autocomplete="off"></label>
+                <label class="field"><small>Negara</small><select id="aHotelCountry"></select></label>
+                <label class="field"><small>Kelas hotel</small><select id="aHotelTier"></select></label>
+              </div>
+              <label class="field"><small>Deskripsi singkat</small><textarea id="aHotelDesc" rows="2" maxlength="300"></textarea></label>
+              <label class="field"><small>Fasilitas</small><input type="text" id="aHotelAmen" maxlength="160" autocomplete="off"></label>
+              <div class="adm-row">
+                <button class="btn btn--teal" type="submit">Simpan Info Hotel</button>
+                <button class="btn btn--soft2" type="button" id="aHotelCancel">Batal</button>
+              </div>
+            </form>
+            <p class="adm-sub" id="aHotelCount"></p>
+            <div class="adm-hotel-list" id="aHotelList"></div>
+          </div>
+        </div>
+
+        <!-- ===== Admin: Penerbangan ===== -->
+        <div class="adm-pane" id="aTabPesawat" hidden>
+          <form class="adm-card" id="aFlightForm">
+            <h3>Link Cek Penerbangan Luar (opsional)</h3>
+            <p class="adm-sub">Papan keberangkatan ASEAN di dalam aplikasi sudah otomatis memakai data nyata dan berganti tiap hari. Link ini hanya tombol tambahan ke situs luar.</p>
+            <label class="field"><small>URL situs/aplikasi cek penerbangan</small><input type="url" id="aFlightUrl" placeholder="https://contoh.com/jadwal" autocomplete="off"></label>
+            <label class="field"><small>Nama singkat (opsional)</small><input type="text" id="aFlightLabel" maxlength="60" placeholder="Contoh: FlightRadar24" autocomplete="off"></label>
+            <div class="adm-row">
+              <button class="btn btn--teal" type="submit">Simpan Link</button>
+              <button class="btn btn--soft2" type="button" id="aFlightClear">Hapus Link</button>
+            </div>
+            <p class="adm-msg" id="aFlightMsg"></p>
+          </form>
+          <div class="adm-card">
+            <h3>Papan Keberangkatan ASEAN</h3>
+            <p class="adm-sub">Papan ini dibuat otomatis oleh NAVORA. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya diisi di config.js, atau planedata.io bila kosong. Diperbarui tiap 60 detik. Bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.</p>
+          </div>
+        </div>
+
+        <!-- ===== Admin: Foto ===== -->
+        <div class="adm-pane" id="aTabFoto" hidden>
+          <div class="adm-card">
+            <h3>Ganti Foto Tempat Wisata &amp; Hotel</h3>
+            <p class="adm-sub">Hanya admin yang bisa mengganti atau menghapus foto. Pilih jenis, negara, lalu item. Foto yang diunggah otomatis diperkecil agar hemat penyimpanan.</p>
+            <div class="adm-cols">
+              <label class="field"><small>Jenis foto</small><select id="aFotoKind"><option value="wisata">Tempat Wisata</option><option value="hotel">Hotel</option><option value="country">Foto Negara</option></select></label>
+              <label class="field"><small>Negara</small><select id="aFotoCountry"></select></label>
+            </div>
+            <label class="field"><small>Pilih item</small><select id="aFotoItem"></select></label>
+            <div class="adm-foto-preview" id="aFotoPreview"></div>
+            <div class="adm-row">
+              <button class="btn btn--teal" type="button" id="aFotoPick">Ganti Foto</button>
+              <button class="btn btn--soft2" type="button" id="aFotoRemove">Hapus Foto</button>
+              <input type="file" id="aFotoFile" accept="image/*" hidden>
+            </div>
+            <p class="adm-msg" id="aFotoMsg"></p>
+          </div>
+        </div>
+
+        <!-- ===== Admin: Isi ASEAN ===== -->
+        <div class="adm-pane" id="aTabIsi" hidden>
           <form class="adm-card" id="aForm">
             <h3>Tambah isi ASEAN</h3>
             <p class="adm-sub">Kuliner, tradisi, oleh-oleh, dan bahasa. Untuk bahasa: tulis frasa lokal di Judul dan artinya di Keterangan. Tanpa unggah audio, aplikasi membacakannya otomatis.</p>
@@ -807,7 +918,9 @@
           </form>
           <div class="adm-list" id="aEntries"></div>
         </div>
-        <div id="aTabJurnal" hidden>
+
+        <!-- ===== Admin: Jurnal ===== -->
+        <div class="adm-pane" id="aTabJurnal" hidden>
           <p class="adm-sub adm-sub--pad">Hapus postingan jurnal milik siapa pun.</p>
           <div class="adm-list" id="aPostList"></div>
         </div>
@@ -820,7 +933,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js?v=filipina3-vietnam1"></script>
-<script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean1"></script>
-<script src="app.js?v=asean1-jtag1"></script>
+<script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
+<script src="sync-data.js?v=sync1"></script>
+<script src="app.js?v=sync1"></script>
 </body>
 </html>

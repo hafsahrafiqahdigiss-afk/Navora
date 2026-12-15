@@ -33,8 +33,13 @@ const I18N = {
     'exs.kuliner': 'Kuliner', 'exs.budaya': 'Budaya & Adat', 'exs.bahasa': 'Bahasa', 'exs.oleh': 'Oleh-oleh',
     'exs.detail': 'Lihat detail', 'exs.clear': 'Bersihkan',
     'exs.chipBudaya': 'Budaya', 'exs.chipKuliner': 'Kuliner', 'exs.chipBahasa': 'Bahasa daerah', 'exs.chipOleh': 'Oleh-oleh khas',
+    'exs.chipFakta': 'Fakta menarik', 'exs.chipCur': 'Mata uang',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
+    'exp.tabCulture': 'Budaya', 'exp.tabFlights': 'Pesawat', 'exp.tabHotels': 'Hotel', 'exp.tabWeather': 'Cuaca',
+    'flights.panelHint': 'Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata berganti otomatis tiap hari dan tiap 60 detik; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.',
+    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Pesan Hotel. Info dan link pesan hotel diatur admin.',
+    'wx.aseanTitle': 'Cuaca ASEAN Hari Ini', 'wx.aseanSub': 'Data nyata', 'wx.aseanHint': 'Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'Pantai putih, air biru, dan pulau-pulau kecil.',
     'feature.hint': 'Foto berganti sendiri ke negara lain. Ketuk titik untuk pilih.',
@@ -109,12 +114,12 @@ const I18N = {
     'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
     'wz.locBtn': 'Lihat lokasi', 'wz.locTitle': 'Lokasi Rinci', 'wz.locCountry': 'Negara', 'wz.locArea': 'Kota / Wilayah', 'wz.locDesc': 'Keterangan lokasi',
     'wz.locNote': 'Lokasi ditampilkan sebagai keterangan rinci, tanpa peta, karena peta tidak bisa diperbesar sampai titik tempat ini.',
-    'wz.photoNone': 'Belum ada foto. Admin bisa memasangnya dengan Ganti Foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
+    'wz.photoNone': 'Belum ada foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
     'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
     'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
-    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya di bawah ini.',
+    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya dari panel admin.',
     'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
     'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
     'flights.errUrl': 'URL harus diawali http:// atau https://',
@@ -122,6 +127,9 @@ const I18N = {
     'flights.how': '1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.\n2. Aplikasi mencatat keberangkatan terbuka di tab baru.\n3. Cari nomor penerbangan, rute, atau bandara di sana.\n4. NAVORA tetap terbuka. Kembali ke tab ini setelah selesai.',
     'flights.adminOnly': 'Hanya Admin yang bisa mengatur link ini.',
     'flights.about': 'Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN: tampilkan penerbangan keberangkatan hari ini dari bandara pilihan, lengkap dengan nomor penerbangan, kota tujuan, dan status.',
+    'flights.liveNote': 'Data nyata: keberangkatan hari ini dari {p}. Tabel berganti otomatis mengikuti jadwal nyata.',
+    'flights.genNote': 'Data nyata untuk bandara ini belum tersedia. Menampilkan jadwal perkiraan buatan NAVORA yang berganti tiap hari.',
+    'flights.loading': 'Memuat data keberangkatan nyata...',
     'flights.openExt': 'Buka papan keberangkatan luar (opsional)',
     'flights.pickAirport': 'Pilih bandara',
     'flights.searchPh': 'Cari nomor penerbangan, mis. GA-402',
@@ -138,6 +146,12 @@ const I18N = {
     'hotels.note': 'Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.',
     'hotels.adminUrl': 'URL link pesan hotel (berlaku untuk semua hotel)', 'hotels.adminLabel': 'Nama singkat (opsional)',
     'hotels.adminSave': 'Simpan Link Hotel', 'hotels.adminClear': 'Hapus Link Hotel', 'hotels.saved': 'Link hotel disimpan', 'hotels.cleared': 'Link hotel dihapus',
+    'hotels.addBtn': 'Tambah Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Hapus',
+    'hotels.editTitle': 'Edit Info Hotel (Admin)', 'hotels.addTitle': 'Tambah Hotel Baru (Admin)',
+    'hotels.fName': 'Nama hotel', 'hotels.fCity': 'Kota / wilayah', 'hotels.fCountry': 'Negara', 'hotels.fTier': 'Kelas hotel',
+    'hotels.fDesc': 'Deskripsi singkat', 'hotels.fAmen': 'Fasilitas', 'hotels.saveInfo': 'Simpan Info Hotel', 'hotels.cancel': 'Batal',
+    'hotels.errName': 'Nama hotel wajib diisi.', 'hotels.infoSaved': 'Info hotel disimpan', 'hotels.infoDeleted': 'Hotel dihapus',
+    'hotels.adminOnly': 'Hanya Admin yang bisa mengubah atau menambah info hotel.',
     'gd.regions': 'Jurnal & Budaya',
     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
@@ -157,7 +171,13 @@ const I18N = {
     'w.title': 'Cuaca', 'w.feels': 'Terasa', 'w.rain': 'Hujan', 'w.wind': 'Angin',
     'w.hourly': 'Per Jam', 'w.daily': 'Harian', 'w.weekly': 'Mingguan',
     'w.alert': 'Peringatan Bencana Alam', 'w.alertSub': 'Tidak ada peringatan aktif',
-    'w.source': 'Sumber: Open-Meteo (cuaca langsung)', 'w.updated': 'Diperbarui',
+    'w.source': 'Sumber: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Diperbarui', 'w.sunrise': 'Matahari terbit', 'w.sunset': 'Matahari terbenam',
+    'sync.title': 'Budaya Langsung', 'sync.hint': 'Ringkasan budaya, bahasa resmi, dan foto diambil dari Wikipedia, Wikidata, dan Wikimedia Commons.',
+    'sync.langs': 'Bahasa resmi', 'sync.currency': 'Mata uang', 'sync.read': 'Baca di Wikipedia',
+    'sync.source': 'Sumber: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Data budaya belum tersedia. Jalankan sinkronisasi dulu.',
+    'sync.updated': 'Sinkron', 'sync.photo': 'Foto: Wikimedia Commons',
+    'tr.online': 'Terjemahan online: Azure AI Translator', 'tr.offlineMode': 'Kamus offline (terjemahan online belum aktif).', 'tr.translating': 'Menerjemahkan…',
+    'hotels.syncNote': 'Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.',
     'wx.clear': 'Cerah', 'wx.cloudy': 'Berawan', 'wx.lightRain': 'Hujan ringan', 'wx.rain': 'Hujan',
     'wx.partly': 'Berawan sebagian', 'wx.drizzle': 'Gerimis', 'wx.storm': 'Hujan badai', 'wx.fog': 'Berkabut',
     'wx.offline': 'Cuaca langsung belum termuat. Memakai angka contoh.',
@@ -262,8 +282,13 @@ const I18N = {
     'exs.kuliner': 'Food', 'exs.budaya': 'Culture & Traditions', 'exs.bahasa': 'Language', 'exs.oleh': 'Souvenirs',
     'exs.detail': 'View details', 'exs.clear': 'Clear',
     'exs.chipBudaya': 'Culture', 'exs.chipKuliner': 'Food', 'exs.chipBahasa': 'Local languages', 'exs.chipOleh': 'Souvenirs',
+    'exs.chipFakta': 'Fun facts', 'exs.chipCur': 'Currency',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
+    'exp.tabCulture': 'Culture', 'exp.tabFlights': 'Flights', 'exp.tabHotels': 'Hotels', 'exp.tabWeather': 'Weather',
+    'flights.panelHint': "Pick an ASEAN airport to see today's departures. Real data updates by itself every day and every 60 seconds; airports not yet tracked use a clearly labelled estimated schedule.",
+    'hotels.panelHint': 'Find hotels across every ASEAN country and city, then tap Book Hotel. Hotel info and booking link are managed by the admin.',
+    'wx.aseanTitle': 'ASEAN Weather Today', 'wx.aseanSub': 'Live data', 'wx.aseanHint': 'Temperature, rain chance and local time for each country come straight from Open-Meteo. Tap a country to see the hourly and 7-day forecast.',
     'feature.pill': 'Popular this week', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'White beaches, blue water and small islands.',
     'feature.hint': 'The photo changes to another country. Tap a dot to pick one.',
@@ -338,12 +363,12 @@ const I18N = {
     'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
     'wz.locBtn': 'View location', 'wz.locTitle': 'Detailed Location', 'wz.locCountry': 'Country', 'wz.locArea': 'City / Area', 'wz.locDesc': 'Location details',
     'wz.locNote': 'The location is shown as text, without a map, because the map cannot zoom to this place.',
-    'wz.photoNone': 'No photo yet. The Admin can add one with Change Photo.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
+    'wz.photoNone': 'No photo yet.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
     'wz.photoSaved': 'Photo saved', 'wz.photoRemoved': 'Photo removed', 'wz.photoErr': 'Photo could not be saved. Use a smaller photo.',
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
     'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
-    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it below.',
+    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it from the admin panel.',
     'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
     'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
     'flights.errUrl': 'URL must start with http:// or https://',
@@ -351,6 +376,9 @@ const I18N = {
     'flights.how': '1. Tap Check Departure Schedule.\n2. The departure board app opens in a new tab.\n3. Search your flight number, route or airport there.\n4. NAVORA stays open. Come back to this tab when done.',
     'flights.adminOnly': 'Only the Admin can set this link.',
     'flights.about': 'This departure board is built in NAVORA for ASEAN airports only: it shows today’s departures from the chosen airport with flight number, destination city and status.',
+    'flights.liveNote': 'Real data: today’s departures from {p}. The table updates automatically with real schedules.',
+    'flights.genNote': 'Real data for this airport is not available yet. Showing a NAVORA estimated schedule that changes every day.',
+    'flights.loading': 'Loading real departure data...',
     'flights.openExt': 'Open external departure board (optional)',
     'flights.pickAirport': 'Pick an airport',
     'flights.searchPh': 'Search flight number, e.g. GA-402',
@@ -367,6 +395,12 @@ const I18N = {
     'hotels.note': 'Tap Book Hotel to open the booking page in a new tab. The booking link is set by the admin.',
     'hotels.adminUrl': 'Hotel booking link URL (applies to all hotels)', 'hotels.adminLabel': 'Short name (optional)',
     'hotels.adminSave': 'Save Hotel Link', 'hotels.adminClear': 'Clear Hotel Link', 'hotels.saved': 'Hotel link saved', 'hotels.cleared': 'Hotel link cleared',
+    'hotels.addBtn': 'Add Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Delete',
+    'hotels.editTitle': 'Edit Hotel Info (Admin)', 'hotels.addTitle': 'Add New Hotel (Admin)',
+    'hotels.fName': 'Hotel name', 'hotels.fCity': 'City / region', 'hotels.fCountry': 'Country', 'hotels.fTier': 'Hotel class',
+    'hotels.fDesc': 'Short description', 'hotels.fAmen': 'Amenities', 'hotels.saveInfo': 'Save Hotel Info', 'hotels.cancel': 'Cancel',
+    'hotels.errName': 'Hotel name is required.', 'hotels.infoSaved': 'Hotel info saved', 'hotels.infoDeleted': 'Hotel deleted',
+    'hotels.adminOnly': 'Only the Admin can change or add hotel info.',
     'gd.regions': 'Journal & Culture',
     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
     'rg.searchPh': 'Search region, food, tradition...',
@@ -386,7 +420,13 @@ const I18N = {
     'w.title': 'Weather', 'w.feels': 'Feels', 'w.rain': 'Rain', 'w.wind': 'Wind',
     'w.hourly': 'Hourly', 'w.daily': 'Daily', 'w.weekly': 'Weekly',
     'w.alert': 'Disaster Warning', 'w.alertSub': 'No active warnings',
-    'w.source': 'Source: Open-Meteo (live weather)', 'w.updated': 'Updated',
+    'w.source': 'Source: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Updated', 'w.sunrise': 'Sunrise', 'w.sunset': 'Sunset',
+    'sync.title': 'Live Culture', 'sync.hint': 'Culture highlights, official languages and photos come from Wikipedia, Wikidata and Wikimedia Commons.',
+    'sync.langs': 'Official languages', 'sync.currency': 'Currency', 'sync.read': 'Read on Wikipedia',
+    'sync.source': 'Source: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Culture data is not ready yet. Run the sync first.',
+    'sync.updated': 'Synced', 'sync.photo': 'Photo: Wikimedia Commons',
+    'tr.online': 'Online translation: Azure AI Translator', 'tr.offlineMode': 'Offline dictionary (online translation is not active yet).', 'tr.translating': 'Translating…',
+    'hotels.syncNote': 'Extra hotels come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Admin changes still take priority.',
     'wx.clear': 'Sunny', 'wx.cloudy': 'Cloudy', 'wx.lightRain': 'Light rain', 'wx.rain': 'Rain',
     'wx.partly': 'Partly cloudy', 'wx.drizzle': 'Drizzle', 'wx.storm': 'Thunderstorm', 'wx.fog': 'Foggy',
     'wx.offline': 'Live weather did not load. Showing sample numbers.',
@@ -471,6 +511,7 @@ const state = {
   lang: 'id',
   dark: false,
   tab: 'peta',
+  expTab: 'budaya',
   map: 'thailand',
   detail: null,
   weatherTab: 'jam',
@@ -500,7 +541,7 @@ const COUNTRIES = {
   },
   indonesia: {
     name: 'Indonesia', nameEn: 'Indonesia', native: 'Republic of Indonesia', flag: '🇮🇩',
-    temp: 31, city: 'Jakarta', popCity: 'Bali', tz: 7, pop: 277.5, popUnit: 'juta', area: 1904569,
+    temp: 31, city: 'Jakarta', popCity: 'Bali', tz: 8, pop: 277.5, popUnit: 'juta', area: 1904569,
     tag: 'Negeri Seribu Pulau', tagEn: 'Archipelago of Wonders', img: 'img/indonesia.jpg',
     about: 'Indonesia adalah negara kepulauan terbesar di dunia, dengan lebih dari 17.000 pulau, budaya yang beragam, dan pantai tropis yang memukau.',
     aboutEn: 'Indonesia is the largest archipelago in the world, with more than 17,000 islands, diverse cultures and stunning tropical beaches.',
@@ -602,6 +643,40 @@ const WX_POINTS = {
 };
 const LIVE = {};
 let liveAt = 0, liveLoading = false, liveFail = false;
+const SUN = {};
+
+/* Zona waktu IANA resmi tiap negara (tanpa DST di ASEAN).
+   Jam dihitung di perangkat pakai Intl.DateTimeFormat, jadi tidak perlu API tambahan. */
+const IANA_TZ = {
+  thailand: 'Asia/Bangkok', indonesia: 'Asia/Makassar', vietnam: 'Asia/Ho_Chi_Minh',
+  malaysia: 'Asia/Kuala_Lumpur', singapura: 'Asia/Singapore', filipina: 'Asia/Manila',
+  kamboja: 'Asia/Phnom_Penh', laos: 'Asia/Vientiane', myanmar: 'Asia/Yangon',
+  brunei: 'Asia/Brunei', timorleste: 'Asia/Dili',
+};
+function ianaOffset(key, date = new Date()) {
+  const tz = IANA_TZ[key];
+  if (!tz) return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    }).formatToParts(date);
+    const o = {};
+    parts.forEach(p => { if (p.type !== 'literal') o[p.type] = p.value; });
+    const asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+    const diff = asUTC - Math.floor(date.getTime() / 1000) * 1000;
+    return Math.round(diff / 900000) / 4;
+  } catch { return COUNTRIES[key] ? COUNTRIES[key].tz : 7; }
+}
+function fmtInZone(value, key, opts) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return '--:--';
+  try {
+    return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'id-ID', Object.assign({
+      timeZone: IANA_TZ[key] || 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false,
+    }, opts || {})).format(d);
+  } catch { return hhmm(d); }
+}
 
 const WX_CODE = [
   [[0], 'wx.clear', 'sun'],
@@ -619,12 +694,10 @@ function wxInfo(code) {
 }
 const wxOf = key => LIVE[key] || null;
 function tzOf(key) {
-  // Indonesia: jam selalu WIB (Jakarta, UTC+7) sesuai keterangan di widget.
-  // Suhu cuaca tetap dari titik Bali (WX_POINTS) — itu data terpisah.
-  if (key === 'indonesia') return 7;
+  // Jam mengikuti zona waktu asli lokasi yang ditampilkan (Open-Meteo) atau zona IANA negara.
   const w = LIVE[key];
   if (w && Number.isFinite(w.offset)) return w.offset;
-  return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
+  return ianaOffset(key);
 }
 function wxTemp(key) {
   const w = LIVE[key];
@@ -642,7 +715,7 @@ async function loadLiveWeather() {
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
     '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m' +
     '&hourly=temperature_2m,weather_code,precipitation_probability' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
     '&timezone=auto&forecast_days=7';
   try {
     const res = await fetch(url, { cache: 'no-store' });
@@ -667,6 +740,7 @@ async function loadLiveWeather() {
       const daily = (dd.time || []).map((time, j) => ({
         time, code: dd.weather_code[j],
         max: dd.temperature_2m_max[j], min: dd.temperature_2m_min[j],
+        rain: Number.isFinite((dd.precipitation_probability_max || [])[j]) ? dd.precipitation_probability_max[j] : 0,
       })).filter(d2 => Number.isFinite(d2.max));
       LIVE[k] = {
         offset: Number.isFinite(d.utc_offset_seconds) ? d.utc_offset_seconds / 3600 : COUNTRIES[k].tz,
@@ -676,6 +750,7 @@ async function loadLiveWeather() {
         wind: cur.wind_speed_10m,
         code: cur.weather_code,
         rain: Number.isFinite((h.precipitation_probability || [])[idx]) ? h.precipitation_probability[idx] : 0,
+        rainToday: Number.isFinite((dd.precipitation_probability_max || [])[0]) ? dd.precipitation_probability_max[0] : 0,
         hourly, daily,
       };
     });
@@ -695,6 +770,7 @@ function refreshWeatherViews() {
   renderWorldClock();
   renderWeather();
   renderSavedPanel();
+  if (typeof renderASEANWeather === 'function') renderASEANWeather();
   if (state.detail) fillDetail(state.detail);
   Object.entries(markers).forEach(([k, m]) => {
     if (m && m.setTooltipContent && COUNTRIES[k]) {
@@ -868,7 +944,7 @@ function tzLabel(tz) {
 
 const TZ_ZONES = {
   thailand: ['ICT', 'Indochina Time'],
-  indonesia: ['WIB', 'Waktu Indonesia Barat'], // utama: WIB; + WITA (UTC+8), WIT (UTC+9)
+  indonesia: ['WITA', 'Waktu Indonesia Tengah'], // titik cuaca di Bali (UTC+8); WIB UTC+7, WIT UTC+9
   vietnam: ['ICT', 'Indochina Time'],
   malaysia: ['MYT', 'Malaysia Time'],
   singapura: ['SGT', 'Singapore Time'],
@@ -912,6 +988,29 @@ function updateWorldClock() {
    ============================================================ */
 function weatherKey() { return COUNTRIES[state.weather] ? state.weather : 'thailand'; }
 
+/* Jam matahari terbit & terbenam dari Sunrise-Sunset.org (gratis, tanpa kunci). */
+function renderSunTimes(key) {
+  const s = SUN[key];
+  const a = $('#wxSunrise'), b = $('#wxSunset');
+  if (!s) { if (a) a.textContent = '--:--'; if (b) b.textContent = '--:--'; return; }
+  if (a) a.textContent = fmtInZone(s.sunrise, key);
+  if (b) b.textContent = fmtInZone(s.sunset, key);
+}
+function ensureSunTimes(key) {
+  const p = WX_POINTS[key];
+  if (!p) return;
+  const s = SUN[key];
+  if (s && Date.now() - s.at < 6 * 3600000) { renderSunTimes(key); return; }
+  fetch('https://api.sunrise-sunset.org/json?lat=' + p[0] + '&lng=' + p[1] + '&formatted=0')
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+    .then(d => {
+      if (!d || !d.results || !d.results.sunrise) return;
+      SUN[key] = { sunrise: d.results.sunrise, sunset: d.results.sunset, at: Date.now() };
+      if (key === weatherKey()) renderSunTimes(key);
+    })
+    .catch(() => { renderSunTimes(key); });
+}
+
 function renderWeather() {
   const c = COUNTRIES[weatherKey()];
   if (!c) return;
@@ -922,7 +1021,7 @@ function renderWeather() {
   $('#wxTemp').textContent = wxTemp(weatherKey()) + '°C';
   $('#wxDesc').textContent = wxDesc(weatherKey());
   $('#wxFeels').textContent = (w && Number.isFinite(w.feels) ? Math.round(w.feels) : c.temp + 3) + '°C';
-  $('#wxRain').textContent = (w ? Math.round(w.rain || 0) : (c.temp >= 32 ? 35 : 15)) + '%';
+  $('#wxRain').textContent = (w ? Math.round(w.rain || w.rainToday || 0) : (c.temp >= 32 ? 35 : 15)) + '%';
   $('#wxHum').textContent = (w && Number.isFinite(w.hum) ? Math.round(w.hum) : 62 + (c.temp % 12)) + '%';
   $('#wxWind').textContent = (w && Number.isFinite(w.wind) ? Math.round(w.wind) : 8 + (c.temp % 7)) + ' ' + pick('km/j', 'km/h');
   const heroSun = document.querySelector('.weather-hero__sun use');
@@ -930,6 +1029,8 @@ function renderWeather() {
   $('#wClock').textContent = hhmm(nowAt(tzOf(weatherKey())));
   $('#srcTime').textContent = hhmm(nowAt(tzOf(weatherKey())));
   renderHourly();
+  ensureSunTimes(weatherKey());
+  renderSunTimes(weatherKey());
 }
 
 function openWeather(key) {
@@ -1019,9 +1120,11 @@ function applyLang(lang, save = true) {
   renderWeather();
   renderSavedPanel();
   renderDestNotes();
+  if (typeof renderASEANWeather === 'function') renderASEANWeather();
   if (typeof renderFriendsPanel === 'function') renderFriendsPanel();
   if (typeof renderDepartures === 'function') renderDepartures();
   if (typeof renderHotels === 'function') renderHotels();
+  if (typeof renderSyncCulture === 'function') renderSyncCulture();
   syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
@@ -1067,6 +1170,33 @@ function authHash(s) {
   let h = 5381; const str = String(s);
   for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
   return 'h' + h.toString(36);
+}
+/* Dua akun admin bawaan: Admin 1 = Hafsah, Admin 2 = Icha.
+   Akun ini selalu ada di perangkat; pendaftar biasa selalu menjadi pengguna biasa. */
+const ADMIN_SEED = [
+  { name: 'Hafsah', email: 'hafsah', pass: 'Hafsah2026!', adminNo: 1 },
+  { name: 'Icha', email: 'icha', pass: 'Icha2026!', adminNo: 2 },
+];
+function ensureAdminAccounts() {
+  let users;
+  try { users = authUsers(); } catch { return; }
+  let changed = false;
+  ADMIN_SEED.forEach(a => {
+    const u = users.find(x => x && String(x.email || '').toLowerCase() === a.email);
+    if (!u) {
+      users.push({ name: a.name, email: a.email, pass: authHash(a.pass), at: Date.now(), role: 'admin', adminNo: a.adminNo });
+      changed = true;
+    } else if (String(u.role || '').toLowerCase() !== 'admin' || u.adminNo !== a.adminNo) {
+      u.role = 'admin'; u.adminNo = a.adminNo; changed = true;
+    }
+  });
+  // Hanya dua akun di atas yang menjadi admin; akun lain tetap pengguna biasa.
+  users.forEach(u => {
+    if (u && String(u.role || '').toLowerCase() === 'admin' && !ADMIN_SEED.some(a => a.email === String(u.email || '').toLowerCase())) {
+      u.role = 'user'; delete u.adminNo; changed = true;
+    }
+  });
+  if (changed) saveJSON(AUTH_USERS_KEY, users);
 }
 function authFind(email) {
   const e = String(email || '').trim().toLowerCase();
@@ -1133,7 +1263,7 @@ $('#signupForm').addEventListener('submit', e => {
   if (!name || !email || !pass) return authMsg('up', t('auth.errFields'));
   if (authFind(email)) { authMsg('up', t('auth.errDup')); return; }
   const users = authUsers();
-  users.push({ name, email, pass: authHash(pass), at: Date.now(), role: users.length === 0 ? 'admin' : 'user' });
+  users.push({ name, email, pass: authHash(pass), at: Date.now(), role: 'user' });
   saveJSON(AUTH_USERS_KEY, users);
   const user = authFind(email);
   enterApp(user);
@@ -1395,7 +1525,9 @@ const EXS_INTENT = {
   bahasa: 'bahasa', language: 'bahasa', oleh: 'oleh', souvenir: 'oleh',
   wisata: 'any', destinasi: 'any', destination: 'any', tempat: 'any', pantai: 'any', beach: 'any',
   gunung: 'any', mountain: 'any', alam: 'any', nature: 'any', sejarah: 'any', history: 'any',
-  kota: 'any', city: 'any', negara: 'any', country: 'any'
+  kota: 'any', city: 'any', negara: 'any', country: 'any',
+  fakta: 'fakta', menarik: 'fakta', fact: 'fakta', facts: 'fakta', fun: 'fakta', interesting: 'fakta',
+  mata: 'cur', uang: 'cur', currency: 'cur', currencies: 'cur', kurs: 'cur', money: 'cur'
 };
 let EXS_INDEX = null;
 function exsBuildIndex() {
@@ -1406,6 +1538,8 @@ function exsBuildIndex() {
     out.push({
       type: 'country', key, name: cname(c), group: '', city: c.city || '', img: c.img,
       kuliner: '', budaya: '', bahasa: g.lang || '', oleh: '',
+      fakta: [g.fact, g.cityFact, c.about].filter(Boolean).join(' '),
+      cur: g.cur ? [g.cur.name, g.cur.code, g.cur.sym, g.cur.note].filter(Boolean).join(' · ') : '',
       body: [c.about, g.fact, g.cityFact, g.lang, c.tag].filter(Boolean).join(' ')
     });
     (g.groups || []).forEach(gr => {
@@ -1418,7 +1552,7 @@ function exsBuildIndex() {
       } else {
         (gr.facts || []).forEach(f => out.push({
           type: 'fact', key, name: f[0] || '', group: gr.t || '', city: '', img: c.img,
-          kuliner: '', budaya: '', bahasa: '', oleh: '', body: f[1] || ''
+          kuliner: '', budaya: '', bahasa: '', oleh: '', fakta: f[1] || '', cur: '', body: f[1] || ''
         }));
       }
     });
@@ -1469,7 +1603,7 @@ function exsMark(text, tokens) {
 function exsCard(it, tokens) {
   const c = COUNTRIES[it.key] || {};
   const typeLabel = it.type === 'country' ? t('exs.country') : t('exs.region');
-  const fields = [['kuliner', t('exs.kuliner')], ['budaya', t('exs.budaya')], ['bahasa', t('exs.bahasa')], ['oleh', t('exs.oleh')]]
+  const fields = [['kuliner', t('exs.kuliner')], ['budaya', t('exs.budaya')], ['bahasa', t('exs.bahasa')], ['oleh', t('exs.oleh')], ['cur', t('gd.currency')]]
     .filter(([f]) => it[f])
     .map(([f, label]) => `<div class="exs-field"><small>${label}</small><p>${exsMark(it[f], tokens)}</p></div>`).join('');
   const snippet = it.type !== 'row' ? `<p class="exs-snippet">${exsMark(it.body, tokens)}</p>` : '';
@@ -3190,12 +3324,62 @@ function translate(text, from, to) {
   return { text: res, ok: true };
 }
 
-function runTranslate() {
+/* Terjemahan online memakai Azure AI Translator (paket gratis F0).
+   Kunci diatur di config.js. Bila kosong atau gagal, kamus offline tetap dipakai. */
+const AZURE_LANG = { id: 'id', en: 'en', th: 'th', vi: 'vi', ms: 'ms', fil: 'fil', km: 'km', lo: 'lo', my: 'my', pt: 'pt' };
+function azureConfigured() {
+  const c = window.NAVORA_CONFIG || {};
+  return !!(c.AZURE_TRANSLATOR_KEY && c.AZURE_TRANSLATOR_REGION);
+}
+async function translateAzure(text, from, to) {
+  const c = window.NAVORA_CONFIG || {};
+  const url = 'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=' +
+    encodeURIComponent(AZURE_LANG[from] || from) + '&to=' + encodeURIComponent(AZURE_LANG[to] || to);
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Ocp-Apim-Subscription-Key': c.AZURE_TRANSLATOR_KEY,
+      'Ocp-Apim-Subscription-Region': c.AZURE_TRANSLATOR_REGION,
+    },
+    body: JSON.stringify([{ Text: String(text || '') }]),
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  return (d && d[0] && d[0].translations && d[0].translations[0] && d[0].translations[0].text) || '';
+}
+let trSeq = 0;
+async function runTranslate() {
   const outEl = $('#transOutput');
-  const res = translate($('#transInput').value, state.transLang, state.transTo);
-  outEl.textContent = res.text || t('tr.notFound');
-  outEl.classList.toggle('is-muted', !res.text);
-  return res;
+  const srcEl = $('#transSource');
+  const text = $('#transInput').value;
+  const seq = ++trSeq;
+  const res = translate(text, state.transLang, state.transTo);
+  if (res.text) {
+    outEl.textContent = res.text;
+    outEl.classList.remove('is-muted');
+    if (srcEl) srcEl.textContent = t('tr.offline');
+    return res;
+  }
+  if (azureConfigured() && String(text || '').trim()) {
+    outEl.textContent = t('tr.translating');
+    outEl.classList.add('is-muted');
+    try {
+      const out = await translateAzure(text, state.transLang, state.transTo);
+      if (seq !== trSeq) return { text: out, ok: !!out };
+      if (out) {
+        outEl.textContent = out;
+        outEl.classList.remove('is-muted');
+        if (srcEl) srcEl.textContent = t('tr.online');
+        return { text: out, ok: true, online: true };
+      }
+    } catch (e) { /* jatuh ke kamus offline */ }
+    if (seq !== trSeq) return { text: '', ok: false };
+  }
+  outEl.textContent = t('tr.notFound');
+  outEl.classList.add('is-muted');
+  if (srcEl) srcEl.textContent = azureConfigured() ? t('tr.offlineMode') : t('tr.offline');
+  return { text: '', ok: false };
 }
 
 function renderTransTarget() {
@@ -3303,11 +3487,12 @@ $('#phrases').addEventListener('click', e => {
   $('#transInput').value = p.id;
   state.transLang = 'id';
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === 'id'));
-  const res = runTranslate();
-  if (res.text) {
-    const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
-    speakText(res.text, meta.speech, { missing: t('tr.voiceMissing') });
-  }
+  runTranslate().then(res => {
+    if (res && res.text) {
+      const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
+      speakText(res.text, meta.speech, { missing: t('tr.voiceMissing') });
+    }
+  });
   toast(t('toast.phraseDone'));
 });
 
@@ -3356,7 +3541,31 @@ function admShowLogin(text) {
   $('#aWho').textContent = '';
   admMsg(text || '');
 }
-
+function admSetTab(tab) {
+  $$('#aTabs button').forEach(x => x.classList.toggle('is-active', x.dataset.atab === tab));
+  const panes = { hotel: '#aTabHotel', pesawat: '#aTabPesawat', foto: '#aTabFoto', isi: '#aTabIsi', jurnal: '#aTabJurnal' };
+  Object.keys(panes).forEach(k => { const el = $(panes[k]); if (el) el.hidden = k !== tab; });
+  if (tab === 'hotel') { admRenderHotelLink(); admRenderHotelList(); }
+  if (tab === 'pesawat') admRenderFlightLink();
+  if (tab === 'foto') admRenderPhotos();
+  if (tab === 'isi') admLoadEntries();
+  if (tab === 'jurnal') admLoadPosts();
+}
+function admShowPanel(who) {
+  ensureAdminAccounts();
+  $('#aLogin').hidden = true;
+  $('#aPanel').hidden = false;
+  $('#aLogout').hidden = false;
+  $('#aWho').textContent = who || '';
+  jIsAdmin = true;
+  adminCheckPromise = Promise.resolve();
+  renderJournal();
+  renderTravelerFeeds();
+  admSetTab('hotel');
+}
+function admOpenLocal(user) {
+  admShowPanel((user.adminNo ? 'Admin ' + user.adminNo + ' · ' : '') + (user.name || user.email));
+}
 function admBind() {
   if (admBound) return;
   admBound = true;
@@ -3364,10 +3573,19 @@ function admBind() {
 
   $('#aLogin').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!sb) return admMsg('Penyimpanan online belum diatur.');
-    const email = $('#aEmail').value.trim();
+    ensureAdminAccounts();
+    const email = $('#aEmail').value.trim().toLowerCase();
     const password = $('#aPass').value;
-    if (!email || !password) return admMsg('Isi email dan kata sandi.');
+    if (!email || !password) return admMsg('Isi email/username dan kata sandi.');
+    const local = authFind(email);
+    if (local && String(local.role || '').toLowerCase() === 'admin') {
+      if (local.pass !== authHash(password)) return admMsg('Kata sandi admin salah.');
+      $('#aPass').value = '';
+      admMsg('');
+      admOpenLocal(local);
+      return;
+    }
+    if (!sb) return admMsg('Username atau kata sandi admin salah.');
     admMsg('Memeriksa...');
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) return admMsg('Gagal masuk: ' + error.message);
@@ -3378,17 +3596,15 @@ function admBind() {
 
   $('#aLogout').addEventListener('click', async () => {
     if (sb) await sb.auth.signOut();
+    jIsAdmin = false;
     admShowLogin('Kamu sudah keluar.');
   });
 
   $('#aClose').addEventListener('click', admClose);
 
   $$('#aTabs button').forEach(b => b.addEventListener('click', () => {
-    $$('#aTabs button').forEach(x => x.classList.remove('is-active'));
-    b.classList.add('is-active');
-    $('#aTabIsi').hidden = b.dataset.atab !== 'isi';
-    $('#aTabJurnal').hidden = b.dataset.atab !== 'jurnal';
-    if (b.dataset.atab === 'jurnal') admLoadPosts();
+    if (!isLocalAdmin()) return;
+    admSetTab(b.dataset.atab);
   }));
 
   $('#aForm').addEventListener('submit', admSaveEntry);
@@ -3410,18 +3626,7 @@ async function admOpenPanel() {
     await sb.auth.signOut();
     return admShowLogin('Akun ini bukan admin.');
   }
-  $('#aLogin').hidden = true;
-  $('#aPanel').hidden = false;
-  $('#aLogout').hidden = false;
-  $('#aWho').textContent = user.email || '';
-  $$('#aTabs button').forEach((x, i) => x.classList.toggle('is-active', i === 0));
-  $('#aTabIsi').hidden = false;
-  $('#aTabJurnal').hidden = true;
-  jIsAdmin = true;
-  adminCheckPromise = Promise.resolve();
-  renderJournal();
-  renderTravelerFeeds();
-  admLoadEntries();
+  admShowPanel(user.email || '');
 }
 
 async function admLoadEntries() {
@@ -3548,10 +3753,13 @@ async function admDeletePost(e) {
 
 async function openAdmin() {
   admBind();
+  ensureAdminAccounts();
   const adm = $('#adm');
   adm.hidden = false;
   requestAnimationFrame(() => adm.classList.add('is-open'));
-  if (!sb) return admShowLogin('Penyimpanan online belum diatur.');
+  const cu = currentUser();
+  if (cu && String(cu.role || '').toLowerCase() === 'admin') return admOpenLocal(cu);
+  if (!sb) return admShowLogin('');
   const { data } = await sb.auth.getSession();
   if (data.session) admOpenPanel(); else admShowLogin();
 }
@@ -3911,13 +4119,38 @@ function photosAll() {
 }
 function photoOf(id) { return photosAll()[id] || ''; }
 function savePhoto(id, dataUrl) {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  if (!id || !dataUrl) return;
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return false; }
+  if (!id || !dataUrl) return false;
   const p = photosAll(); p[id] = dataUrl;
   try { saveJSON(PHOTOS_KEY, p); }
-  catch { toast(t('wz.photoErr')); return; }
+  catch { toast(t('wz.photoErr')); return false; }
   toast(t('wz.photoSaved'));
   refreshPhotoFrames(id);
+  return true;
+}
+/* Perkecil foto sebelum disimpan agar muat di penyimpanan browser. */
+function readImageScaled(file, cb) {
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const raw = String(fr.result || '');
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 960;
+        const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        const out = cv.toDataURL('image/jpeg', 0.78);
+        cb(out.length < raw.length ? out : raw);
+      } catch { cb(raw); }
+    };
+    img.onerror = () => cb(raw);
+    img.src = raw;
+  };
+  fr.readAsDataURL(file);
 }
 function removePhoto(id) {
   if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
@@ -3931,20 +4164,17 @@ function refreshPhotoFrames(id) {
   renderDetailGuide && state.detail && renderDetailGuide(state.detail);
   if (state.guide) renderGuide();
   renderSavedPanel();
+  const hc = $('#hotelCard'); if (hc && typeof renderHotels === 'function') renderHotels();
+  if (typeof admRenderFotoPreview === 'function') admRenderFotoPreview();
 }
 function photoFrameHtml(id, name, kind) {
+  /* Tombol ganti foto TIDAK dirender di halaman publik. Penggantian foto
+     hanya dilakukan admin lewat panel admin (tab Foto Wisata & Hotel). */
   const src = photoOf(id);
-  const admin = isLocalAdmin();
   const body = src
     ? `<img class="photo-frame__img" src="${esc(src)}" alt="${esc(name || '')}" loading="lazy">`
     : `<span class="photo-frame__empty">${esc(t('wz.photoNone'))}</span>`;
-  const adminBtns = admin
-    ? `<span class="photo-frame__acts">
-        <button type="button" class="photo-btn" data-photo-btn="${esc(id)}">${esc(t('wz.change'))}</button>
-        ${src ? `<button type="button" class="photo-btn photo-btn--ghost" data-photo-remove="${esc(id)}">${esc(t('wz.reset'))}</button>` : ''}
-        <input type="file" accept="image/*" class="photo-input" data-photo-input="${esc(id)}" hidden>
-      </span>` : '';
-  return `<div class="photo-frame photo-frame--${esc(kind || 'place')}" data-photo-frame="${esc(id)}">${body}${adminBtns}</div>`;
+  return `<div class="photo-frame photo-frame--${esc(kind || 'place')}" data-photo-frame="${esc(id)}">${body}</div>`;
 }
 function findWisata(id) {
   const all = window.WISATA || {};
@@ -4026,7 +4256,6 @@ function renderFlightCard() {
   if (!box) return;
   const { cfg, custom } = flyConfig();
   const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
-  const admin = isLocalAdmin();
   const linkEl = box.querySelector('[data-flights-link]');
   linkEl.hidden = !has;
   linkEl.href = has ? cfg.url : '#';
@@ -4036,10 +4265,6 @@ function renderFlightCard() {
   if (emptyEl) emptyEl.hidden = has;
   const noteEl = box.querySelector('[data-flights-default-note]');
   if (noteEl) noteEl.hidden = !(has && !custom);
-  const form = box.querySelector('[data-flights-form]');
-  if (form) form.hidden = !admin;
-  box.querySelector('[data-flights-url]').value = has ? cfg.url : '';
-  box.querySelector('[data-flights-name]').value = has ? (cfg.label || '') : '';
 }
 document.addEventListener('click', e => {
   const how = e.target.closest('[data-flights-how]');
@@ -4053,26 +4278,6 @@ const _wzLocClose = $('#wzLocClose');
 if (_wzLocClose) _wzLocClose.addEventListener('click', () => closePanel('wzLoc'));
 const _wzLocBackdrop = $('#wzLocBackdrop');
 if (_wzLocBackdrop) _wzLocBackdrop.addEventListener('click', () => closePanel('wzLoc'));
-const _flyFormEl = document.querySelector('[data-flights-form]');
-if (_flyFormEl) _flyFormEl.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  const box = $('#flightCard');
-  const url = box.querySelector('[data-flights-url]').value.trim();
-  const label = box.querySelector('[data-flights-name]').value.trim();
-  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
-  saveJSON(FLY_KEY, { url, label });
-  renderFlightCard();
-  toast(t('flights.saved'));
-});
-const _flyClear = document.querySelector('[data-flights-clear]');
-if (_flyClear) _flyClear.addEventListener('click', () => {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  saveJSON(FLY_KEY, null);
-  renderFlightCard();
-  toast(t('flights.cleared'));
-});
-
 /* ============================================================
    PAPAN KEBERANGKATAN ASEAN (dibuat di NAVORA, khusus ASEAN)
    + REKOMENDASI HOTEL — link pesan diatur admin,
@@ -4094,6 +4299,110 @@ const FLY_AIRLINES = [
   ['OD', 'Batik Air Malaysia'], ['TG', 'Thai Airways'], ['FD', 'Thai AirAsia'], ['VN', 'Vietnam Airlines'],
   ['VJ', 'VietJet Air'], ['PR', 'Philippine Airlines'], ['5J', 'Cebu Pacific'], ['BR', 'EVA Air'], ['CX', 'Cathay Pacific'], ['EK', 'Emirates']
 ];
+let depLive = { code: '', at: 0, rows: null, busy: false, failed: false, provider: '' };
+function aeroStatus(raw) {
+  const s = String(raw || '').toLowerCase();
+  if (s.includes('cancel')) return 'cancelled';
+  if (s.includes('delay')) return 'delayed';
+  if (s.includes('board')) return 'boarding';
+  if (s.includes('depart') || s.includes('arriv') || s.includes('expect')) return 'departed';
+  return 'scheduled';
+}
+function parseAeroBox(d, ap) {
+  const list = Array.isArray(d && d.departures) ? d.departures : [];
+  const today = nowAt(ap.tz);
+  const todayKey = today.getUTCFullYear() * 10000 + (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
+  const rows = [];
+  list.forEach(x => {
+    if (!x) return;
+    const dep = x.departure || {};
+    const arr = x.arrival || {};
+    const local = dep.scheduledTimeLocal || dep.scheduledTimeUtc || {};
+    const date = String(local.date || '').slice(0, 10);
+    const time = String(local.time || '').slice(0, 5);
+    if (!date || !time) return;
+    const ymd = date.split('-').map(Number);
+    if (ymd.length === 3 && ymd[0] * 10000 + ymd[1] * 100 + ymd[2] !== todayKey) return;
+    const hm = time.split(':').map(Number);
+    if (!Number.isFinite(hm[0]) || !Number.isFinite(hm[1])) return;
+    const destAp = arr.airport || {};
+    rows.push({
+      time: hm[0] * 60 + hm[1],
+      code: String(x.number || '—').replace(/\s+/g, '-'),
+      airline: String((x.airline && x.airline.name) || ''),
+      destCode: String(destAp.iata || '—'),
+      destCity: String(destAp.municipalityName || destAp.name || '—'),
+      status: aeroStatus(x.status)
+    });
+  });
+  rows.sort((a, b) => a.time - b.time);
+  return rows;
+}
+function parsePlanedata(d, ap) {
+  const off = Math.round((ap.tz || 0) * 3600);
+  const today = nowAt(ap.tz);
+  const todayKey = today.getUTCFullYear() * 10000 + (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
+  const list = Array.isArray(d && d.departures) ? d.departures : [];
+  const rows = [];
+  list.forEach(x => {
+    if (!x || !x.takeoff_at) return;
+    const dt = new Date((Number(x.takeoff_at) + off) * 1000);
+    if (isNaN(dt.getTime())) return;
+    const dest = x.destination || {};
+    const dk = dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
+    if (dk !== todayKey) return;
+    rows.push({
+      time: dt.getUTCHours() * 60 + dt.getUTCMinutes(),
+      code: String(x.flight || x.callsign || '—'),
+      airline: String(x.airline || ''),
+      destCode: String(dest.iata || dest.code || '—'),
+      destCity: String(dest.city || dest.name || '—'),
+      status: 'departed'
+    });
+  });
+  rows.sort((a, b) => b.time - a.time);
+  return rows;
+}
+function fetchLiveDepartures(ap, force) {
+  if (!ap || typeof fetch !== 'function') return;
+  const now = Date.now();
+  if (!force && depLive.code === ap.code && (depLive.busy || (depLive.rows && now - depLive.at < 90000))) return;
+  if (force && depLive.busy && depLive.code === ap.code) return;
+  const keep = depLive.code === ap.code && !force;
+  const cfg = window.NAVORA_CONFIG || {};
+  const rapidKey = String(cfg.AERODATABOX_KEY || '').trim();
+  const provider = rapidKey ? 'aerodatabox' : 'planedata';
+  depLive = {
+    code: ap.code, at: keep ? depLive.at : 0, rows: keep ? depLive.rows : null,
+    busy: true, failed: false, provider: keep && depLive.provider ? depLive.provider : provider
+  };
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, 12000) : null;
+  let url;
+  const opts = {};
+  if (rapidKey) {
+    // AeroDataBox via RapidAPI: jadwal keberangkatan 24 jam ke depan, waktu lokal bandara.
+    url = 'https://aerodatabox.p.rapidapi.com/flights/airports/iata/' + encodeURIComponent(ap.code) +
+      '?offsetMinutes=0&durationMinutes=1440&direction=Departure&withCancelled=true&withCodeshared=false&withCargo=false&withDiversion=false&withPrivate=false&withLeg=false';
+    opts.headers = { 'X-RapidAPI-Key': rapidKey, 'X-RapidAPI-Host': 'aerodatabox.p.rapidapi.com' };
+  } else {
+    url = 'https://planedata.io/api/airports/' + encodeURIComponent(ap.code) + '/board';
+  }
+  if (ctrl) opts.signal = ctrl.signal;
+  fetch(url, opts)
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+    .then(d => {
+      if (timer) clearTimeout(timer);
+      const rows = rapidKey ? parseAeroBox(d, ap) : parsePlanedata(d, ap);
+      depLive = { code: ap.code, at: Date.now(), rows: rows, busy: false, failed: false, provider: provider };
+      renderDepartures();
+    })
+    .catch(() => {
+      if (timer) clearTimeout(timer);
+      depLive = { code: ap.code, at: Date.now(), rows: [], busy: false, failed: true, provider: provider };
+      renderDepartures();
+    });
+}
 function buildDepartures(airport) {
   const rand = mulberry32(hashStr(airport.code) ^ (Date.now() / 86400000 | 0));
   const rows = [];
@@ -4128,19 +4437,30 @@ function renderDepartures() {
   const body = box.querySelector('[data-dep-body]');
   const empty = box.querySelector('[data-dep-empty]');
   const updated = box.querySelector('[data-dep-updated]');
+  const sourceEl = box.querySelector('[data-dep-source]');
   if (!sel || !body) return;
   if (!sel.options.length) fillAirportSelect(sel);
   const ap = flySelAirport(); if (!ap) return;
   sel.value = ap.code;
   depSel.airport = ap.code;
   if (search) search.placeholder = t('flights.searchPh');
+  const fresh = depLive.code === ap.code;
+  if (!fresh || (!depLive.busy && !(depLive.rows && Date.now() - depLive.at < 90000))) fetchLiveDepartures(ap, false);
+  const liveRows = fresh && Array.isArray(depLive.rows) ? depLive.rows : [];
+  const isLive = liveRows.length > 0;
+  const all = isLive ? liveRows : buildDepartures(ap);
   const q = (depSel.query || '').trim().toLowerCase();
-  const rows = buildDepartures(ap).filter(r => !q || (r.code + ' ' + r.airline + ' ' + r.destCity + ' ' + r.destCode).toLowerCase().includes(q));
-  if (updated) updated.textContent = pick(ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date()), ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date()));
+  const rows = all.filter(r => !q || (r.code + ' ' + r.airline + ' ' + r.destCity + ' ' + r.destCode).toLowerCase().includes(q));
+  if (updated) updated.textContent = ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date());
+  if (sourceEl) {
+    const loading = depLive.code === ap.code && depLive.busy && !depLive.rows;
+    const prov = (depLive.provider === 'aerodatabox' ? 'AeroDataBox (RapidAPI)' : 'planedata.io');
+    sourceEl.textContent = isLive ? fill(t('flights.liveNote'), { p: prov }) : (loading ? t('flights.loading') : t('flights.genNote'));
+    sourceEl.dataset.depLive = isLive ? '1' : '0';
+  }
   if (empty) { empty.hidden = rows.length > 0; empty.textContent = t('flights.noFlights'); }
   body.innerHTML = rows.map(r => {
-    const local = nowAt(ap.tz);
-    const st = state.lang === 'en' ? t('flights.st.' + r.status) : t('flights.st.' + r.status);
+    const st = t('flights.st.' + r.status);
     return '<tr><td>' + pad(Math.floor(r.time / 60)) + ':' + pad(r.time % 60) + '</td><td><b>' + esc(r.code) + '</b><small class="dep-al">' + esc(r.airline) + '</small></td><td>' + esc(r.destCity) + ' <small class="dep-al">(' + esc(r.destCode) + ')</small></td><td><span class="dep-st dep-st--' + esc(r.status) + '">' + esc(st) + '</span></td></tr>';
   }).join('');
 }
@@ -4157,15 +4477,49 @@ function hotelLinkConfig() {
   if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
   return { cfg: cfg ? { url: HOTELS_DEFAULT.url, label: cfg.label || HOTELS_DEFAULT.label } : HOTELS_DEFAULT, custom: false };
 }
+/* Info hotel: hanya admin yang boleh mengubah atau menambah.
+   Perubahan admin disimpan di localStorage, data bawaan tidak diubah. */
+const HOTELS_CUSTOM_KEY = 'navora:hotels-custom';
+let hotelEditId = null;
+function hotelStore() {
+  const s = loadJSON(HOTELS_CUSTOM_KEY, null) || {};
+  return {
+    edits: (s.edits && typeof s.edits === 'object') ? s.edits : {},
+    added: Array.isArray(s.added) ? s.added : [],
+    removed: Array.isArray(s.removed) ? s.removed : []
+  };
+}
+function syncedHotels() {
+  const s = window.NAVORA_SYNC;
+  return (s && Array.isArray(s.hotels)) ? s.hotels : [];
+}
+function allHotels() {
+  const st = hotelStore();
+  const gone = new Set(st.removed);
+  const out = [];
+  const seen = new Set();
+  const push = h => {
+    if (!h || !h.id || gone.has(h.id) || seen.has(h.id)) return;
+    seen.add(h.id);
+    const e = st.edits[h.id];
+    out.push(e ? Object.assign({}, h, e) : h);
+  };
+  (window.HOTELS || []).forEach(push);
+  // Hotel hasil sinkronisasi OpenStreetMap Overpass API (lihat sync_navora.py).
+  syncedHotels().forEach(push);
+  st.added.forEach(push);
+  return out;
+}
 function hotelCardHtml(h) {
   const c = COUNTRIES[h.country] || {};
   const { cfg } = hotelLinkConfig();
   const link = cfg.url;
   const pid = 'hotel:' + h.id;
   const photo = photoFrameHtml(pid, h.name, 'place');
+  const osmTag = h.src === 'osm' ? ' <span class="hotel-src">OpenStreetMap</span>' : '';
   return '<article class="wz-card hotel-card">' + photo +
     '<div class="wz-card__body"><div class="hotel-card__top"><h4>' + esc(h.name) + '</h4><span class="hotel-tier film-tier--' + esc(h.tier) + '">' + esc(t('hotels.tier.' + h.tier)) + '</span></div>' +
-    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + '</p>' +
+    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + osmTag + '</p>' +
     '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
     '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
     '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a></div></article>';
@@ -4182,7 +4536,7 @@ function renderHotels() {
   sel.value = hotelSel.country || '';
   if (search) search.placeholder = t('hotels.searchPh');
   const q = (hotelSel.query || '').trim().toLowerCase();
-  const list = (window.HOTELS || []).filter(h => {
+  const list = allHotels().filter(h => {
     if (hotelSel.country && h.country !== hotelSel.country) return false;
     if (!q) return true;
     const c = COUNTRIES[h.country];
@@ -4190,16 +4544,10 @@ function renderHotels() {
   });
   if (count) count.textContent = list.length + ' ' + t('hotels.count');
   if (empty) { empty.hidden = list.length > 0; empty.textContent = t('hotels.noResults'); }
+  const note = box.querySelector('#hotelSyncNote');
+  if (note) note.textContent = t('hotels.syncNote');
   grid.innerHTML = list.map(hotelCardHtml).join('');
-  const form = box.querySelector('[data-hotels-admin-form]');
-  if (form) form.hidden = !isLocalAdmin();
-  const { cfg } = hotelLinkConfig();
-  const u = box.querySelector('[data-hotels-admin-url]');
-  const l = box.querySelector('[data-hotels-admin-label]');
-  if (u) u.value = cfg.url || '';
-  if (l) l.value = cfg.label || '';
 }
-function renderHotelAdmin() { renderHotels(); }
 document.addEventListener('input', e => {
   if (e.target.matches('[data-dep-search]')) { depSel.query = e.target.value; renderDepartures(); }
   if (e.target.matches('[data-hotel-search]')) { hotelSel.query = e.target.value; renderHotels(); }
@@ -4208,24 +4556,357 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-dep-airport]')) { depSel.airport = e.target.value; renderDepartures(); }
   if (e.target.matches('[data-hotel-country]')) { hotelSel.country = e.target.value; renderHotels(); }
 });
-const _hotelFormEl = document.querySelector('[data-hotels-admin-form]');
-if (_hotelFormEl) _hotelFormEl.addEventListener('submit', e => {
+
+/* ============================================================
+   PANEL ADMIN — link hotel, info hotel, link penerbangan,
+   dan foto tempat wisata/hotel. Semua pengaturan hanya ada di sini.
+   ============================================================ */
+let admHotelEditId = null;
+const admHotelMsg = (text, ok) => admSetMsg('#aHotelLinkMsg', text, ok);
+const admFlightMsg = (text, ok) => admSetMsg('#aFlightMsg', text, ok);
+const admFotoMsg = (text, ok) => admSetMsg('#aFotoMsg', text, ok);
+
+function admCountryOptions() {
+  return Object.keys(COUNTRIES).map(k => '<option value="' + esc(k) + '">' + esc((COUNTRIES[k].flag || '') + ' ' + cname(COUNTRIES[k])) + '</option>').join('');
+}
+function admTierOptions() {
+  return ['mewah', 'sedang', 'hemat'].map(k => '<option value="' + k + '">' + esc(t('hotels.tier.' + k)) + '</option>').join('');
+}
+function admRenderHotelLink() {
+  const { cfg } = hotelLinkConfig();
+  const u = $('#aHotelUrl'), l = $('#aHotelLabel');
+  if (u) u.value = cfg.url || '';
+  if (l) l.value = cfg.label || '';
+}
+function admRenderHotelList() {
+  const box = $('#aHotelList'); if (!box) return;
+  const q = (($('#aHotelSearch') && $('#aHotelSearch').value) || '').trim().toLowerCase();
+  const list = allHotels().filter(h => {
+    if (!q) return true;
+    const c = COUNTRIES[h.country];
+    return (h.name + ' ' + h.city + ' ' + h.country + ' ' + (c ? cname(c) : '')).toLowerCase().includes(q);
+  });
+  const cnt = $('#aHotelCount');
+  if (cnt) cnt.textContent = list.length + ' ' + t('hotels.count');
+  if (!list.length) { box.innerHTML = '<p class="adm-empty">' + esc(t('hotels.noResults')) + '</p>'; return; }
+  box.innerHTML = list.map(h => {
+    const c = COUNTRIES[h.country] || {};
+    const src = photoOf('hotel:' + h.id);
+    return '<article class="adm-item adm-hotel">' +
+      (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="adm-thumb-empty">' + esc(c.flag || '🏨') + '</span>') +
+      '<div class="adm-item__txt"><b>' + esc(h.name) + '</b><small>' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city + ' · ' + t('hotels.tier.' + h.tier)) + '</small>' +
+      (h.desc ? '<p>' + esc(h.desc) + '</p>' : '') + '</div>' +
+      '<div class="adm-item__acts">' +
+      '<button type="button" class="adm-edit" data-ah-edit="' + esc(h.id) + '">Edit</button>' +
+      '<button type="button" class="adm-del" data-ah-del="' + esc(h.id) + '">Hapus</button>' +
+      '</div></article>';
+  }).join('');
+}
+function admOpenHotelForm(h) {
+  const form = $('#aHotelForm'); if (!form) return;
+  admHotelEditId = h ? h.id : null;
+  form.hidden = false;
+  const ttl = $('#aHotelFormTitle'); if (ttl) ttl.textContent = h ? 'Edit Info Hotel' : 'Tambah Hotel Baru';
+  $('#aHotelCountry').innerHTML = admCountryOptions();
+  $('#aHotelTier').innerHTML = admTierOptions();
+  $('#aHotelName').value = h ? (h.name || '') : '';
+  $('#aHotelCity').value = h ? (h.city || '') : '';
+  $('#aHotelCountry').value = h ? h.country : (hotelSel.country || 'indonesia');
+  $('#aHotelTier').value = h && ['mewah', 'sedang', 'hemat'].includes(h.tier) ? h.tier : 'sedang';
+  $('#aHotelDesc').value = h ? (h.desc || '') : '';
+  $('#aHotelAmen').value = h ? (h.amen || '') : '';
+  try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+  const inp = $('#aHotelName'); if (inp) inp.focus();
+}
+function admRenderFlightLink() {
+  const { cfg } = flyConfig();
+  const u = $('#aFlightUrl'), l = $('#aFlightLabel');
+  if (u) u.value = cfg.url || '';
+  if (l) l.value = cfg.label || '';
+}
+
+/* ----- Foto: hanya admin, di panel admin ----- */
+let admFoto = { kind: 'wisata', country: 'indonesia', item: '' };
+function admFotoFill() {
+  const kindSel = $('#aFotoKind'), cSel = $('#aFotoCountry'), iSel = $('#aFotoItem');
+  if (!kindSel || !cSel || !iSel) return;
+  admFoto.kind = kindSel.value;
+  cSel.innerHTML = admCountryOptions();
+  if (!COUNTRIES[admFoto.country]) admFoto.country = 'indonesia';
+  cSel.value = admFoto.country;
+  let items = [];
+  if (admFoto.kind === 'hotel') {
+    items = allHotels().filter(h => h.country === admFoto.country).map(h => ({ id: 'hotel:' + h.id, name: h.name }));
+  } else if (admFoto.kind === 'wisata') {
+    items = ((window.WISATA || {})[admFoto.country] || []).map(w => ({ id: 'wz:' + w.id, name: w.name }));
+  } else {
+    items = [{ id: 'country:' + admFoto.country, name: 'Foto negara ' + cname(COUNTRIES[admFoto.country]) }];
+  }
+  if (!items.some(x => x.id === admFoto.item)) admFoto.item = items.length ? items[0].id : '';
+  iSel.innerHTML = items.length ? items.map(x => '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>').join('') : '<option value="">— belum ada data —</option>';
+  if (admFoto.item) iSel.value = admFoto.item;
+  admRenderFotoPreview();
+}
+function admRenderFotoPreview() {
+  const box = $('#aFotoPreview'); if (!box) return;
+  const id = admFoto.item;
+  if (!id) { box.innerHTML = '<p class="adm-empty">Pilih item dulu.</p>'; return; }
+  const kind = id.startsWith('country:') ? 'country' : 'place';
+  box.innerHTML = photoFrameHtml(id, '', kind);
+}
+function admRenderPhotos() {
+  if (!$('#aFotoKind')) return;
+  $('#aFotoKind').value = admFoto.kind;
+  admFotoFill();
+}
+
+/* ----- Event panel admin: link + info hotel ----- */
+const _aHotelLinkForm = $('#aHotelLinkForm');
+if (_aHotelLinkForm) _aHotelLinkForm.addEventListener('submit', e => {
   e.preventDefault();
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  const box = $('#hotelCard');
-  const url = box.querySelector('[data-hotels-admin-url]').value.trim();
-  const label = box.querySelector('[data-hotels-admin-label]').value.trim();
-  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
+  if (!isLocalAdmin()) return admHotelMsg(t('flights.adminOnly'));
+  const url = $('#aHotelUrl').value.trim();
+  const label = $('#aHotelLabel').value.trim();
+  if (!/^https?:\/\//i.test(url)) return admHotelMsg(t('flights.errUrl'));
   saveJSON(HOTELS_KEY, { url, label });
   renderHotels();
-  toast(t('hotels.saved'));
+  admRenderHotelLink();
+  admHotelMsg(t('hotels.saved'), true);
 });
-const _hotelClear = document.querySelector('[data-hotels-admin-clear]');
-if (_hotelClear) _hotelClear.addEventListener('click', () => {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+const _aHotelLinkClear = $('#aHotelLinkClear');
+if (_aHotelLinkClear) _aHotelLinkClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) return admHotelMsg(t('flights.adminOnly'));
   saveJSON(HOTELS_KEY, null);
   renderHotels();
-  toast(t('hotels.cleared'));
+  admRenderHotelLink();
+  admHotelMsg(t('hotels.cleared'), true);
+});
+const _aHotelAdd = $('#aHotelAdd');
+if (_aHotelAdd) _aHotelAdd.addEventListener('click', () => {
+  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
+  admOpenHotelForm(null);
+});
+const _aHotelCancel = $('#aHotelCancel');
+if (_aHotelCancel) _aHotelCancel.addEventListener('click', () => {
+  const f = $('#aHotelForm'); if (f) f.hidden = true;
+  admHotelEditId = null;
+});
+const _aHotelSearch = $('#aHotelSearch');
+if (_aHotelSearch) _aHotelSearch.addEventListener('input', admRenderHotelList);
+const _aHotelList = $('#aHotelList');
+if (_aHotelList) _aHotelList.addEventListener('click', e => {
+  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
+  const ed = e.target.closest('[data-ah-edit]');
+  if (ed) {
+    const h = allHotels().find(x => x.id === ed.dataset.ahEdit);
+    if (h) admOpenHotelForm(h);
+    return;
+  }
+  const del = e.target.closest('[data-ah-del]');
+  if (del) {
+    const id = del.dataset.ahDel;
+    const st = hotelStore();
+    if (st.added.some(x => x.id === id)) st.added = st.added.filter(x => x.id !== id);
+    else if (!st.removed.includes(id)) st.removed.push(id);
+    delete st.edits[id];
+    saveJSON(HOTELS_CUSTOM_KEY, st);
+    if (admHotelEditId === id) { admHotelEditId = null; const f = $('#aHotelForm'); if (f) f.hidden = true; }
+    admRenderHotelList();
+    renderHotels();
+    if (admFoto.kind === 'hotel') admRenderPhotos();
+    toast(t('hotels.infoDeleted'));
+  }
+});
+const _aHotelForm = $('#aHotelForm');
+if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!isLocalAdmin()) return;
+  const name = $('#aHotelName').value.trim();
+  if (!name) { toast(t('hotels.errName')); return; }
+  const data = {
+    name: name,
+    city: $('#aHotelCity').value.trim(),
+    country: $('#aHotelCountry').value || 'indonesia',
+    tier: ['mewah', 'sedang', 'hemat'].includes($('#aHotelTier').value) ? $('#aHotelTier').value : 'sedang',
+    desc: $('#aHotelDesc').value.trim(),
+    amen: $('#aHotelAmen').value.trim()
+  };
+  const st = hotelStore();
+  if (admHotelEditId) {
+    const builtin = (window.HOTELS || []).some(x => x.id === admHotelEditId);
+    if (builtin) st.edits[admHotelEditId] = data;
+    else {
+      const i = st.added.findIndex(x => x.id === admHotelEditId);
+      if (i >= 0) st.added[i] = Object.assign({}, st.added[i], data);
+      else st.edits[admHotelEditId] = data;
+    }
+  } else {
+    st.added.push(Object.assign({ id: 'hx-' + Date.now().toString(36) }, data));
+  }
+  saveJSON(HOTELS_CUSTOM_KEY, st);
+  _aHotelForm.hidden = true;
+  admHotelEditId = null;
+  admRenderHotelList();
+  renderHotels();
+  if (admFoto.kind === 'hotel') admRenderPhotos();
+  toast(t('hotels.infoSaved'));
+});
+
+/* ----- Event panel admin: link penerbangan ----- */
+const _aFlightForm = $('#aFlightForm');
+if (_aFlightForm) _aFlightForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!isLocalAdmin()) return admFlightMsg(t('flights.adminOnly'));
+  const url = $('#aFlightUrl').value.trim();
+  const label = $('#aFlightLabel').value.trim();
+  if (!/^https?:\/\//i.test(url)) return admFlightMsg(t('flights.errUrl'));
+  saveJSON(FLY_KEY, { url, label });
+  renderFlightCard();
+  admFlightMsg(t('flights.saved'), true);
+});
+const _aFlightClear = $('#aFlightClear');
+if (_aFlightClear) _aFlightClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) return admFlightMsg(t('flights.adminOnly'));
+  saveJSON(FLY_KEY, null);
+  renderFlightCard();
+  admFlightMsg(t('flights.cleared'), true);
+});
+
+/* ----- Event panel admin: foto wisata & hotel ----- */
+const _aFotoKind = $('#aFotoKind');
+if (_aFotoKind) _aFotoKind.addEventListener('change', () => {
+  admFoto.kind = _aFotoKind.value;
+  admFoto.item = '';
+  admFotoMsg('');
+  admFotoFill();
+});
+const _aFotoCountry = $('#aFotoCountry');
+if (_aFotoCountry) _aFotoCountry.addEventListener('change', () => {
+  admFoto.country = _aFotoCountry.value;
+  admFoto.item = '';
+  admFotoMsg('');
+  admFotoFill();
+});
+const _aFotoItem = $('#aFotoItem');
+if (_aFotoItem) _aFotoItem.addEventListener('change', () => {
+  admFoto.item = _aFotoItem.value;
+  admFotoMsg('');
+  admRenderFotoPreview();
+});
+const _aFotoPick = $('#aFotoPick');
+const _aFotoFile = $('#aFotoFile');
+if (_aFotoPick && _aFotoFile) {
+  _aFotoPick.addEventListener('click', () => {
+    if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+    if (!admFoto.item) { admFotoMsg('Pilih item dulu.'); return; }
+    _aFotoFile.click();
+  });
+  _aFotoFile.addEventListener('change', () => {
+    const f = _aFotoFile.files && _aFotoFile.files[0];
+    _aFotoFile.value = '';
+    if (!f || !admFoto.item) return;
+    if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+    admFotoMsg('Memproses foto...');
+    readImageScaled(f, data => {
+      const ok = savePhoto(admFoto.item, data);
+      admFotoMsg(ok ? t('wz.photoSaved') : t('wz.photoErr'), ok);
+      admRenderFotoPreview();
+    });
+  });
+}
+const _aFotoRemove = $('#aFotoRemove');
+if (_aFotoRemove) _aFotoRemove.addEventListener('click', () => {
+  if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+  if (!admFoto.item) { admFotoMsg('Pilih item dulu.'); return; }
+  removePhoto(admFoto.item);
+  admFotoMsg(t('wz.photoRemoved'), true);
+  admRenderFotoPreview();
+});
+
+/* ============================================================
+   TAB FITUR EKSPLORASI (Budaya / Pesawat / Hotel / Cuaca)
+   + CUACA ASEAN NYATA (Open-Meteo)
+   ============================================================ */
+function renderASEANWeather() {
+  const box = $('#aseanWeather'); if (!box) return;
+  box.innerHTML = Object.keys(COUNTRIES).map(k => {
+    const c = COUNTRIES[k];
+    const w = LIVE[k];
+    const rain = w ? Math.round(w.rain || w.rainToday || 0) : null;
+    return '<button type="button" class="wx-card" data-wx-open="' + k + '">' +
+      '<span class="wx-card__flag">' + c.flag + '</span>' +
+      '<span class="wx-card__main"><b>' + esc(cname(c)) + '</b><small>' + esc(c.popCity) + ' · ' + esc(hhmm(nowAt(tzOf(k)))) + '</small></span>' +
+      '<span class="wx-card__ic"><svg><use href="#ic-' + wxIcon(k) + '"/></svg></span>' +
+      '<span class="wx-card__temp"><strong>' + wxTemp(k) + '°C</strong><small>' + esc(wxDesc(k)) + (rain !== null ? ' · ' + rain + '%' : '') + '</small></span>' +
+      '</button>';
+  }).join('');
+}
+/* Budaya dari Wikipedia + Wikidata + Wikimedia Commons (hasil sync_navora.py). */
+let syncCultureKey = '';
+function renderSyncCulture() {
+  const box = $('#cultureSync');
+  if (!box) return;
+  const data = (window.NAVORA_SYNC && window.NAVORA_SYNC.culture) || {};
+  const keys = Object.keys(COUNTRIES).filter(k => data[k]);
+  if (!keys.length) {
+    box.innerHTML = '<p class="flight-empty">' + esc(t('sync.empty')) + '</p>';
+    return;
+  }
+  if (!data[syncCultureKey]) {
+    const pref = state.weather;
+    syncCultureKey = (pref && data[pref]) ? pref : keys[0];
+  }
+  const c = data[syncCultureKey];
+  const co = COUNTRIES[syncCultureKey];
+  const chips = Object.keys(COUNTRIES).map(k =>
+    '<button type="button" class="sc-chip' + (k === syncCultureKey ? ' is-active' : '') + '" data-sync-country="' + k + '">' +
+    COUNTRIES[k].flag + ' ' + esc(cname(COUNTRIES[k])) + '</button>').join('');
+  const img = c.image || ((c.gallery || [])[0] || {}).url || co.img;
+  const gallery = (c.gallery || []).filter(g => g.url && g.url !== img).slice(0, 4).map(g =>
+    '<a class="sc-shot" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.title || cname(co)) + '"></a>').join('');
+  const langs = (c.langs || []).map(x => '<span class="sc-tag">' + esc(x) + '</span>').join('');
+  const currencies = (c.currencies || []).map(x => '<span class="sc-tag sc-tag--soft">' + esc(x) + '</span>').join('');
+  box.innerHTML = '<div class="sc-chips">' + chips + '</div>' +
+    '<article class="sc-card">' +
+    '<div class="sc-card__img"><img loading="lazy" src="' + esc(img) + '" alt="' + esc(c.title || cname(co)) + '"></div>' +
+    '<div class="sc-card__body">' +
+    '<p class="sc-kicker">' + co.flag + ' ' + esc(cname(co)) + '</p>' +
+    '<h4>' + esc(c.title || cname(co)) + '</h4>' +
+    (c.extract ? '<p class="sc-extract">' + esc(c.extract) + '</p>' : '') +
+    (langs ? '<p class="sc-row"><b>' + esc(t('sync.langs')) + ':</b> ' + langs + '</p>' : '') +
+    (currencies ? '<p class="sc-row"><b>' + esc(t('sync.currency')) + ':</b> ' + currencies + '</p>' : '') +
+    (gallery ? '<div class="sc-gallery">' + gallery + '</div>' : '') +
+    '<div class="sc-foot"><span>' + esc(t('sync.source')) + '</span>' +
+    (c.wiki ? '<a class="sc-link" href="' + esc(c.wiki) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sync.read')) + ' →</a>' : '') +
+    '</div></div></article>';
+}
+const _cultureSync = $('#cultureSync');
+if (_cultureSync) _cultureSync.addEventListener('click', e => {
+  const b = e.target.closest('[data-sync-country]');
+  if (!b) return;
+  syncCultureKey = b.dataset.syncCountry;
+  renderSyncCulture();
+});
+
+function setExpTab(tab) {
+  state.expTab = tab || 'budaya';
+  $$('#expTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.etab === state.expTab));
+  $$('.exp-panel').forEach(p => { p.hidden = p.dataset.epanel !== state.expTab; });
+  const v = $('#view-eksplorasi'); if (v) v.scrollTop = 0;
+  if (state.expTab === 'budaya') renderSyncCulture();
+  if (state.expTab === 'cuaca') renderASEANWeather();
+  if (state.expTab === 'pesawat') renderDepartures();
+  if (state.expTab === 'hotel') renderHotels();
+}
+const _expTabs = $('#expTabs');
+if (_expTabs) _expTabs.addEventListener('click', e => {
+  const b = e.target.closest('[data-etab]');
+  if (b) setExpTab(b.dataset.etab);
+});
+const _aseanWeather = $('#aseanWeather');
+if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
+  const b = e.target.closest('[data-wx-open]');
+  if (b) openWeather(b.dataset.wxOpen);
 });
 
 /* ============================================================
@@ -4243,6 +4924,7 @@ if (_hotelClear) _hotelClear.addEventListener('click', () => {
   renderChecklist();
   renderNotes();
   renderSavedPanel();
+  ensureAdminAccounts();
   const savedUser = currentUser();
   if (savedUser) enterApp(savedUser); else showAuthMode('signin');
   renderWorldClock();
@@ -4250,6 +4932,7 @@ if (_hotelClear) _hotelClear.addEventListener('click', () => {
   renderFlightCard();
   renderDepartures();
   renderHotels();
+  renderSyncCulture();
   loadJournal();
   friendsEnsureUser().then(u => { if (u) { friendsLoad(); friendsSyncShareToggle(); } });
   friendsStartPolling();
@@ -4261,4 +4944,11 @@ if (_hotelClear) _hotelClear.addEventListener('click', () => {
   setInterval(clockTick, 1000);
   loadLiveWeather();
   setInterval(loadLiveWeather, 600000);
+  setInterval(() => {
+    if (document.hidden) return;
+    const box = $('#flightCard');
+    if (!box || !box.offsetParent) return;
+    const ap = flySelAirport();
+    if (ap) fetchLiveDepartures(ap, true);
+  }, 60000);
 })();
