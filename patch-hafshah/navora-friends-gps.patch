@@ -1,22 +1,22 @@
-From c9d72bd383fad55501be090cbb32f5bc695d9d96 Mon Sep 17 00:00:00 2001
+From cd80231c2efd5af78c6905bc49c7df0523ebe1fd Mon Sep 17 00:00:00 2001
 From: Codebuff <noreply@codebuff.com>
 Date: Tue, 15 Dec 2026 03:49:08 +0000
 Subject: [PATCH] feat: Cari Teman + GPS Supabase, tombol lokasi saya, timeout
  cuaca (friends-patch)
 
 ---
- app.js                      | 308 +++++++++++++++++++++++++++++++++++-
+ app.js                      | 314 +++++++++++++++++++++++++++++++++++-
  index.html                  |  17 ++
  styles.css                  |  32 ++++
- supabase-update-friends.sql | 248 +++++++++++++++++++++++++++++
- 4 files changed, 603 insertions(+), 2 deletions(-)
+ supabase-update-friends.sql | 259 +++++++++++++++++++++++++++++
+ 4 files changed, 618 insertions(+), 4 deletions(-)
  create mode 100644 supabase-update-friends.sql
 
 diff --git a/app.js b/app.js
-index 306579b..20ad183 100644
+index 6e6ce71..ad93229 100644
 --- a/app.js
 +++ b/app.js
-@@ -421,7 +421,9 @@ async function loadLiveWeather() {
+@@ -430,7 +430,9 @@ async function loadLiveWeather() {
      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
      '&timezone=auto&forecast_days=7';
    try {
@@ -27,7 +27,7 @@ index 306579b..20ad183 100644
      if (!res.ok) throw new Error('HTTP ' + res.status);
      const json = await res.json();
      const list = Array.isArray(json) ? json : [json];
-@@ -881,6 +883,9 @@ function initMap() {
+@@ -891,6 +893,9 @@ function initMap() {
      markers[p.key] = m;
    });
  
@@ -37,7 +37,7 @@ index 306579b..20ad183 100644
    setTimeout(() => {
      if (map) map.invalidateSize();
      const active = MAP_POINTS.find(p => p.key === state.map);
-@@ -910,8 +915,13 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
+@@ -920,8 +925,13 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
  $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
  $('#zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
  $('#locateBtn').addEventListener('click', () => {
@@ -52,14 +52,25 @@ index 306579b..20ad183 100644
    map.flyTo([p.lat, p.lng], 5, { duration: .8 });
    toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
  });
-@@ -2303,6 +2313,298 @@ function admClose() {
+@@ -2302,8 +2312,8 @@ async function admOpenPanel() {
+   if (!sb) return admShowLogin();
+   const { data: { user } } = await sb.auth.getUser();
+   if (!user) return admShowLogin();
+-  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
+-  if (error || !prof || !prof.is_admin) {
++  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
++  if (error || !isAdmin) {
+     await sb.auth.signOut();
+     return admShowLogin('Akun ini bukan admin.');
+   }
+@@ -2472,6 +2482,300 @@ function admClose() {
    star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
  })();
  
 +
 +/* ============================================================
 +   CARI TEMAN + GPS (patch dari Navora Next.js → Supabase)
-+   - Cari akun dari public.profiles (email, display_name)
++   - Cari akun lewat RPC search_profiles (email orang lain tidak pernah terbaca)
 +   - friendships: pending → accepted; hanya accepted yang berbagi GPS
 +   - locations: sharing=false membuat lat/lng NULL (tidak terlihat teman)
 +   - Polling 30 dtk, berhenti saat tab disembunyikan. GPS kirim maks.
@@ -83,7 +94,7 @@ index 306579b..20ad183 100644
 +
 +function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
 +function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
-+function frInitials(name, email) {
++function frInitials(name) {
 +  const s = String(name || '?').trim();
 +  const parts = s.split(/[\s@.]+/).filter(Boolean);
 +  return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
@@ -110,7 +121,7 @@ index 306579b..20ad183 100644
 +    if (f.lat == null || f.lng == null) return;
 +    const icon = L.divIcon({
 +      className: 'navora-friend-pin',
-+      html: '<div class="friend-pin">' + esc(frInitials(f.name, f.email)) + '</div>',
++      html: '<div class="friend-pin">' + esc(frInitials(f.name)) + '</div>',
 +      iconSize: [34, 34], iconAnchor: [17, 17],
 +    });
 +    const m = L.marker([f.lat, f.lng], { icon }).addTo(frFriendLayer)
@@ -156,10 +167,12 @@ index 306579b..20ad183 100644
 +  }
 +  const locBy = {};
 +  (loc.data || []).forEach(l => { locBy[l.user_id] = l; });
++  const freshAfter = Date.now() - 10 * 60 * 1000;
 +  const friends = acceptedIds.map(id => {
 +    const p = profs.find(x => x.id === id) || {};
 +    const l = locBy[id] || {};
-+    return { id, name: frName(p), lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
++    const fresh = l.updated_at && Date.parse(l.updated_at) > freshAfter;
++    return { id, name: frName(p), lat: fresh ? (l.lat ?? null) : null, lng: fresh ? (l.lng ?? null) : null, updated_at: l.updated_at || null };
 +  });
 +  frLastFriends = friends;
 +  frRenderPins(friends);
@@ -169,7 +182,7 @@ index 306579b..20ad183 100644
 +}
 +
 +function frRowHtml(p, btns) {
-+  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p), p.email)) + '</span>' +
++  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p))) + '</span>' +
 +    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
 +}
 +function frRenderFriendList(friends) {
@@ -177,7 +190,7 @@ index 306579b..20ad183 100644
 +  if (!friends.length) { box.innerHTML = ''; return; }
 +  box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
 +    const hasPos = f.lat != null && f.lng != null;
-+    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name, f.email)) + '</span>' +
++    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name)) + '</span>' +
 +      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
 +      (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
 +      '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
@@ -351,7 +364,7 @@ index 306579b..20ad183 100644
  /* ============================================================
     INIT
     ============================================================ */
-@@ -2327,4 +2629,6 @@ function admClose() {
+@@ -2496,4 +2800,6 @@ function admClose() {
    setInterval(clockTick, 1000);
    loadLiveWeather();
    setInterval(loadLiveWeather, 600000);
@@ -359,7 +372,7 @@ index 306579b..20ad183 100644
 +  frInit();
  })();
 diff --git a/index.html b/index.html
-index 6b8a717..70ad135 100644
+index a6a6c87..b8c4ee6 100644
 --- a/index.html
 +++ b/index.html
 @@ -140,6 +140,23 @@
@@ -387,14 +400,14 @@ index 6b8a717..70ad135 100644
          <img src="img/watarun.jpg" alt="Thailand">
          <div class="map-card__text">
 diff --git a/styles.css b/styles.css
-index 11158af..786ec1e 100644
+index 2201e37..06889f9 100644
 --- a/styles.css
 +++ b/styles.css
-@@ -838,3 +838,35 @@ img{display:block}
- .adm-item__txt p{font-size:11px;color:#b9c8c5;margin:3px 0 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
- .adm-del{background:#3a2320;color:#f0b3a8;border-radius:10px;padding:8px 10px;font-size:11px;flex:none}
- .adm-empty{font-size:11.5px;color:#93a5a2;padding:6px 2px}
-+
+@@ -854,3 +854,35 @@ img{display:block}
+ .detail-h--culture{margin-top:0}
+ .detail-culture .gd-group{margin:14px 0 0}
+ .detail-culture .gd-admin-list{margin-top:8px}
++/* gabungan: bagian repo terbaru + patch Cari Teman/GPS */
 +/* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
 +.fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
 +.fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -428,10 +441,10 @@ index 11158af..786ec1e 100644
 +.app.dark .fr-btn{background:#1c2b29;color:#eae5db}
 diff --git a/supabase-update-friends.sql b/supabase-update-friends.sql
 new file mode 100644
-index 0000000..5bed3f1
+index 0000000..7d406c4
 --- /dev/null
 +++ b/supabase-update-friends.sql
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,259 @@
 +-- ============================================================
 +-- NAVORA — Cari Teman + GPS teman (Supabase)
 +-- Jalankan SEKALI di SQL Editor, lalu Run. Aman dijalankan ulang.
@@ -443,7 +456,8 @@ index 0000000..5bed3f1
 +--   SELECT pada profiles dihapus di bawah agar tidak ada jalan baca email.
 +-- - Pencarian teman hanya lewat fungsi search_profiles di bawah.
 +--   Email hanya cocok bila ditulis persis. Hasilnya hanya id + nama.
-+-- - GPS teman hanya terbaca bila: pertemanan accepted DAN sharing=true.
++-- - GPS teman hanya terbaca bila: pertemanan accepted, sharing=true,
++--   dan posisi baru saja diperbarui (kurang dari 10 menit).
 +-- ============================================================
 +
 +-- ---------- 0. Nama tampilan ----------
@@ -482,13 +496,11 @@ index 0000000..5bed3f1
 +
 +drop policy if exists "profil sendiri" on public.profiles;
 +drop policy if exists "profil cari teman" on public.profiles;
-+-- Baca milik sendiri saja: kode admin lama perlu is_admin milik sendiri.
-+-- Email milik sendiri tidak dibagi ke orang lain oleh kebijakan ini.
-+drop policy if exists "profil baca sendiri" on public.profiles;
-+create policy "profil baca sendiri" on public.profiles
-+  for select using (auth.uid() = id);
-+-- Admin panel membaca is_admin milik sendiri lewat fungsi di bawah,
-+-- bukan lewat SELECT langsung ke profiles (lihat bagian 5).
++-- Tidak ada kebijakan SELECT untuk pengguna biasa di profiles.
++-- Panel admin cek status admin lewat my_is_admin() di bawah.
++-- Kebijakan is_admin pada tabel lain (guide_entries, posts) tetap jalan:
++-- pengecekan di dalam kebijakan tabel lain membaca profiles sebagai
++-- pemilik tabel, jadi tidak butuh kebijakan baca untuk pengguna.
 +
 +-- Pencarian teman. Keamanan:
 +-- - Harus sudah masuk (auth.uid() tidak boleh null).
@@ -512,7 +524,7 @@ index 0000000..5bed3f1
 +  from public.profiles p
 +  where p.id <> auth.uid()
 +    and (
-+      p.display_name ilike '%' || replace(replace(term, '\', '\\'), '%', '\%') || '%'
++      p.display_name ilike '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%'
 +      or lower(p.email) = lower(term)
 +    )
 +  order by p.display_name nulls last, p.id
@@ -582,12 +594,18 @@ index 0000000..5bed3f1
 +create policy "teman lihat milik sendiri" on public.friendships
 +  for select using (auth.uid() = requester_id or auth.uid() = addressee_id);
 +
-+-- Kirim permintaan: harus dari diri sendiri, status harus standar.
++-- Kirim permintaan: harus dari diri sendiri, status harus standar,
++-- dan belum ada baris berlawanan arah untuk pasangan yang sama.
 +drop policy if exists "teman kirim permintaan" on public.friendships;
 +create policy "teman kirim permintaan" on public.friendships
 +  for insert with check (
 +    auth.uid() = requester_id
 +    and status = 'pending'
++    and not exists (
++      select 1 from public.friendships f
++      where f.requester_id = addressee_id
++        and f.addressee_id = requester_id
++    )
 +  );
 +
 +-- Terima permintaan: hanya penerima, dan hanya dari pending ke accepted.
@@ -642,12 +660,18 @@ index 0000000..5bed3f1
 +
 +drop policy if exists "gps tulis milik sendiri" on public.locations;
 +create policy "gps tulis milik sendiri" on public.locations
-+  for insert with check (auth.uid() = user_id);
++  for insert with check (
++    auth.uid() = user_id
++    and (sharing = false or (lat is not null and lng is not null))
++  );
 +
 +drop policy if exists "gps ubah milik sendiri" on public.locations;
 +create policy "gps ubah milik sendiri" on public.locations
 +  for update using (auth.uid() = user_id)
-+  with check (auth.uid() = user_id);
++  with check (
++    auth.uid() = user_id
++    and (sharing = false or (lat is not null and lng is not null))
++  );
 +
 +drop policy if exists "gps hapus milik sendiri" on public.locations;
 +create policy "gps hapus milik sendiri" on public.locations
@@ -658,6 +682,8 @@ index 0000000..5bed3f1
 +create policy "gps teman accepted" on public.locations
 +  for select using (
 +    sharing = true
++    and updated_at is not null
++    and updated_at > now() - interval '10 minutes'
 +    and exists (
 +      select 1 from public.friendships f
 +      where f.status = 'accepted'
@@ -675,11 +701,9 @@ index 0000000..5bed3f1
 +where sharing = false and (lat is not null or lng is not null);
 +
 +-- ---------- 3. Catatan migrasi ----------
-+-- Kebijakan profiles lain di luar file ini (mis. untuk admin.js)
-+-- tetap berlaku bila ada. File ini hanya menghapus dua kebijakan
-+-- baca profil di atas. Uji panel admin setelah Run: bila panel
-+-- admin tidak bisa cek is_admin, jalankan grant baca milik sendiri
-+-- hanya untuk kolom is_admin lewat my_is_admin() di kode admin.
++-- File ini hanya menghapus kebijakan baca profil untuk pengguna biasa.
++-- Kebijakan is_admin di tabel lain (guide_entries, posts) tidak diubah.
++-- Panel admin di app.js sekarang memakai my_is_admin().
 -- 
 2.43.0
 

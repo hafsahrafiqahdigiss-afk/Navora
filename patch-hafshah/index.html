@@ -376,6 +376,7 @@
         <h3 class="detail-h"><span data-i18n="detail.about">Tentang</span> <span id="aboutName">Thailand</span></h3>
         <p class="detail-p" id="aboutText">Thailand adalah negara di Asia Tenggara yang terkenal dengan budaya yang kaya, wisata alam yang indah, dan kulinernya yang lezat.</p>
         <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
+        <div class="detail-culture" id="detailCulture" hidden></div>
 
         <button class="weather-card" id="weatherCard">
           <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
@@ -462,18 +463,22 @@
       <div class="lang-row">
         <button class="lang-pill is-active" data-lang="id"><span class="flag-sm">🇮🇩</span> <span data-i18n="tr.langId">Indonesia</span></button>
         <button class="swap" id="swapLang" aria-label="Tukar bahasa"><svg><use href="#ic-arrows"/></svg></button>
-        <button class="lang-pill" data-lang="en"><span class="flag-sm">🇺🇸</span> <span data-i18n="tr.langEn">Inggris</span></button>
+        <button class="lang-pill" data-lang="en"><span class="flag-sm">🇬🇧</span> <span data-i18n="tr.langEn">Inggris</span></button>
       </div>
+      <label class="trans-target">
+        <span data-i18n="tr.to">Terjemahkan ke</span>
+        <select id="transTarget" aria-label="Bahasa tujuan"></select>
+      </label>
 
       <div class="trans-card">
-        <textarea id="transInput" rows="3" spellcheck="false">Halo, selamat datang di NAVORA!</textarea>
+        <textarea id="transInput" rows="3" spellcheck="false">Halo, selamat datang!</textarea>
         <button class="icon-btn icon-btn--plain trans-clear" id="transClear" aria-label="Hapus"><svg><use href="#ic-close"/></svg></button>
       </div>
 
       <button class="btn btn--teal" id="transBtn"><svg class="btn__ic"><use href="#ic-arrows"/></svg> <span data-i18n="tr.button">Terjemahkan</span></button>
 
       <div class="trans-card trans-out">
-        <p id="transOutput">Hello, welcome to NAVORA!</p>
+        <p id="transOutput">Hello, welcome!</p>
         <div class="trans-actions">
           <button class="icon-btn icon-btn--plain" id="copyBtn" aria-label="Salin"><svg><use href="#ic-copy"/></svg></button>
           <button class="icon-btn icon-btn--plain" id="speakBtn" aria-label="Dengarkan"><svg><use href="#ic-speaker"/></svg></button>

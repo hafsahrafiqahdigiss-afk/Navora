@@ -9,7 +9,8 @@
 --   SELECT pada profiles dihapus di bawah agar tidak ada jalan baca email.
 -- - Pencarian teman hanya lewat fungsi search_profiles di bawah.
 --   Email hanya cocok bila ditulis persis. Hasilnya hanya id + nama.
--- - GPS teman hanya terbaca bila: pertemanan accepted DAN sharing=true.
+-- - GPS teman hanya terbaca bila: pertemanan accepted, sharing=true,
+--   dan posisi baru saja diperbarui (kurang dari 10 menit).
 -- ============================================================
 
 -- ---------- 0. Nama tampilan ----------
@@ -48,13 +49,11 @@ alter table public.profiles enable row level security;
 
 drop policy if exists "profil sendiri" on public.profiles;
 drop policy if exists "profil cari teman" on public.profiles;
--- Baca milik sendiri saja: kode admin lama perlu is_admin milik sendiri.
--- Email milik sendiri tidak dibagi ke orang lain oleh kebijakan ini.
-drop policy if exists "profil baca sendiri" on public.profiles;
-create policy "profil baca sendiri" on public.profiles
-  for select using (auth.uid() = id);
--- Admin panel membaca is_admin milik sendiri lewat fungsi di bawah,
--- bukan lewat SELECT langsung ke profiles (lihat bagian 5).
+-- Tidak ada kebijakan SELECT untuk pengguna biasa di profiles.
+-- Panel admin cek status admin lewat my_is_admin() di bawah.
+-- Kebijakan is_admin pada tabel lain (guide_entries, posts) tetap jalan:
+-- pengecekan di dalam kebijakan tabel lain membaca profiles sebagai
+-- pemilik tabel, jadi tidak butuh kebijakan baca untuk pengguna.
 
 -- Pencarian teman. Keamanan:
 -- - Harus sudah masuk (auth.uid() tidak boleh null).
@@ -78,7 +77,7 @@ begin
   from public.profiles p
   where p.id <> auth.uid()
     and (
-      p.display_name ilike '%' || replace(replace(term, '\', '\\'), '%', '\%') || '%'
+      p.display_name ilike '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%'
       or lower(p.email) = lower(term)
     )
   order by p.display_name nulls last, p.id
@@ -148,12 +147,18 @@ drop policy if exists "teman lihat milik sendiri" on public.friendships;
 create policy "teman lihat milik sendiri" on public.friendships
   for select using (auth.uid() = requester_id or auth.uid() = addressee_id);
 
--- Kirim permintaan: harus dari diri sendiri, status harus standar.
+-- Kirim permintaan: harus dari diri sendiri, status harus standar,
+-- dan belum ada baris berlawanan arah untuk pasangan yang sama.
 drop policy if exists "teman kirim permintaan" on public.friendships;
 create policy "teman kirim permintaan" on public.friendships
   for insert with check (
     auth.uid() = requester_id
     and status = 'pending'
+    and not exists (
+      select 1 from public.friendships f
+      where f.requester_id = addressee_id
+        and f.addressee_id = requester_id
+    )
   );
 
 -- Terima permintaan: hanya penerima, dan hanya dari pending ke accepted.
@@ -208,12 +213,18 @@ create policy "gps lihat milik sendiri" on public.locations
 
 drop policy if exists "gps tulis milik sendiri" on public.locations;
 create policy "gps tulis milik sendiri" on public.locations
-  for insert with check (auth.uid() = user_id);
+  for insert with check (
+    auth.uid() = user_id
+    and (sharing = false or (lat is not null and lng is not null))
+  );
 
 drop policy if exists "gps ubah milik sendiri" on public.locations;
 create policy "gps ubah milik sendiri" on public.locations
   for update using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  with check (
+    auth.uid() = user_id
+    and (sharing = false or (lat is not null and lng is not null))
+  );
 
 drop policy if exists "gps hapus milik sendiri" on public.locations;
 create policy "gps hapus milik sendiri" on public.locations
@@ -224,6 +235,8 @@ drop policy if exists "gps teman accepted" on public.locations;
 create policy "gps teman accepted" on public.locations
   for select using (
     sharing = true
+    and updated_at is not null
+    and updated_at > now() - interval '10 minutes'
     and exists (
       select 1 from public.friendships f
       where f.status = 'accepted'
@@ -241,8 +254,6 @@ update public.locations set lat = null, lng = null
 where sharing = false and (lat is not null or lng is not null);
 
 -- ---------- 3. Catatan migrasi ----------
--- Kebijakan profiles lain di luar file ini (mis. untuk admin.js)
--- tetap berlaku bila ada. File ini hanya menghapus dua kebijakan
--- baca profil di atas. Uji panel admin setelah Run: bila panel
--- admin tidak bisa cek is_admin, jalankan grant baca milik sendiri
--- hanya untuk kolom is_admin lewat my_is_admin() di kode admin.
+-- File ini hanya menghapus kebijakan baca profil untuk pengguna biasa.
+-- Kebijakan is_admin di tabel lain (guide_entries, posts) tidak diubah.
+-- Panel admin di app.js sekarang memakai my_is_admin().

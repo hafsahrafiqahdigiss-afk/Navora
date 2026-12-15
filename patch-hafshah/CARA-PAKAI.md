@@ -31,15 +31,23 @@ Isi folder:
 ## Privasi (hasil tinjauan ulang)
 
 - Email di `profiles` tidak bisa dibaca pengguna lain.
-  Kebijakan baca semua profil dihapus. Hampir semua akses lewat fungsi RPC.
+  Tidak ada kebijakan baca profil untuk pengguna biasa. Semua akses
+  profil orang lain lewat fungsi RPC yang hanya beri id + nama.
 - Pencarian tidak pernah mengirim email orang lain ke browser.
   Email hanya cocok bila ditulis persis penuh.
-- GPS teman hanya terbaca bila pertemanan `accepted` DAN `sharing=true`.
+  Nama dicari sebagian, tapi tanda `%` dan `_` diperlakukan sebagai huruf biasa.
+- GPS teman hanya terbaca bila pertemanan `accepted`, `sharing=true`,
+  dan posisi diperbarui kurang dari 10 menit yang lalu.
+  Posisi lama tidak tampil, walau GPS masih menyala.
 - Database menolak koordinat saat `sharing=false`, dan menolak
   baris `sharing=true` tanpa koordinat. Koordinat juga dibatasi
   ke rentang lintang/bujur yang benar.
 - Update pertemanan dikunci trigger: hanya penerima yang bisa
   mengubah `pending` ke `accepted`. Kolom lain tidak bisa diubah.
+- Dua permintaan berlawanan arah (A ke B dan B ke A) tidak bisa dibuat
+  bersamaan. Sistem menolak yang kedua.
+- Panel admin cek status admin lewat `my_is_admin()`. Kode tidak perlu
+  membaca baris profil siapa pun.
 
 ## Syarat
 

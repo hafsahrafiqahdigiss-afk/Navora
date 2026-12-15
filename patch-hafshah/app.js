@@ -36,7 +36,7 @@ const I18N = {
     'cp.tripSaved': 'Detail trip disimpan', 'cp.edit': 'Ubah', 'cp.delete': 'Hapus',
     'cp.pickFlag': 'Pilih negara tujuan', 'cp.pickFlagSub': 'Bendera di kartu trip ikut negara ASEAN yang kamu pilih.',
     'cp.flagSaved': 'Bendera trip diganti', 'cp.tripTo': 'Trip ke {c}',
-    'quick.translator': 'Penerjemah Offline', 'quick.translatorSub': 'Indonesia ⇄ Inggris',
+    'quick.translator': 'Penerjemah Offline', 'quick.translatorSub': 'Indonesia, Inggris + 9 bahasa ASEAN',
     'quick.weather': 'Cuaca', 'quick.weatherSub': 'Bangkok 32°C, Cerah',
     'exp.dest': 'Destinasi Pilihan', 'exp.cities': 'Kota Populer',
     'exp.clear': 'Cuaca cerah', 'exp.countries': 'negara',
@@ -76,6 +76,7 @@ const I18N = {
     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
     'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.culture': 'Budaya & Kuliner',
+    'detail.localCulture': 'Budaya khas {c}',
     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
@@ -101,6 +102,9 @@ const I18N = {
     'tr.title': 'Penerjemah Offline', 'tr.langId': 'Indonesia', 'tr.langEn': 'Inggris',
     'tr.button': 'Terjemahkan', 'tr.phrases': 'Frasa Populer untuk Traveler',
     'tr.empty': 'Tulis teks untuk diterjemahkan.',
+    'tr.to': 'Terjemahkan ke', 'tr.notFound': 'Kata atau frasa ini belum ada di kamus offline.',
+    'tr.voiceMissing': 'Suara bahasa ini belum ada di perangkat. Coba buka dengan Chrome atau Edge.',
+    'tr.offline': 'Jalan tanpa internet.',
     'clock.local': 'Lokal', 'clock.now': 'Kini',
     'toast.noNotif': 'Tidak ada notifikasi baru',
     'toast.locate': 'Peta diarahkan ke {x}',
@@ -155,7 +159,7 @@ const I18N = {
     'cp.tripSaved': 'Trip details saved', 'cp.edit': 'Edit', 'cp.delete': 'Delete',
     'cp.pickFlag': 'Choose destination', 'cp.pickFlagSub': 'The trip card flag follows the ASEAN country you pick.',
     'cp.flagSaved': 'Trip flag changed', 'cp.tripTo': 'Trip to {c}',
-    'quick.translator': 'Offline Translator', 'quick.translatorSub': 'Indonesian ⇄ English',
+    'quick.translator': 'Offline Translator', 'quick.translatorSub': 'Indonesian, English + 9 ASEAN languages',
     'quick.weather': 'Weather', 'quick.weatherSub': 'Bangkok 32°C, Sunny',
     'exp.dest': 'Featured Places', 'exp.cities': 'Popular Cities',
     'exp.clear': 'Clear weather', 'exp.countries': 'countries',
@@ -195,6 +199,7 @@ const I18N = {
     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
     'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.culture': 'Culture & Food',
+    'detail.localCulture': 'Local culture of {c}',
     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
@@ -220,6 +225,9 @@ const I18N = {
     'tr.title': 'Offline Translator', 'tr.langId': 'Indonesian', 'tr.langEn': 'English',
     'tr.button': 'Translate', 'tr.phrases': 'Popular Phrases for Travelers',
     'tr.empty': 'Type text to translate.',
+    'tr.to': 'Translate to', 'tr.notFound': 'This word or phrase is not in the offline dictionary yet.',
+    'tr.voiceMissing': 'This language voice is not on this device yet. Try Chrome or Edge.',
+    'tr.offline': 'Works without internet.',
     'clock.local': 'Local', 'clock.now': 'Now',
     'toast.noNotif': 'No new notifications',
     'toast.locate': 'Map moved to {x}',
@@ -256,6 +264,7 @@ const state = {
   weatherTab: 'jam',
   journalTab: 'anda',
   transLang: 'id',
+  transTo: 'en',
   layerIndex: 0,
   guide: 'indonesia',
   guideTab: 'negara',
@@ -765,6 +774,7 @@ function applyLang(lang, save = true) {
   renderFeature();
   renderWorldClock();
   renderJournal();
+  renderTransTarget();
   renderPhrases();
   renderGuide();
   renderChecklist();
@@ -1069,28 +1079,82 @@ let guidePlayer = null;
 function guideStopAudio() {
   if (guidePlayer) { guidePlayer.pause(); guidePlayer = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  $$('#guideBody .gd-audio.is-on').forEach(x => x.classList.remove('is-on'));
+  $$('.gd-audio.is-on').forEach(x => x.classList.remove('is-on'));
+}
+
+/* Suara otomatis: pilih suara yang benar-benar sesuai bahasa teks.
+   Jangan pakai suara Indonesia untuk teks Inggris, dsb. */
+let voiceCache = [];
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return [];
+  try {
+    const v = speechSynthesis.getVoices() || [];
+    if (v.length) voiceCache = v;
+  } catch {}
+  return voiceCache;
+}
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  if (typeof speechSynthesis.addEventListener === 'function') {
+    speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+  }
+  speechSynthesis.onvoiceschanged = refreshVoices;
+}
+const VOICE_BASE = { fil: 'fil', tl: 'fil' };
+const normLang = s => String(s || '').toLowerCase().replace('_', '-');
+function voiceScore(v, code) {
+  const want = normLang(code);
+  const vl = normLang(v.lang);
+  const wb = VOICE_BASE[want.split('-')[0]] || want.split('-')[0];
+  const vb = VOICE_BASE[vl.split('-')[0]] || vl.split('-')[0];
+  if (!wb || !vb) return 0;
+  if (vl === want) return 100;
+  if (vb === wb) return 70;
+  if (wb === 'ms' && vb === 'id') return 35;
+  return 0;
+}
+function voiceQuality(v) {
+  const n = String(v.name || '').toLowerCase();
+  let s = 0;
+  if (/google|natural|neural/.test(n)) s += 8;
+  else if (/online|premium|enhanced|siri/.test(n)) s += 5;
+  if (v.localService === false) s += 2;
+  if (v.default) s += 1;
+  return s;
+}
+const SPEAK_RATE = { id: .94, en: .94, ms: .9, fil: .9, vi: .88, pt: .9, th: .82, km: .82, lo: .82, my: .8 };
+function speakText(text, code, opts = {}) {
+  if (!('speechSynthesis' in window)) { toast(t('toast.noVoice')); return false; }
+  const clean = String(text || '').trim();
+  if (!clean) return false;
+  if (!opts.keep) guideStopAudio();
+  const voices = refreshVoices();
+  const best = voices.map(v => ({ v, s: voiceScore(v, code) })).filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s || voiceQuality(b.v) - voiceQuality(a.v))[0];
+  if (!best) { toast(opts.missing || t('gd.voiceMissing')); return false; }
+  const u = new SpeechSynthesisUtterance(clean);
+  u.voice = best.v;
+  u.lang = best.v.lang || code;
+  const base = normLang(code).split('-')[0];
+  u.rate = opts.rate || SPEAK_RATE[base] || .9;
+  u.pitch = 1;
+  u.volume = 1;
+  if (opts.btn) {
+    opts.btn.classList.add('is-on');
+    const off = () => opts.btn.classList.remove('is-on');
+    u.onend = off;
+    u.onerror = off;
+  }
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch {}
+  }, 60);
+  return true;
 }
 
 function guideSpeak(text, countryKey, btn) {
-  if (!('speechSynthesis' in window)) return toast(t('toast.noVoice'));
   const [code] = guideLang(countryKey);
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = code;
-  u.rate = .82;
-  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-  const c = code.toLowerCase();
-  const voice = voices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-') === c)
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(c.slice(0, 2)));
-  if (voice) u.voice = voice;
-  else if (c.slice(0, 2) !== 'id' && c.slice(0, 2) !== 'en') toast(t('gd.voiceMissing'));
-  if (btn) {
-    btn.classList.add('is-on');
-    u.onend = () => btn.classList.remove('is-on');
-    u.onerror = () => btn.classList.remove('is-on');
-  }
-  speechSynthesis.cancel();
-  setTimeout(() => speechSynthesis.speak(u), 40);
+  speakText(text, code, { btn });
 }
 
 function guidePlay(url, btn) {
@@ -1110,6 +1174,62 @@ async function loadGuideEntries() {
   const { data } = await sb.from('guide_entries').select('*').order('created_at', { ascending: false });
   gEntries = data || [];
   renderGuide();
+  if (state.detail) renderDetailCulture(state.detail);
+}
+
+const CULTURE_SECTIONS = [
+  ['food', 'gd.adminFood'], ['tradition', 'gd.adminTradition'],
+  ['gift', 'gd.adminGift'], ['language', 'gd.adminLang'],
+];
+
+/* Isi tambahan dari admin (foto & audio). Dipakai di Ensiklopedia dan detail negara. */
+function adminEntriesHtml(countryKey) {
+  const extra = gEntries.filter(e => e.country_key === countryKey);
+  if (!extra.length) return '';
+  const langLabel = guideLang(countryKey)[1];
+  return CULTURE_SECTIONS.map(([section, labelKey]) => {
+    const list = extra.filter(e => e.section === section);
+    if (!list.length) return '';
+    const isLang = section === 'language';
+    const tip = isLang ? `<p class="gd-note gd-note--top">${t('gd.listenTip')}</p>` : '';
+    const cards = list.map(e => {
+      const photo = e.photo_url ? `<img src="${esc(e.photo_url)}" alt="${esc(e.title)}" loading="lazy">` : '';
+      const body = e.body ? `<p>${esc(e.body)}</p>` : '';
+      if (isLang) {
+        const attr = e.audio_url
+          ? `data-gaudio="${esc(e.audio_url)}"`
+          : `data-gspeak="${esc(e.title)}" data-glang="${esc(e.country_key)}"`;
+        return `<article class="gd-admin gd-admin--lang">
+          ${photo}
+          <div>
+            <h5>${esc(e.title)}</h5>
+            ${body}
+            <button class="gd-audio" type="button" ${attr}><svg><use href="#ic-speaker"/></svg> ${t('gd.listen')}</button>
+          </div>
+        </article>`;
+      }
+      return `<article class="gd-admin">
+        ${photo}
+        <div><h5>${esc(e.title)}</h5>${body}</div>
+      </article>`;
+    }).join('');
+    return `<section class="gd-group">
+      <header><h4>${t(labelKey)}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
+      ${tip}
+      <div class="gd-admin-list">${cards}</div>
+    </section>`;
+  }).join('');
+}
+
+function renderDetailCulture(key) {
+  const box = $('#detailCulture');
+  if (!box) return;
+  const k = key || state.detail;
+  const html = k ? adminEntriesHtml(k) : '';
+  box.hidden = !html;
+  box.innerHTML = html
+    ? `<h3 class="detail-h detail-h--culture"><span>${esc(fill(t('detail.localCulture'), { c: guideName(k) }))}</span></h3>${html}`
+    : '';
 }
 
 function renderGuideChips() {
@@ -1157,39 +1277,7 @@ function renderGuide() {
 
   const g = GUIDE[state.guide] || GUIDE.indonesia;
   const country = COUNTRIES[state.guide];
-  const extra = gEntries.filter(e => e.country_key === state.guide);
-  const extraBlock = (section, label) => {
-    const list = extra.filter(e => e.section === section);
-    if (!list.length) return '';
-    const isLang = section === 'language';
-    const langLabel = guideLang(state.guide)[1];
-    const tip = isLang ? `<p class="gd-note gd-note--top">${t('gd.listenTip')}</p>` : '';
-    return `<section class="gd-group">
-      <header><h4>${label}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
-      ${tip}
-      <div class="gd-admin-list">${list.map(e => {
-        const photo = e.photo_url ? `<img src="${esc(e.photo_url)}" alt="${esc(e.title)}" loading="lazy">` : '';
-        const body = e.body ? `<p>${esc(e.body)}</p>` : '';
-        if (isLang) {
-          const attr = e.audio_url
-            ? `data-gaudio="${esc(e.audio_url)}"`
-            : `data-gspeak="${esc(e.title)}" data-glang="${esc(e.country_key)}"`;
-          return `<article class="gd-admin gd-admin--lang">
-            ${photo}
-            <div>
-              <h5>${esc(e.title)}</h5>
-              ${body}
-              <button class="gd-audio" type="button" ${attr}><svg><use href="#ic-speaker"/></svg> ${t('gd.listen')}</button>
-            </div>
-          </article>`;
-        }
-        return `<article class="gd-admin">
-          ${photo}
-          <div><h5>${esc(e.title)}</h5>${body}</div>
-        </article>`;
-      }).join('')}</div>
-    </section>`;
-  };
+  const extraHtml = adminEntriesHtml(state.guide);
   const groups = g.groups.map(gr => {
     const head = `<header><h4>${gr.t}</h4>${gr.s ? `<span>${gr.s}</span>` : ''}</header>`;
     const facts = gr.facts ? `<ul class="gd-facts">${gr.facts.map(([n, f]) => `<li><b>${n}</b><p>${f}</p></li>`).join('')}</ul>` : '';
@@ -1229,20 +1317,19 @@ function renderGuide() {
     </article>
 
     ${groups}
-    ${extraBlock('food', t('gd.adminFood'))}
-    ${extraBlock('tradition', t('gd.adminTradition'))}
-    ${extraBlock('gift', t('gd.adminGift'))}
-    ${extraBlock('language', t('gd.adminLang'))}
+    ${extraHtml}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
 }
 
-$('#guideBody').addEventListener('click', e => {
+function handleAudioClick(e) {
   const b = e.target.closest('[data-gaudio],[data-gspeak]');
   if (!b) return;
   if (b.dataset.gaudio) return guidePlay(b.dataset.gaudio, b);
-  guideStopAudio();
+  if (b.classList.contains('is-on')) return guideStopAudio();
   guideSpeak(b.dataset.gspeak, b.dataset.glang, b);
-});
+}
+$('#guideBody').addEventListener('click', handleAudioClick);
+$('#detailCulture').addEventListener('click', handleAudioClick);
 
 $$('#guideTabs button').forEach(b => b.addEventListener('click', () => {
   $$('#guideTabs button').forEach(x => x.classList.remove('is-active'));
@@ -1294,6 +1381,7 @@ function fillDetail(key) {
   if (dwSun) dwSun.setAttribute('href', '#ic-' + wxIcon(key));
   const dw = $('#detailWeatherImg');
   if (dw) { dw.src = c.img; dw.alt = cname(c); }
+  renderDetailCulture(key);
 }
 
 function openDetail(key) {
@@ -1319,7 +1407,9 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   $$('#detailTabs button').forEach(x => x.classList.remove('is-active'));
   b.classList.add('is-active');
   const v = $('#view-detail');
-  const target = b.dataset.dtab === 'facts' ? $('#detailStats') : b.dataset.dtab === 'culture' ? $('#aboutText') : null;
+  const dc = $('#detailCulture');
+  const target = b.dataset.dtab === 'facts' ? $('#detailStats')
+    : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : $('#aboutText')) : null;
   if (target) {
     const y = target.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 16;
     v.scrollTo({ top: y, behavior: 'smooth' });
@@ -1334,7 +1424,14 @@ $('#bookmarkBtn').addEventListener('click', e => {
   toast(on ? t('toast.saved') : t('toast.unsaved'));
 });
 
-$('#moreAbout').addEventListener('click', () => toast(t('toast.guideSoon')));
+$('#moreAbout').addEventListener('click', () => {
+  const k = state.detail || 'indonesia';
+  state.guide = GUIDE[k] ? k : 'indonesia';
+  state.guideTab = 'negara';
+  $$('#guideTabs button').forEach(x => x.classList.toggle('is-active', x.dataset.gtab === 'negara'));
+  renderGuide();
+  openPush('panduan');
+});
 $('#weatherCard').addEventListener('click', () => openWeather(state.detail || featureKey()));
 $('#planTrip').addEventListener('click', () => { showTab('checkpoint'); toast(t('toast.planOpen')); });
 
@@ -1955,26 +2052,65 @@ $('#logoutBtn').addEventListener('click', () => {
 /* ============================================================
    PENERJEMAH
    ============================================================ */
-function translate(text, from) {
-  const clean = text.trim();
-  if (!clean) return '';
-  const lower = clean.toLowerCase();
-  const exact = PHRASES.find(p => (from === 'id' ? p.id : p.en).toLowerCase().replace(/[.?]/g, '') === lower.replace(/[.?]/g, ''));
-  if (exact) return from === 'id' ? exact.en : exact.id;
-
-  const dict = from === 'id' ? WORDS : REVERSE;
-  const out = lower.split(/\s+/).map(w => {
-    const key = w.replace(/[.,!?]/g, '');
-    const tail = w.slice(key.length);
-    if (dict[key]) return dict[key] + tail;
-    return w;
-  }).join(' ');
-  return out.charAt(0).toUpperCase() + out.slice(1);
+const trNorm = s => String(s || '').toLowerCase().replace(/[.,!?;:¿¡]/g, '').replace(/\s+/g, ' ').trim();
+const trMaps = {};
+function trWordMap(lang) {
+  if (trMaps[lang]) return trMaps[lang];
+  const map = {};
+  (typeof TR_WORDS !== 'undefined' ? TR_WORDS : []).forEach(row => {
+    const k = trNorm(row[lang]);
+    if (k && !(k in map)) map[k] = row;
+  });
+  return (trMaps[lang] = map);
+}
+const TR_LATIN = new Set(['id', 'en', 'vi', 'ms', 'fil', 'pt']);
+function translate(text, from, to) {
+  from = from || 'id';
+  to = to || 'en';
+  const clean = String(text || '').trim();
+  if (!clean) return { text: '', ok: false };
+  if (from === to) return { text: clean, ok: true };
+  const norm = trNorm(clean);
+  const phrases = typeof TR_PHRASES !== 'undefined' ? TR_PHRASES : [];
+  const words = typeof TR_WORDS !== 'undefined' ? TR_WORDS : [];
+  const ph = phrases.concat(words).find(p => trNorm(p[from]) === norm);
+  if (ph && ph[to]) return { text: ph[to], ok: true };
+  const map = trWordMap(from);
+  const sep = (typeof TR_LANGS !== 'undefined' && TR_LANGS[to] && TR_LANGS[to].sep) || ' ';
+  let hit = 0;
+  const out = [];
+  clean.split(/\s+/).forEach(tok => {
+    const lead = (tok.match(/^[^\p{L}\p{N}]+/u) || [''])[0];
+    const tail = (tok.match(/[^\p{L}\p{N}]+$/u) || [''])[0];
+    const core = tok.slice(lead.length, tok.length - tail.length).toLowerCase();
+    const row = map[core];
+    if (row && row[to] !== undefined) {
+      hit++;
+      if (row[to]) out.push(lead + row[to] + tail);
+      return;
+    }
+    out.push(tok);
+  });
+  if (!hit) return { text: '', ok: false };
+  let res = out.join(sep);
+  if (TR_LATIN.has(to)) res = res.charAt(0).toUpperCase() + res.slice(1);
+  return { text: res, ok: true };
 }
 
 function runTranslate() {
-  const out = translate($('#transInput').value, state.transLang);
-  $('#transOutput').textContent = out || t('tr.empty');
+  const outEl = $('#transOutput');
+  const res = translate($('#transInput').value, state.transLang, state.transTo);
+  outEl.textContent = res.text || t('tr.notFound');
+  outEl.classList.toggle('is-muted', !res.text);
+  return res;
+}
+
+function renderTransTarget() {
+  const sel = $('#transTarget');
+  if (!sel || typeof TR_LANGS === 'undefined') return;
+  sel.innerHTML = Object.entries(TR_LANGS)
+    .map(([k, l]) => `<option value="${k}">${l.flag} ${esc(l.name)}</option>`).join('');
+  sel.value = state.transTo;
 }
 
 $('#transBtn').addEventListener('click', () => {
@@ -1986,27 +2122,56 @@ $('#transClear').addEventListener('click', () => {
   $('#transInput').value = '';
   $('#transInput').focus();
   $('#transOutput').textContent = '';
+  $('#transOutput').classList.remove('is-muted');
+});
+
+$('#transTarget').addEventListener('change', e => {
+  state.transTo = e.target.value;
+  if (state.transTo === state.transLang) {
+    state.transLang = state.transLang === 'id' ? 'en' : 'id';
+    $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === state.transLang));
+  }
+  renderPhrases();
+  runTranslate();
 });
 
 $$('.lang-pill').forEach(p => p.addEventListener('click', () => {
   if (p.classList.contains('is-active')) return;
   state.transLang = p.dataset.lang;
+  if (state.transTo === state.transLang) {
+    state.transTo = state.transLang === 'id' ? 'en' : 'id';
+    const sel = $('#transTarget');
+    if (sel) sel.value = state.transTo;
+  }
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x === p));
-  $('#transInput').value = $('#transOutput').textContent;
+  renderPhrases();
   runTranslate();
 }));
 
 $('#swapLang').addEventListener('click', () => {
-  const target = state.transLang === 'id' ? 'en' : 'id';
-  state.transLang = target;
-  $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === target));
-  $('#transInput').value = $('#transOutput').textContent;
+  const outEl = $('#transOutput');
+  const prevOut = outEl.classList.contains('is-muted') ? '' : outEl.textContent;
+  const swapPair = state.transTo === 'id' || state.transTo === 'en';
+  if (swapPair) {
+    const oldFrom = state.transLang;
+    state.transLang = state.transTo;
+    state.transTo = oldFrom;
+  } else {
+    state.transLang = state.transLang === 'id' ? 'en' : 'id';
+  }
+  $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === state.transLang));
+  const sel = $('#transTarget');
+  if (sel) sel.value = state.transTo;
+  if (swapPair && prevOut) $('#transInput').value = prevOut;
+  renderPhrases();
   runTranslate();
   toast(t('toast.langChanged'));
 });
 
 $('#copyBtn').addEventListener('click', async () => {
-  const text = $('#transOutput').textContent.trim();
+  const outEl = $('#transOutput');
+  if (outEl.classList.contains('is-muted')) return;
+  const text = outEl.textContent.trim();
   try {
     await navigator.clipboard.writeText(text);
     toast(t('toast.copied'));
@@ -2016,35 +2181,39 @@ $('#copyBtn').addEventListener('click', async () => {
 });
 
 $('#speakBtn').addEventListener('click', () => {
-  const text = $('#transOutput').textContent.trim();
-  if (!('speechSynthesis' in window)) return toast(t('toast.noVoice'));
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = state.transLang === 'en' ? 'en-US' : 'id-ID';
-  u.rate = .95;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
+  const outEl = $('#transOutput');
+  const text = outEl.textContent.trim();
+  if (!text || outEl.classList.contains('is-muted')) return toast(t('tr.empty'));
+  const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
+  speakText(text, meta.speech, { missing: t('tr.voiceMissing') });
 });
 
 function renderPhrases() {
-  $('#phrases').innerHTML = PHRASES.map(p => `
-    <button class="phrase" data-id="${p.id}">
-      <span class="phrase__txt"><b>${p.id}</b><span>${p.en}</span></span>
+  const box = $('#phrases');
+  if (!box) return;
+  const list = typeof TR_PHRASES !== 'undefined' ? TR_PHRASES : [];
+  box.innerHTML = list.map((p, i) => {
+    const tr = state.transTo === 'id' ? p.en : (p[state.transTo] || p.en);
+    return `<button class="phrase" data-ph="${i}">
+      <span class="phrase__txt"><b>${esc(p.id)}</b><span>${esc(tr)}</span></span>
       <svg><use href="#ic-speaker"/></svg>
-    </button>`).join('');
+    </button>`;
+  }).join('');
 }
 
 $('#phrases').addEventListener('click', e => {
   const b = e.target.closest('.phrase');
   if (!b) return;
-  $('#transInput').value = b.dataset.id;
+  const list = typeof TR_PHRASES !== 'undefined' ? TR_PHRASES : [];
+  const p = list[+b.dataset.ph];
+  if (!p) return;
+  $('#transInput').value = p.id;
   state.transLang = 'id';
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === 'id'));
-  runTranslate();
-  if ('speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(b.dataset.id);
-    u.lang = 'id-ID';
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+  const res = runTranslate();
+  if (res.text) {
+    const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
+    speakText(res.text, meta.speech, { missing: t('tr.voiceMissing') });
   }
   toast(t('toast.phraseDone'));
 });
@@ -2143,8 +2312,8 @@ async function admOpenPanel() {
   if (!sb) return admShowLogin();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return admShowLogin();
-  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
-  if (error || !prof || !prof.is_admin) {
+  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
+  if (error || !isAdmin) {
     await sb.auth.signOut();
     return admShowLogin('Akun ini bukan admin.');
   }
@@ -2316,7 +2485,7 @@ function admClose() {
 
 /* ============================================================
    CARI TEMAN + GPS (patch dari Navora Next.js → Supabase)
-   - Cari akun dari public.profiles (email, display_name)
+   - Cari akun lewat RPC search_profiles (email orang lain tidak pernah terbaca)
    - friendships: pending → accepted; hanya accepted yang berbagi GPS
    - locations: sharing=false membuat lat/lng NULL (tidak terlihat teman)
    - Polling 30 dtk, berhenti saat tab disembunyikan. GPS kirim maks.
@@ -2340,7 +2509,7 @@ let frMarkers = {};
 
 function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
 function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
-function frInitials(name, email) {
+function frInitials(name) {
   const s = String(name || '?').trim();
   const parts = s.split(/[\s@.]+/).filter(Boolean);
   return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
@@ -2367,7 +2536,7 @@ function frRenderPins(friends) {
     if (f.lat == null || f.lng == null) return;
     const icon = L.divIcon({
       className: 'navora-friend-pin',
-      html: '<div class="friend-pin">' + esc(frInitials(f.name, f.email)) + '</div>',
+      html: '<div class="friend-pin">' + esc(frInitials(f.name)) + '</div>',
       iconSize: [34, 34], iconAnchor: [17, 17],
     });
     const m = L.marker([f.lat, f.lng], { icon }).addTo(frFriendLayer)
@@ -2413,10 +2582,12 @@ async function frLoadFriends() {
   }
   const locBy = {};
   (loc.data || []).forEach(l => { locBy[l.user_id] = l; });
+  const freshAfter = Date.now() - 10 * 60 * 1000;
   const friends = acceptedIds.map(id => {
     const p = profs.find(x => x.id === id) || {};
     const l = locBy[id] || {};
-    return { id, name: frName(p), lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
+    const fresh = l.updated_at && Date.parse(l.updated_at) > freshAfter;
+    return { id, name: frName(p), lat: fresh ? (l.lat ?? null) : null, lng: fresh ? (l.lng ?? null) : null, updated_at: l.updated_at || null };
   });
   frLastFriends = friends;
   frRenderPins(friends);
@@ -2426,7 +2597,7 @@ async function frLoadFriends() {
 }
 
 function frRowHtml(p, btns) {
-  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p), p.email)) + '</span>' +
+  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p))) + '</span>' +
     '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
 }
 function frRenderFriendList(friends) {
@@ -2434,7 +2605,7 @@ function frRenderFriendList(friends) {
   if (!friends.length) { box.innerHTML = ''; return; }
   box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
     const hasPos = f.lat != null && f.lng != null;
-    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name, f.email)) + '</span>' +
+    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name)) + '</span>' +
       '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
       (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
       '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
