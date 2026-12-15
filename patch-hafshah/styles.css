@@ -1153,3 +1153,41 @@ img{display:block}
 .app.dark .fr-card{background:#16221f}
 .app.dark .fr-input{background:#1c2b29;color:#eae5db}
 .app.dark .fr-btn{background:#1c2b29;color:#eae5db}
+
+
+/* ---------- Pencarian Eksplorasi ---------- */
+.exs{padding:2px 16px 10px}
+.exs-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 14px;box-shadow:0 6px 18px rgba(10,45,42,.07)}
+.exs-box>svg{width:19px;height:19px;color:var(--teal);flex:none}
+.exs-box input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);padding:9px 0}
+.exs-box input::placeholder{color:var(--muted)}
+.exs-clear{flex:none;font-size:12px;font-weight:700;color:var(--orange-2,#e0752a);padding:6px 10px;border-radius:999px}
+.exs-chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.exs-chips::-webkit-scrollbar{display:none}
+.exs-chips button{flex:none;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line)}
+.exs-chips button:active{transform:scale(.97)}
+.exs-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+.exs-results{padding:4px 16px 8px}
+.exs-results__head{padding-left:0;padding-right:0}
+.exs-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.exs-grid{grid-template-columns:1fr 1fr}}
+.exs-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(10,45,42,.09)}
+.exs-card__img{position:relative;height:132px;background:var(--teal-soft)}
+.exs-card__img img{width:100%;height:100%;object-fit:cover}
+.exs-flag{position:absolute;left:12px;bottom:10px;font-size:22px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.exs-type{position:absolute;right:12px;top:10px;font-size:11px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.92);color:var(--teal-deep);padding:5px 10px;border-radius:999px}
+.exs-card__body{padding:14px 16px 16px}
+.exs-card__body h4{font-size:16.5px;line-height:1.3;color:var(--ink)}
+.exs-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.exs-snippet{font-size:13.5px;line-height:1.55;color:var(--ink);margin-top:9px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.exs-field{margin-top:10px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.exs-field small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.exs-field p{font-size:13px;line-height:1.5;color:var(--ink)}
+.exs-open{margin-top:13px;font-size:13px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:9px 16px}
+.exs-open:active{transform:scale(.97)}
+.exs-card mark{background:#ffe3b3;color:inherit;border-radius:3px;padding:0 1px}
+.exs-empty{font-size:14px;line-height:1.6;color:var(--muted);text-align:center;padding:18px 10px 22px}
+.exs-empty small{font-size:12.5px}
+.app.dark .exs-field{background:rgba(255,255,255,.05)}
+.app.dark .exs-type{background:rgba(13,58,56,.9);color:#eafffb}
+.app.dark .exs-card mark{background:#8a5a1d}

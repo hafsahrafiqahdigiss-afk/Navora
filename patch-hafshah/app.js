@@ -24,6 +24,15 @@ const I18N = {
     'auth.okRegister': 'Akun berhasil dibuat. Kamu sudah masuk.',
     'auth.welcome': 'Selamat datang, {n}',
     'search.ph': 'Cari negara atau destinasi...',
+    'exs.ph': 'Cari budaya, wisata, kuliner, kota… mis. \u201Cbudaya dan wisata di kuala lumpur\u201D',
+    'exs.hint': 'Satu pencarian untuk semua negara: budaya, wisata, kuliner, bahasa, dan oleh-oleh.',
+    'exs.results': 'Hasil pencarian', 'exs.showing': '{n} hasil untuk \u201C{q}\u201D',
+    'exs.empty': 'Tidak ada hasil untuk \u201C{q}\u201D.',
+    'exs.try': 'Coba kata lain, misalnya \u201CBali\u201D, \u201CAngkor\u201D, atau \u201Ckuliner Thailand\u201D.',
+    'exs.country': 'Negara', 'exs.region': 'Wilayah & Budaya',
+    'exs.kuliner': 'Kuliner', 'exs.budaya': 'Budaya & Adat', 'exs.bahasa': 'Bahasa', 'exs.oleh': 'Oleh-oleh',
+    'exs.detail': 'Lihat detail', 'exs.clear': 'Bersihkan',
+    'exs.chipBudaya': 'Budaya', 'exs.chipKuliner': 'Kuliner', 'exs.chipBahasa': 'Bahasa daerah', 'exs.chipOleh': 'Oleh-oleh khas',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
@@ -174,6 +183,15 @@ const I18N = {
     'auth.okRegister': 'Account created. You are signed in.',
     'auth.welcome': 'Welcome, {n}',
     'search.ph': 'Search country or destination...',
+    'exs.ph': 'Search culture, sights, food, cities\u2026 e.g. \u201Cculture and sights in Kuala Lumpur\u201D',
+    'exs.hint': 'One search for every country: culture, sights, food, language and souvenirs.',
+    'exs.results': 'Search results', 'exs.showing': '{n} results for \u201C{q}\u201D',
+    'exs.empty': 'No results for \u201C{q}\u201D.',
+    'exs.try': 'Try other words, e.g. \u201CBali\u201D, \u201CAngkor\u201D, or \u201CThai food\u201D.',
+    'exs.country': 'Country', 'exs.region': 'Region & Culture',
+    'exs.kuliner': 'Food', 'exs.budaya': 'Culture & Traditions', 'exs.bahasa': 'Language', 'exs.oleh': 'Souvenirs',
+    'exs.detail': 'View details', 'exs.clear': 'Clear',
+    'exs.chipBudaya': 'Culture', 'exs.chipKuliner': 'Food', 'exs.chipBahasa': 'Local languages', 'exs.chipOleh': 'Souvenirs',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
     'feature.pill': 'Popular this week', 'feature.title': 'Phuket, Thailand',
@@ -1228,6 +1246,138 @@ $('#worldClock').addEventListener('click', e => {
   selectCountry(b.dataset.wc);
 });
 $('#exploreFilter').addEventListener('click', () => toast(t('toast.filterSoon')));
+/* ============================================================
+   PENCARIAN EKSPLORASI — budaya, wisata, kuliner, kota, negara
+   Satu pencarian dari data GUIDE semua negara + data COUNTRIES.
+   Contoh: "budaya dan wisata di kuala lumpur" langsung ketemu.
+   ============================================================ */
+function exsNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+const EXS_STOP = new Set(['dan', 'di', 'ke', 'dari', 'yang', 'untuk', 'dengan', 'adalah', 'ini', 'itu', 'the', 'of', 'in', 'and', 'a', 'an', 'at', 'to']);
+const EXS_INTENT = {
+  budaya: 'budaya', culture: 'budaya', kuliner: 'kuliner', food: 'kuliner', culinary: 'kuliner', makanan: 'kuliner',
+  bahasa: 'bahasa', language: 'bahasa', oleh: 'oleh', souvenir: 'oleh',
+  wisata: 'any', destinasi: 'any', destination: 'any', tempat: 'any', pantai: 'any', beach: 'any',
+  gunung: 'any', mountain: 'any', alam: 'any', nature: 'any', sejarah: 'any', history: 'any',
+  kota: 'any', city: 'any', negara: 'any', country: 'any'
+};
+let EXS_INDEX = null;
+function exsBuildIndex() {
+  if (EXS_INDEX) return EXS_INDEX;
+  const out = [];
+  Object.entries(COUNTRIES).forEach(([key, c]) => {
+    const g = (typeof GUIDE !== 'undefined' && GUIDE[key]) || {};
+    out.push({
+      type: 'country', key, name: cname(c), group: '', city: c.city || '', img: c.img,
+      kuliner: '', budaya: '', bahasa: g.lang || '', oleh: '',
+      body: [c.about, g.fact, g.cityFact, g.lang, c.tag].filter(Boolean).join(' ')
+    });
+    (g.groups || []).forEach(gr => {
+      if (Array.isArray(gr.rows) && gr.rows.length) {
+        gr.rows.forEach(r => out.push({
+          type: 'row', key, name: r[0] || '', group: gr.t || '', city: '', img: c.img,
+          kuliner: r[1] || '', budaya: r[2] || '', bahasa: r[3] || '', oleh: r[4] || '',
+          body: [r[1], r[2], r[3], r[4]].filter(Boolean).join(' ')
+        }));
+      } else {
+        (gr.facts || []).forEach(f => out.push({
+          type: 'fact', key, name: f[0] || '', group: gr.t || '', city: '', img: c.img,
+          kuliner: '', budaya: '', bahasa: '', oleh: '', body: f[1] || ''
+        }));
+      }
+    });
+  });
+  EXS_INDEX = out;
+  return out;
+}
+function exsSearch(q) {
+  const words = exsNorm(q).split(/[^a-z0-9]+/).filter(Boolean);
+  const tokens = [], intents = [];
+  words.forEach(w => {
+    if (EXS_STOP.has(w)) return;
+    if (EXS_INTENT[w]) intents.push(EXS_INTENT[w]); else tokens.push(w);
+  });
+  const scored = [];
+  exsBuildIndex().forEach(it => {
+    const c = COUNTRIES[it.key] || {};
+    const name = exsNorm(it.name), grp = exsNorm(it.group), body = exsNorm(it.body);
+    const ctry = exsNorm([c.name, c.nameEn, c.city, c.popCity, it.city, it.name, it.group].filter(Boolean).join(' '));
+    let s = 0, hit = 0;
+    tokens.forEach(tok => {
+      let m = false;
+      if (name.includes(tok)) { s += 6; m = true; }
+      if (ctry.includes(tok)) { s += 4; m = true; }
+      if (grp.includes(tok)) { s += 2; m = true; }
+      if (body.includes(tok)) { s += 1; m = true; }
+      if (m) hit++;
+    });
+    intents.forEach(f => { if (f === 'any') s += 0.5; else if (it[f]) s += 2; });
+    if (it.type === 'row' && it.kuliner) s += 0.3;
+    let ok;
+    if (tokens.length >= 2) ok = hit >= tokens.length - 1;
+    else if (tokens.length === 1) ok = hit === 1;
+    else ok = intents.some(f => f === 'any' || it[f]);
+    if (ok) scored.push({ it, s });
+  });
+  scored.sort((a, b) => b.s - a.s || String(a.it.name).localeCompare(String(b.it.name)));
+  return { list: scored.slice(0, 24).map(x => x.it), tokens };
+}
+function exsMark(text, tokens) {
+  let out = esc(text);
+  tokens.forEach(tok => {
+    if (tok.length < 3) return;
+    out = out.replace(new RegExp('(' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+  });
+  return out;
+}
+function exsCard(it, tokens) {
+  const c = COUNTRIES[it.key] || {};
+  const typeLabel = it.type === 'country' ? t('exs.country') : t('exs.region');
+  const fields = [['kuliner', t('exs.kuliner')], ['budaya', t('exs.budaya')], ['bahasa', t('exs.bahasa')], ['oleh', t('exs.oleh')]]
+    .filter(([f]) => it[f])
+    .map(([f, label]) => `<div class="exs-field"><small>${label}</small><p>${exsMark(it[f], tokens)}</p></div>`).join('');
+  const snippet = it.type !== 'row' ? `<p class="exs-snippet">${exsMark(it.body, tokens)}</p>` : '';
+  return `<article class="exs-card">
+    <div class="exs-card__img"><img loading="lazy" src="${esc(it.img || '')}" alt="${esc(it.name)}"><span class="exs-flag">${c.flag || ''}</span><span class="exs-type">${esc(typeLabel)}</span></div>
+    <div class="exs-card__body">
+      <h4>${exsMark(it.name, tokens)}</h4>
+      <p class="exs-meta">${esc(c.flag || '')} ${esc(cname(c) || it.key)}${it.group ? ' · ' + esc(it.group) : ''}</p>
+      ${snippet}${fields}
+      <button type="button" class="exs-open" data-exs-open="${esc(it.key)}">${esc(t('exs.detail'))} →</button>
+    </div>
+  </article>`;
+}
+const exsInput = $('#expSearchInput'), exsBox = $('#expSearchResults'), exsGrid = $('#expSearchGrid'),
+  exsCount = $('#expSearchCount'), exsEmpty = $('#expSearchEmpty'), exsClear = $('#expSearchClear');
+let exsTimer = null;
+function exsRun() {
+  const q = exsInput.value.trim();
+  exsClear.hidden = !q;
+  if (!q) { exsBox.hidden = true; exsGrid.innerHTML = ''; return; }
+  const { list, tokens } = exsSearch(q);
+  const cleanQ = q.replace(/[<>&"]/g, '');
+  exsBox.hidden = false;
+  exsCount.textContent = fill(t('exs.showing'), { n: list.length, q: cleanQ });
+  exsGrid.innerHTML = list.map(it => exsCard(it, tokens)).join('');
+  exsEmpty.hidden = list.length > 0;
+  if (!list.length) exsEmpty.innerHTML = esc(fill(t('exs.empty'), { q: cleanQ })) + '<br><small>' + esc(t('exs.try')) + '</small>';
+}
+if (exsInput) {
+  exsInput.addEventListener('input', () => { clearTimeout(exsTimer); exsTimer = setTimeout(exsRun, 160); });
+  exsInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { exsInput.value = ''; exsRun(); }
+    if (e.key === 'Enter') { exsRun(); const b = $('#expSearchResults'); if (b && !b.hidden) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  exsClear.addEventListener('click', () => { exsInput.value = ''; exsRun(); exsInput.focus(); });
+  $('#expSearchChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-exs-chip]'); if (!b) return;
+    exsInput.value = b.dataset.exsChip; exsRun(); exsInput.focus();
+  });
+  exsGrid.addEventListener('click', e => {
+    const b = e.target.closest('[data-exs-open]'); if (!b) return;
+    openDetail(b.dataset.exsOpen);
+  });
+}
+
 /* ============================================================
    ENSIKLOPEDIA ASEAN
    ============================================================ */

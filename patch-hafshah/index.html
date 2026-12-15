@@ -205,6 +205,32 @@
         <button class="icon-btn" id="exploreFilter" aria-label="Filter"><svg><use href="#ic-layers"/></svg></button>
       </header>
 
+      <div class="exs" id="expSearch">
+        <div class="exs-box">
+          <svg><use href="#ic-search"/></svg>
+          <input id="expSearchInput" type="search" data-i18n-ph="exs.ph" placeholder="Cari budaya, wisata, kuliner, kota…" aria-label="Pencarian Eksplorasi" autocomplete="off">
+          <button type="button" class="exs-clear" id="expSearchClear" data-i18n="exs.clear" hidden>Bersihkan</button>
+        </div>
+        <div class="exs-chips" id="expSearchChips">
+          <button type="button" data-exs-chip="budaya" data-i18n="exs.chipBudaya">Budaya</button>
+          <button type="button" data-exs-chip="kuliner" data-i18n="exs.chipKuliner">Kuliner</button>
+          <button type="button" data-exs-chip="bahasa" data-i18n="exs.chipBahasa">Bahasa daerah</button>
+          <button type="button" data-exs-chip="oleh-oleh" data-i18n="exs.chipOleh">Oleh-oleh khas</button>
+          <button type="button" data-exs-chip="kuala lumpur">Kuala Lumpur</button>
+          <button type="button" data-exs-chip="bali">Bali</button>
+        </div>
+        <p class="exs-hint" data-i18n="exs.hint">Satu pencarian untuk semua negara: budaya, wisata, kuliner, bahasa, dan oleh-oleh.</p>
+      </div>
+
+      <div class="exs-results" id="expSearchResults" hidden>
+        <div class="section-head exs-results__head">
+          <h3 data-i18n="exs.results">Hasil pencarian</h3>
+          <span class="muted" id="expSearchCount"></span>
+        </div>
+        <div class="exs-grid" id="expSearchGrid"></div>
+        <p class="exs-empty" id="expSearchEmpty" hidden></p>
+      </div>
+
       <div class="feature-card" id="featureCard" role="button" tabindex="0">
         <img id="featureImg" src="img/hero.jpg" alt="Bangkok, Thailand">
         <div class="feature-card__shade"></div>
@@ -712,6 +738,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=auth1"></script>
+<script src="app.js?v=exsearch1"></script>
 </body>
 </html>
