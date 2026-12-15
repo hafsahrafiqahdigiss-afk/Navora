@@ -224,6 +224,7 @@ const I18N = {
     'friends.needOnline': 'Hubungkan dulu email aslimu di atas supaya bisa saling mencari dengan teman di perangkat lain.',
     'friends.needOnlineMsg': 'Hubungkan email aslimu dulu di bagian atas panel ini.',
     'friends.errFields': 'Email dan kata sandi wajib diisi.',
+    'friends.errEmail': 'Tulis email yang benar, contoh nama@email.com.',
     'friends.errBad': 'Email atau kata sandi salah, atau email ini sudah dipakai akun lain.',
     'friends.errConfirm': 'Akun online dibuat. Buka email untuk konfirmasi akun, lalu masuk lagi di panel ini supaya bisa mencari teman.',
     'friends.errServer': 'Pencarian teman belum aktif di server. Jalankan file supabase-update-friends.sql di Supabase, lalu coba lagi.',
@@ -452,6 +453,7 @@ const I18N = {
     'friends.needOnline': 'Connect your real email above first so you can find each other on other devices.',
     'friends.needOnlineMsg': 'Connect your real email first at the top of this panel.',
     'friends.errFields': 'Email and password are required.',
+    'friends.errEmail': 'Write a valid email, e.g. nama@email.com.',
     'friends.errBad': 'Wrong email or password, or this email is used by another account.',
     'friends.errConfirm': 'The online account is created. Open your email to confirm it, then sign in again in this panel to search for friends.',
     'friends.errServer': 'Friend search is not active on the server yet. Run supabase-update-friends.sql in Supabase, then try again.',
@@ -3627,8 +3629,9 @@ async function friendsEnsureUser() {
 }
 async function friendsConnect(email, pass) {
   if (!sb) throw new Error(t('friends.offline'));
-  email = String(email || '').trim().toLowerCase();
+  email = friendEmailClean(email).toLowerCase();
   if (!email || !pass) throw new Error(t('friends.errFields'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error(t('friends.errEmail'));
   let r = await sb.auth.signInWithPassword({ email, password: pass });
   if (r.error) {
     const nm = (currentUser() && currentUser().name) || email.split('@')[0];
@@ -3752,7 +3755,7 @@ async function friendsRemove(otherId) {
   friendsLoad();
 }
 async function friendsSearch(q) {
-  q = String(q || '').trim();
+  q = String(q || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
   if (!sb) { friendsMsg(t('friends.offline')); return; }
   if (!friendUid) { friendsMsg(t('friends.needOnlineMsg')); return; }
   if (q.length < 2) { friendsMsg(t('friends.errShort')); return; }
@@ -3828,12 +3831,33 @@ document.addEventListener('click', e => {
     else { renderFriendLocations(); toast(t('friends.locNotShared')); }
   }
 });
+function friendEmailClean(v) {
+  return String(v || '').replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, '');
+}
+let friendEmailLast = '';
+const _friendsEmailInput = $('#friendsEmail');
+if (_friendsEmailInput) {
+  friendEmailLast = _friendsEmailInput.value;
+  _friendsEmailInput.addEventListener('input', () => {
+    const raw = _friendsEmailInput.value;
+    // Sebagian browser/pengelola sandi bisa mengganti isian dengan deretan garis bawah.
+    if (raw.length >= 4 && /^[_\W]+$/.test(raw) && !/[A-Za-z0-9]/.test(raw)) {
+      _friendsEmailInput.value = friendEmailLast;
+      return;
+    }
+    const clean = friendEmailClean(raw);
+    if (clean !== raw) _friendsEmailInput.value = clean;
+    friendEmailLast = _friendsEmailInput.value;
+  });
+}
 const _friendsConnectForm = $('#friendsConnectForm');
 if (_friendsConnectForm) _friendsConnectForm.addEventListener('submit', async e => {
   e.preventDefault();
+  const emailInput = $('#friendsEmail');
+  if (emailInput) emailInput.value = friendEmailClean(emailInput.value);
   friendsMsg(t('friends.connecting'));
   try {
-    await friendsConnect($('#friendsEmail').value, $('#friendsPass').value);
+    await friendsConnect(emailInput ? emailInput.value : '', $('#friendsPass').value);
     friendsMsg('');
     await friendsLoad();
     friendsSyncShareToggle();
