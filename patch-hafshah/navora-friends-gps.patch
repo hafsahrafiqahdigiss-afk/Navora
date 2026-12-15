@@ -1,8 +1,8 @@
 From cd80231c2efd5af78c6905bc49c7df0523ebe1fd Mon Sep 17 00:00:00 2001
 From: Codebuff <noreply@codebuff.com>
 Date: Tue, 15 Dec 2026 03:49:08 +0000
-Subject: [PATCH] feat: Cari Teman + GPS Supabase, tombol lokasi saya, timeout
- cuaca (friends-patch)
+Subject: [PATCH 1/2] feat: Cari Teman + GPS Supabase, tombol lokasi saya,
+ timeout cuaca (friends-patch)
 
 ---
  app.js                      | 314 +++++++++++++++++++++++++++++++++++-
@@ -704,6 +704,182 @@ index 0000000..7d406c4
 +-- File ini hanya menghapus kebijakan baca profil untuk pengguna biasa.
 +-- Kebijakan is_admin di tabel lain (guide_entries, posts) tidak diubah.
 +-- Panel admin di app.js sekarang memakai my_is_admin().
+-- 
+2.43.0
+
+
+From e56afddca8897e70dfe246ba2405cc5f1a59cc67 Mon Sep 17 00:00:00 2001
+From: Codebuff <noreply@codebuff.com>
+Date: Tue, 15 Dec 2026 05:04:15 +0000
+Subject: [PATCH 2/2] feat: Cari Teman + GPS Supabase, panel admin aman,
+ timeout cuaca (friends-patch final)
+
+---
+ admin.js                    |  4 ++--
+ app.js                      | 25 ++++++++++++++++++++++++-
+ supabase-update-friends.sql | 27 +++++++++++++++++++++------
+ 3 files changed, 47 insertions(+), 9 deletions(-)
+
+diff --git a/admin.js b/admin.js
+index a0232f9..1466b0c 100644
+--- a/admin.js
++++ b/admin.js
+@@ -70,8 +70,8 @@ async function openPanel() {
+   if (!sb) return showLogin();
+   const { data: { user } } = await sb.auth.getUser();
+   if (!user) return showLogin();
+-  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
+-  if (error || !prof || !prof.is_admin) {
++  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
++  if (error || !isAdmin) {
+     await sb.auth.signOut();
+     return showLogin('Akun ini bukan admin.');
+   }
+diff --git a/app.js b/app.js
+index ad93229..66307ed 100644
+--- a/app.js
++++ b/app.js
+@@ -2502,6 +2502,7 @@ let frSending = false;
+ let frTimer = null;
+ let frSearchTimer = null;
+ let frSeq = 0;
++let frSearchSeq = 0;
+ let frMapRef = null;
+ let frFriendLayer = null;
+ let frMeMarker = null;
+@@ -2511,7 +2512,7 @@ function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
+ function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
+ function frInitials(name) {
+   const s = String(name || '?').trim();
+-  const parts = s.split(/[\s@.]+/).filter(Boolean);
++  const parts = s.split(/[\s@._-]+/).filter(Boolean);
+   return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+ }
+ function frName(p) { return (p && p.display_name) || 'Teman'; }
+@@ -2578,6 +2579,7 @@ async function frLoadFriends() {
+   let profs = [];
+   if (acceptedIds.length) {
+     const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
++    if (seq !== frSeq) return frLastFriends;
+     profs = pr.data || [];
+   }
+   const locBy = {};
+@@ -2629,8 +2631,11 @@ async function frRenderIncoming() {
+ async function frSearch(q) {
+   const box = $('#friendResults'); if (!box) return;
+   const query = String(q || '').trim();
++  frSearchSeq += 1;
++  const mySeq = frSearchSeq;
+   if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
+   const { data, error } = await sb.rpc('search_profiles', { q: query });
++  if (mySeq !== frSearchSeq) return;
+   if (error || !data) { box.innerHTML = ''; return; }
+   box.innerHTML = data.map(p => {
+     const st = frStatusOf(p.id);
+@@ -2717,10 +2722,28 @@ async function frSetSharing(on) {
+   }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
+ }
+ 
++function frStopAll() {
++  if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
++  frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
++  if (frTimer) { clearInterval(frTimer); frTimer = null; }
++  frUser = null; frRows = []; frLastFriends = []; frFriendLayer && frFriendLayer.clearLayers();
++  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
++  frRenderFriendList([]);
++  const inc = $('#friendIncoming'); if (inc) inc.innerHTML = '';
++  const res = $('#friendResults'); if (res) res.innerHTML = '';
++  frSetSwitch(false, true);
++  frStatus('Masuk dulu untuk GPS teman.');
++}
++
+ async function frInit() {
+   const card = $('#friendsCard');
+   if (!card) return;
+   if (!sb) { frSetSwitch(false, true); frStatus('Supabase belum diatur.'); return; }
++  if (sb.auth && sb.auth.onAuthStateChange) {
++    sb.auth.onAuthStateChange((_event, session) => {
++      if (!session) frStopAll();
++    });
++  }
+   const { data } = await sb.auth.getUser();
+   frUser = data.user || null;
+   if (!frUser) { frSetSwitch(false, true); frStatus('Masuk dulu untuk GPS teman.'); return; }
+diff --git a/supabase-update-friends.sql b/supabase-update-friends.sql
+index 7d406c4..a482b8e 100644
+--- a/supabase-update-friends.sql
++++ b/supabase-update-friends.sql
+@@ -18,16 +18,22 @@ alter table public.profiles add column if not exists display_name text;
+ 
+ create or replace function public.handle_new_user() returns trigger
+ language plpgsql security definer set search_path = public as $$
++declare
++  v_name text;
+ begin
++  v_name := coalesce(
++    nullif(new.raw_user_meta_data ->> 'name', ''),
++    nullif(new.raw_user_meta_data ->> 'display_name', ''),
++    'Teman'
++  );
++  -- Bersihkan markup HTML dan batasi panjang nama tampilan.
++  v_name := left(regexp_replace(v_name, '<[^>]*>', '', 'g'), 50);
++  if btrim(v_name) = '' then v_name := 'Teman'; end if;
+   insert into public.profiles (id, email, display_name, is_admin)
+   values (
+     new.id,
+     new.email,
+-    coalesce(
+-      nullif(new.raw_user_meta_data ->> 'name', ''),
+-      nullif(new.raw_user_meta_data ->> 'display_name', ''),
+-      'Teman'
+-    ),
++    v_name,
+     not exists (select 1 from public.profiles where is_admin)
+   )
+   on conflict (id) do update
+@@ -40,10 +46,15 @@ begin
+ end $$;
+ 
+ -- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
++-- Markup HTML dan nama terlalu panjang juga dibersihkan.
+ update public.profiles
+ set display_name = 'Teman'
+ where display_name is null or btrim(display_name) = '';
+ 
++update public.profiles
++set display_name = left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50)
++where display_name is not null and display_name <> left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50);
++
+ -- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
+ alter table public.profiles enable row level security;
+ 
+@@ -153,6 +164,7 @@ drop policy if exists "teman kirim permintaan" on public.friendships;
+ create policy "teman kirim permintaan" on public.friendships
+   for insert with check (
+     auth.uid() = requester_id
++    and requester_id <> addressee_id
+     and status = 'pending'
+     and not exists (
+       select 1 from public.friendships f
+@@ -203,7 +215,9 @@ create table if not exists public.locations (
+   -- Bila GPS mati, koordinat wajib kosong di database.
+   check (sharing = true or (lat is null and lng is null)),
+   -- Bila GPS menyala, koordinat wajib ada.
+-  check (sharing = false or (lat is not null and lng is not null))
++  check (sharing = false or (lat is not null and lng is not null)),
++  -- updated_at tidak boleh jauh di masa depan (maks. 1 menit toleransi jam).
++  check (updated_at is null or updated_at <= now() + interval '1 minute')
+ );
+ alter table public.locations enable row level security;
+ 
+@@ -237,6 +251,7 @@ create policy "gps teman accepted" on public.locations
+     sharing = true
+     and updated_at is not null
+     and updated_at > now() - interval '10 minutes'
++    and updated_at <= now() + interval '1 minute'
+     and exists (
+       select 1 from public.friendships f
+       where f.status = 'accepted'
 -- 
 2.43.0
 

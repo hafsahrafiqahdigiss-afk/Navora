@@ -47,7 +47,15 @@ Isi folder:
 - Dua permintaan berlawanan arah (A ke B dan B ke A) tidak bisa dibuat
   bersamaan. Sistem menolak yang kedua.
 - Panel admin cek status admin lewat `my_is_admin()`. Kode tidak perlu
-  membaca baris profil siapa pun.
+  membaca baris profil siapa pun. Ini berlaku untuk panel di aplikasi
+  maupun halaman admin (`admin.html`).
+- Nama tampilan dibersihkan: markup HTML dihapus dan nama dibatasi
+  50 karakter, untuk akun baru maupun akun lama.
+- `updated_at` GPS yang jauh di masa depan ditolak database.
+  Posisi teman hanya tampil bila waktunya masuk akal.
+- Setelah keluar akun, GPS langsung berhenti, pin teman hilang,
+  dan daftar teman dikosongkan. Tidak ada data akun lama yang tertinggal.
+- Hasil pencarian lama tidak menimpa hasil yang baru.
 
 ## Syarat
 

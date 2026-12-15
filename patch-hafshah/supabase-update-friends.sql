@@ -18,16 +18,22 @@ alter table public.profiles add column if not exists display_name text;
 
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare
+  v_name text;
 begin
+  v_name := coalesce(
+    nullif(new.raw_user_meta_data ->> 'name', ''),
+    nullif(new.raw_user_meta_data ->> 'display_name', ''),
+    'Teman'
+  );
+  -- Bersihkan markup HTML dan batasi panjang nama tampilan.
+  v_name := left(regexp_replace(v_name, '<[^>]*>', '', 'g'), 50);
+  if btrim(v_name) = '' then v_name := 'Teman'; end if;
   insert into public.profiles (id, email, display_name, is_admin)
   values (
     new.id,
     new.email,
-    coalesce(
-      nullif(new.raw_user_meta_data ->> 'name', ''),
-      nullif(new.raw_user_meta_data ->> 'display_name', ''),
-      'Teman'
-    ),
+    v_name,
     not exists (select 1 from public.profiles where is_admin)
   )
   on conflict (id) do update
@@ -40,9 +46,14 @@ begin
 end $$;
 
 -- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
+-- Markup HTML dan nama terlalu panjang juga dibersihkan.
 update public.profiles
 set display_name = 'Teman'
 where display_name is null or btrim(display_name) = '';
+
+update public.profiles
+set display_name = left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50)
+where display_name is not null and display_name <> left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50);
 
 -- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
 alter table public.profiles enable row level security;
@@ -153,6 +164,7 @@ drop policy if exists "teman kirim permintaan" on public.friendships;
 create policy "teman kirim permintaan" on public.friendships
   for insert with check (
     auth.uid() = requester_id
+    and requester_id <> addressee_id
     and status = 'pending'
     and not exists (
       select 1 from public.friendships f
@@ -203,7 +215,9 @@ create table if not exists public.locations (
   -- Bila GPS mati, koordinat wajib kosong di database.
   check (sharing = true or (lat is null and lng is null)),
   -- Bila GPS menyala, koordinat wajib ada.
-  check (sharing = false or (lat is not null and lng is not null))
+  check (sharing = false or (lat is not null and lng is not null)),
+  -- updated_at tidak boleh jauh di masa depan (maks. 1 menit toleransi jam).
+  check (updated_at is null or updated_at <= now() + interval '1 minute')
 );
 alter table public.locations enable row level security;
 
@@ -237,6 +251,7 @@ create policy "gps teman accepted" on public.locations
     sharing = true
     and updated_at is not null
     and updated_at > now() - interval '10 minutes'
+    and updated_at <= now() + interval '1 minute'
     and exists (
       select 1 from public.friendships f
       where f.status = 'accepted'

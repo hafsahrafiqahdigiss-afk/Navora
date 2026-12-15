@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NAVORA Admin</title>
+<style>
+  :root{
+    --teal:#1f6f68; --teal-2:#2f8b83; --cream:#f7f3ea; --ink:#12211f;
+    --muted:#6b7c79; --line:rgba(18,33,31,.12);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;background:#0f1b1a;color:#eae5db;
+    font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{font-weight:700;letter-spacing:.02em;font-size:16px}
+  .brand span{color:#8fd0c7;font-weight:500}
+  .card{background:#16221f;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px;margin-bottom:16px}
+  h1{font-size:19px;margin:0 0 4px}
+  h2{font-size:15px;margin:0 0 12px}
+  .sub{font-size:12px;color:#93a5a2;margin:0 0 14px}
+  label{display:grid;gap:6px;margin-bottom:12px;font-size:12px;color:#93a5a2}
+  label[hidden],[hidden]{display:none!important}
+  input,select,textarea{
+    width:100%;background:#1c2b29;border:1px solid rgba(255,255,255,.1);color:#eae5db;
+    border-radius:12px;padding:11px 12px;font:inherit;outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--teal-2)}
+  textarea{resize:vertical}
+  .btn{
+    width:100%;background:var(--teal-2);color:#fff;border:0;border-radius:12px;
+    padding:12px;font:inherit;font-weight:600;cursor:pointer;
+  }
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn--ghost{background:transparent;border:1px solid rgba(255,255,255,.16);color:#eae5db;width:auto;padding:8px 14px;font-size:12px}
+  .link{background:none;border:0;color:#8fd0c7;font:inherit;font-size:12px;padding:12px 0 0;cursor:pointer;text-decoration:underline}
+  .msg{font-size:12px;margin:10px 0 0;min-height:18px;color:#f0b3a8}
+  .msg.ok{color:#8fd0c7}
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);padding:4px;border-radius:999px;margin-bottom:16px}
+  .tabs button{flex:1;background:none;border:0;color:#93a5a2;font:inherit;font-size:12px;font-weight:600;padding:9px;border-radius:999px;cursor:pointer}
+  .tabs button.is-active{background:#223330;color:#fff}
+  .list{display:grid;gap:10px}
+  .item{display:flex;gap:12px;align-items:center;background:#16221f;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px}
+  .item img,.item video{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#0d1615}
+  .item__txt{flex:1;min-width:0}
+  .item__txt b{display:block;font-size:13px}
+  .item__txt small{display:block;font-size:11px;color:#93a5a2}
+  .item__txt p{font-size:11.5px;color:#b9c8c5;margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .del{background:#3a2320;color:#f0b3a8;border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:11px;cursor:pointer;flex:none}
+  .empty{font-size:12px;color:#93a5a2;padding:8px 2px}
+  .who{font-size:11px;color:#93a5a2;margin-right:10px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">NAVORA <span>Admin</span></div>
+    <div>
+      <span class="who" id="who"></span>
+      <button class="btn btn--ghost" id="logout" hidden>Keluar</button>
+    </div>
+  </header>
+
+  <section class="card" id="loginView">
+    <h1>Masuk admin</h1>
+    <p class="sub">Halaman ini tidak tertaut dari aplikasi. Simpan alamatnya untuk kamu sendiri.</p>
+    <label>Email <input id="email" type="email" autocomplete="username" placeholder="admin@email.com"></label>
+    <label>Kata sandi <input id="password" type="password" autocomplete="current-password" placeholder="••••••"></label>
+    <button class="btn" id="loginBtn">Masuk</button>
+    <p class="msg" id="loginMsg"></p>
+    <button class="link" id="signupBtn">Buat akun admin pertama</button>
+  </section>
+
+  <section id="panelView" hidden>
+    <div class="tabs">
+      <button class="is-active" data-tab="isi">Isi ASEAN</button>
+      <button data-tab="jurnal">Jurnal</button>
+    </div>
+
+    <div id="tabIsi">
+      <form class="card" id="entryForm">
+        <h2>Tambah isi ASEAN</h2>
+        <p class="sub">Kuliner, tradisi, oleh-oleh, dan bahasa. Untuk bahasa: tulis frasa lokal di Judul dan artinya di Keterangan. Tanpa unggah audio, aplikasi membacakannya otomatis.</p>
+        <label>Negara <select id="eCountry"></select></label>
+        <label>Bagian
+          <select id="eSection">
+            <option value="food">Makanan khas</option>
+            <option value="tradition">Tradisi</option>
+            <option value="gift">Oleh-oleh rekomendasi</option>
+            <option value="language">Bahasa (teks + suara)</option>
+          </select>
+        </label>
+        <label>Judul <input id="eTitle" maxlength="80" required placeholder="Contoh: Pad Thai"></label>
+        <label>Keterangan <textarea id="eBody" rows="3" maxlength="500" placeholder="Cerita singkat, atau arti frasa bahasa."></textarea></label>
+        <label>Foto (opsional) <input id="ePhoto" type="file" accept="image/*"></label>
+        <label id="eAudioWrap" hidden>Audio bahasa (opsional, maks. 8 MB) <input id="eAudio" type="file" accept="audio/*"></label>
+        <button class="btn" type="submit" id="entrySave">Simpan</button>
+        <p class="msg" id="entryMsg"></p>
+      </form>
+      <div class="list" id="entryList"></div>
+    </div>
+
+    <div id="tabJurnal" hidden>
+      <p class="sub">Hapus postingan jurnal milik siapa pun. Pemilik postingan juga bisa menghapus miliknya sendiri dari aplikasi.</p>
+      <div class="list" id="postList"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

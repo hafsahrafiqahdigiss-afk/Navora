@@ -2502,6 +2502,7 @@ let frSending = false;
 let frTimer = null;
 let frSearchTimer = null;
 let frSeq = 0;
+let frSearchSeq = 0;
 let frMapRef = null;
 let frFriendLayer = null;
 let frMeMarker = null;
@@ -2511,7 +2512,7 @@ function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
 function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
 function frInitials(name) {
   const s = String(name || '?').trim();
-  const parts = s.split(/[\s@.]+/).filter(Boolean);
+  const parts = s.split(/[\s@._-]+/).filter(Boolean);
   return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
 }
 function frName(p) { return (p && p.display_name) || 'Teman'; }
@@ -2578,6 +2579,7 @@ async function frLoadFriends() {
   let profs = [];
   if (acceptedIds.length) {
     const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
+    if (seq !== frSeq) return frLastFriends;
     profs = pr.data || [];
   }
   const locBy = {};
@@ -2629,8 +2631,11 @@ async function frRenderIncoming() {
 async function frSearch(q) {
   const box = $('#friendResults'); if (!box) return;
   const query = String(q || '').trim();
+  frSearchSeq += 1;
+  const mySeq = frSearchSeq;
   if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
   const { data, error } = await sb.rpc('search_profiles', { q: query });
+  if (mySeq !== frSearchSeq) return;
   if (error || !data) { box.innerHTML = ''; return; }
   box.innerHTML = data.map(p => {
     const st = frStatusOf(p.id);
@@ -2717,10 +2722,28 @@ async function frSetSharing(on) {
   }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
 }
 
+function frStopAll() {
+  if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
+  frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
+  if (frTimer) { clearInterval(frTimer); frTimer = null; }
+  frUser = null; frRows = []; frLastFriends = []; frFriendLayer && frFriendLayer.clearLayers();
+  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
+  frRenderFriendList([]);
+  const inc = $('#friendIncoming'); if (inc) inc.innerHTML = '';
+  const res = $('#friendResults'); if (res) res.innerHTML = '';
+  frSetSwitch(false, true);
+  frStatus('Masuk dulu untuk GPS teman.');
+}
+
 async function frInit() {
   const card = $('#friendsCard');
   if (!card) return;
   if (!sb) { frSetSwitch(false, true); frStatus('Supabase belum diatur.'); return; }
+  if (sb.auth && sb.auth.onAuthStateChange) {
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (!session) frStopAll();
+    });
+  }
   const { data } = await sb.auth.getUser();
   frUser = data.user || null;
   if (!frUser) { frSetSwitch(false, true); frStatus('Masuk dulu untuk GPS teman.'); return; }
