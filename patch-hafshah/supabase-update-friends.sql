@@ -1,16 +1,20 @@
 -- ============================================================
--- NAVORA — tambahan: Cari Teman + GPS teman (dari Navora Next.js/D1)
--- Jalankan SEKALI di Supabase: menu SQL Editor > tempel isi ini > Run.
--- Aman dijalankan ulang. Tidak menghapus data lama.
+-- NAVORA — Cari Teman + GPS teman (Supabase)
+-- Jalankan SEKALI di SQL Editor, lalu Run. Aman dijalankan ulang.
+-- SQL ini tidak menghapus data lama.
 --
--- Syarat: Akun Supabase aktif (signUp/signIn). Cara pakai di aplikasi:
--- teman ditemukan dari tabel public.profiles (email, display_name).
--- =================================================================
+-- Privasi:
+-- - Email di public.profiles TIDAK bisa dibaca pengguna lain.
+--   Kebijakan lama "profil cari teman" dan "profil sendiri" untuk
+--   SELECT pada profiles dihapus di bawah agar tidak ada jalan baca email.
+-- - Pencarian teman hanya lewat fungsi search_profiles di bawah.
+--   Email hanya cocok bila ditulis persis. Hasilnya hanya id + nama.
+-- - GPS teman hanya terbaca bila: pertemanan accepted DAN sharing=true.
+-- ============================================================
 
--- ---------- 0. Nama tampilan di profil ----------
+-- ---------- 0. Nama tampilan ----------
 alter table public.profiles add column if not exists display_name text;
 
--- Isi nama dari metadata akun saat daftar (bila ada).
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
@@ -18,25 +22,114 @@ begin
   values (
     new.id,
     new.email,
-    coalesce(new.raw_user_meta_data ->> 'name', new.raw_user_meta_data ->> 'display_name', split_part(coalesce(new.email, ''), '@', 1)),
+    coalesce(
+      nullif(new.raw_user_meta_data ->> 'name', ''),
+      nullif(new.raw_user_meta_data ->> 'display_name', ''),
+      'Teman'
+    ),
     not exists (select 1 from public.profiles where is_admin)
   )
   on conflict (id) do update
     set email = excluded.email,
-        display_name = coalesce(public.profiles.display_name, excluded.display_name);
+        display_name = case
+          when public.profiles.display_name = 'Teman' then excluded.display_name
+          else public.profiles.display_name
+        end;
   return new;
 end $$;
 
--- Profil lama: isi display_name dari email bila kosong.
+-- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
 update public.profiles
-set display_name = split_part(email, '@', 1)
-where display_name is null and email is not null;
+set display_name = 'Teman'
+where display_name is null or btrim(display_name) = '';
 
--- Semua pengguna yang sudah masuk dapat melihat profil teman
--- untuk pencarian. Profil hanya berisi id, email, nama, admin.
+-- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
+alter table public.profiles enable row level security;
+
+drop policy if exists "profil sendiri" on public.profiles;
 drop policy if exists "profil cari teman" on public.profiles;
-create policy "profil cari teman" on public.profiles
-  for select using (auth.uid() is not null);
+-- Baca milik sendiri saja: kode admin lama perlu is_admin milik sendiri.
+-- Email milik sendiri tidak dibagi ke orang lain oleh kebijakan ini.
+drop policy if exists "profil baca sendiri" on public.profiles;
+create policy "profil baca sendiri" on public.profiles
+  for select using (auth.uid() = id);
+-- Admin panel membaca is_admin milik sendiri lewat fungsi di bawah,
+-- bukan lewat SELECT langsung ke profiles (lihat bagian 5).
+
+-- Pencarian teman. Keamanan:
+-- - Harus sudah masuk (auth.uid() tidak boleh null).
+-- - Nama: cocok sebagian, minimal 2 huruf.
+-- - Email: hanya cocok persis (lower), bukan sebagian.
+-- - Hasil hanya id + display_name. Email tidak pernah keluar.
+create or replace function public.search_profiles(q text)
+returns table (id uuid, display_name text)
+language plpgsql security definer set search_path = public as $$
+declare
+  term text := btrim(coalesce(q, ''));
+begin
+  if auth.uid() is null then
+    return;
+  end if;
+  if length(term) < 2 then
+    return;
+  end if;
+  return query
+  select p.id, coalesce(p.display_name, 'Teman')
+  from public.profiles p
+  where p.id <> auth.uid()
+    and (
+      p.display_name ilike '%' || replace(replace(term, '\', '\\'), '%', '\%') || '%'
+      or lower(p.email) = lower(term)
+    )
+  order by p.display_name nulls last, p.id
+  limit 10;
+end $$;
+
+revoke all on function public.search_profiles(text) from public;
+grant execute on function public.search_profiles(text) to authenticated;
+
+-- Detail nama teman (accepted, atau pengirim permintaan pending ke saya).
+-- Hasil hanya id + nama. Email tidak ikut.
+create or replace function public.friend_profiles(ids uuid[])
+returns table (id uuid, display_name text)
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or ids is null or cardinality(ids) = 0 then
+    return;
+  end if;
+  return query
+  select p.id, coalesce(p.display_name, 'Teman')
+  from public.profiles p
+  where p.id = any(ids)
+    and exists (
+      select 1 from public.friendships f
+      where (
+        f.status = 'accepted'
+        and (
+          (f.requester_id = auth.uid() and f.addressee_id = p.id)
+          or
+          (f.addressee_id = auth.uid() and f.requester_id = p.id)
+        )
+      ) or (
+        f.status = 'pending'
+        and f.requester_id = p.id
+        and f.addressee_id = auth.uid()
+      )
+    );
+end $$;
+
+revoke all on function public.friend_profiles(uuid[]) from public;
+grant execute on function public.friend_profiles(uuid[]) to authenticated;
+
+-- Status admin milik sendiri, untuk panel admin.
+create or replace function public.my_is_admin()
+returns boolean
+language sql security definer set search_path = public as $$
+  select coalesce((select p.is_admin from public.profiles p where p.id = auth.uid()), false);
+$$;
+
+revoke all on function public.my_is_admin() from public;
+grant execute on function public.my_is_admin() to authenticated;
 
 -- ---------- 1. Pertemanan ----------
 create table if not exists public.friendships (
@@ -55,27 +148,57 @@ drop policy if exists "teman lihat milik sendiri" on public.friendships;
 create policy "teman lihat milik sendiri" on public.friendships
   for select using (auth.uid() = requester_id or auth.uid() = addressee_id);
 
+-- Kirim permintaan: harus dari diri sendiri, status harus standar.
 drop policy if exists "teman kirim permintaan" on public.friendships;
 create policy "teman kirim permintaan" on public.friendships
-  for insert with check (auth.uid() = requester_id);
+  for insert with check (
+    auth.uid() = requester_id
+    and status = 'pending'
+  );
 
--- Terima/tolak hanya oleh penerima permintaan (addressee).
+-- Terima permintaan: hanya penerima, dan hanya dari pending ke accepted.
+-- Kolom lain tidak bisa diubah pengguna lewat API karena trigger di bawah.
 drop policy if exists "teman jawab permintaan" on public.friendships;
 create policy "teman jawab permintaan" on public.friendships
   for update using (auth.uid() = addressee_id and status = 'pending')
-  with check (auth.uid() = addressee_id);
+  with check (auth.uid() = addressee_id and status = 'accepted');
 
 drop policy if exists "teman hapus milik sendiri" on public.friendships;
 create policy "teman hapus milik sendiri" on public.friendships
   for delete using (auth.uid() = requester_id or auth.uid() = addressee_id);
 
+-- Trigger: kunci kolom saat update. Hanya status boleh berubah,
+-- dan hanya pending -> accepted oleh penerima.
+create or replace function public.lock_friendship_update() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.requester_id is distinct from old.requester_id
+     or new.addressee_id is distinct from old.addressee_id
+     or new.created_at is distinct from old.created_at then
+    raise exception 'Kolom pertemanan tidak bisa diubah.';
+  end if;
+  if not (old.status = 'pending' and new.status = 'accepted') then
+    raise exception 'Status hanya bisa berubah dari pending ke accepted.';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists trg_lock_friendship_update on public.friendships;
+create trigger trg_lock_friendship_update
+  before update on public.friendships
+  for each row execute function public.lock_friendship_update();
+
 -- ---------- 2. Lokasi GPS ----------
 create table if not exists public.locations (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  lat double precision,
-  lng double precision,
+  lat double precision check (lat is null or (lat >= -90 and lat <= 90)),
+  lng double precision check (lng is null or (lng >= -180 and lng <= 180)),
   sharing boolean not null default false,
-  updated_at timestamptz
+  updated_at timestamptz,
+  -- Bila GPS mati, koordinat wajib kosong di database.
+  check (sharing = true or (lat is null and lng is null)),
+  -- Bila GPS menyala, koordinat wajib ada.
+  check (sharing = false or (lat is not null and lng is not null))
 );
 alter table public.locations enable row level security;
 
@@ -96,8 +219,7 @@ drop policy if exists "gps hapus milik sendiri" on public.locations;
 create policy "gps hapus milik sendiri" on public.locations
   for delete using (auth.uid() = user_id);
 
--- Teman yang sudah accepted DAN sedang sharing bisa membaca lokasi.
--- Bila sharing dimatikan, lat/lng di aplikasi dibuat NULL, jadi tetap kosong.
+-- Teman accepted DAN sharing=true saja yang bisa membaca.
 drop policy if exists "gps teman accepted" on public.locations;
 create policy "gps teman accepted" on public.locations
   for select using (
@@ -112,3 +234,15 @@ create policy "gps teman accepted" on public.locations
         )
     )
   );
+
+-- Database lama yang sudah punya baris sharing=false dengan koordinat:
+-- kosongkan koordinatnya sekarang.
+update public.locations set lat = null, lng = null
+where sharing = false and (lat is not null or lng is not null);
+
+-- ---------- 3. Catatan migrasi ----------
+-- Kebijakan profiles lain di luar file ini (mis. untuk admin.js)
+-- tetap berlaku bila ada. File ini hanya menghapus dua kebijakan
+-- baca profil di atas. Uji panel admin setelah Run: bila panel
+-- admin tidak bisa cek is_admin, jalankan grant baca milik sendiri
+-- hanya untuk kolom is_admin lewat my_is_admin() di kode admin.

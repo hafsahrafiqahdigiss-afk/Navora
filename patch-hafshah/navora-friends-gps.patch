@@ -1,19 +1,19 @@
-From cc10f46a091401ca7de77bafc5fb8a2f3022a336 Mon Sep 17 00:00:00 2001
+From c9d72bd383fad55501be090cbb32f5bc695d9d96 Mon Sep 17 00:00:00 2001
 From: Codebuff <noreply@codebuff.com>
 Date: Tue, 15 Dec 2026 03:49:08 +0000
 Subject: [PATCH] feat: Cari Teman + GPS Supabase, tombol lokasi saya, timeout
  cuaca (friends-patch)
 
 ---
- app.js                      | 310 +++++++++++++++++++++++++++++++++++-
+ app.js                      | 308 +++++++++++++++++++++++++++++++++++-
  index.html                  |  17 ++
  styles.css                  |  32 ++++
- supabase-update-friends.sql | 114 +++++++++++++
- 4 files changed, 471 insertions(+), 2 deletions(-)
+ supabase-update-friends.sql | 248 +++++++++++++++++++++++++++++
+ 4 files changed, 603 insertions(+), 2 deletions(-)
  create mode 100644 supabase-update-friends.sql
 
 diff --git a/app.js b/app.js
-index 306579b..3164a1e 100644
+index 306579b..20ad183 100644
 --- a/app.js
 +++ b/app.js
 @@ -421,7 +421,9 @@ async function loadLiveWeather() {
@@ -52,7 +52,7 @@ index 306579b..3164a1e 100644
    map.flyTo([p.lat, p.lng], 5, { duration: .8 });
    toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
  });
-@@ -2303,6 +2313,300 @@ function admClose() {
+@@ -2303,6 +2313,298 @@ function admClose() {
    star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
  })();
  
@@ -84,11 +84,11 @@ index 306579b..3164a1e 100644
 +function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
 +function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
 +function frInitials(name, email) {
-+  const s = String(name || email || '?').trim();
++  const s = String(name || '?').trim();
 +  const parts = s.split(/[\s@.]+/).filter(Boolean);
 +  return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
 +}
-+function frName(p) { return (p && (p.display_name || p.email)) || 'Teman'; }
++function frName(p) { return (p && p.display_name) || 'Teman'; }
 +function frSetSwitch(on, disabled) {
 +  const sw = $('#gpsToggle');
 +  if (!sw) return;
@@ -143,7 +143,7 @@ index 306579b..3164a1e 100644
 +  const seq = ++frSeq;
 +  const [fr, loc] = await Promise.all([
 +    sb.from('friendships').select('requester_id,addressee_id,status').or('requester_id.eq.' + me + ',addressee_id.eq.' + me),
-+    sb.from('locations').select('user_id,lat,lng,sharing,updated_at'),
++    sb.from('locations').select('user_id,lat,lng,sharing,updated_at').eq('sharing', true),
 +  ]);
 +  if (seq !== frSeq) return frLastFriends;
 +  frRows = fr.data || [];
@@ -151,7 +151,7 @@ index 306579b..3164a1e 100644
 +  frRows.forEach(r => { if (r.status === 'accepted') acceptedIds.push(r.requester_id === me ? r.addressee_id : r.requester_id); });
 +  let profs = [];
 +  if (acceptedIds.length) {
-+    const pr = await sb.from('profiles').select('id,email,display_name').in('id', acceptedIds);
++    const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
 +    profs = pr.data || [];
 +  }
 +  const locBy = {};
@@ -159,7 +159,7 @@ index 306579b..3164a1e 100644
 +  const friends = acceptedIds.map(id => {
 +    const p = profs.find(x => x.id === id) || {};
 +    const l = locBy[id] || {};
-+    return { id, name: frName(p), email: p.email || '', lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
++    return { id, name: frName(p), lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
 +  });
 +  frLastFriends = friends;
 +  frRenderPins(friends);
@@ -170,7 +170,7 @@ index 306579b..3164a1e 100644
 +
 +function frRowHtml(p, btns) {
 +  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p), p.email)) + '</span>' +
-+    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>' + esc(p.email || '') + '</small></span>' + btns + '</div>';
++    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
 +}
 +function frRenderFriendList(friends) {
 +  const box = $('#friendList'); if (!box) return;
@@ -178,7 +178,7 @@ index 306579b..3164a1e 100644
 +  box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
 +    const hasPos = f.lat != null && f.lng != null;
 +    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name, f.email)) + '</span>' +
-+      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + esc(f.email) + (hasPos ? ' · GPS menyala' : ' · GPS mati') + '</small></span>' +
++      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
 +      (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
 +      '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
 +  }).join('');
@@ -188,7 +188,7 @@ index 306579b..3164a1e 100644
 +  const pending = frRows.filter(r => r.status === 'pending' && r.addressee_id === frUser.id);
 +  if (!pending.length) { box.innerHTML = ''; return; }
 +  const ids = pending.map(r => r.requester_id);
-+  const pr = await sb.from('profiles').select('id,email,display_name').in('id', ids);
++  const pr = await sb.rpc('friend_profiles', { ids });
 +  const profs = pr.data || [];
 +  box.innerHTML = '<p class="fr-label">Permintaan masuk</p>' + pending.map(r => {
 +    const p = profs.find(x => x.id === r.requester_id) || { id: r.requester_id };
@@ -202,12 +202,7 @@ index 306579b..3164a1e 100644
 +  const box = $('#friendResults'); if (!box) return;
 +  const query = String(q || '').trim();
 +  if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
-+  const like = '%' + query.replace(/[%_]/g, '') + '%';
-+  const { data, error } = await sb.from('profiles')
-+    .select('id,email,display_name')
-+    .neq('id', frUser.id)
-+    .or('email.ilike.' + like + ',display_name.ilike.' + like)
-+    .limit(10);
++  const { data, error } = await sb.rpc('search_profiles', { q: query });
 +  if (error || !data) { box.innerHTML = ''; return; }
 +  box.innerHTML = data.map(p => {
 +    const st = frStatusOf(p.id);
@@ -240,7 +235,7 @@ index 306579b..3164a1e 100644
 +      frMsg('Teman dihapus.');
 +    }
 +  } catch (e) {
-+    frMsg('Gagal: ' + (e.message || 'coba lagi'));
++    frMsg('Gagal. Coba lagi.');
 +    return;
 +  }
 +  await frLoadFriends();
@@ -256,6 +251,9 @@ index 306579b..3164a1e 100644
 +  if (!error) { frLastSent = Date.now(); frLastPos = { lat, lng }; }
 +}
 +
++function frWatchErr(err) {
++  if (err && err.code === 1 && frSharing) frSetSharing(false);
++}
 +function frOnPos(pos) {
 +  const lat = pos.coords.latitude, lng = pos.coords.longitude;
 +  frMyPos = { lat, lng };
@@ -284,7 +282,7 @@ index 306579b..3164a1e 100644
 +    frOnPos(pos);
 +    await frSendPos(pos.coords.latitude, pos.coords.longitude);
 +    frStatus('GPS menyala. Teman accepted bisa melihat lokasi Anda.');
-+    frWatchId = navigator.geolocation.watchPosition(frOnPos, () => {}, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
++    frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
 +  }, () => {
 +    frSetSwitch(false, false);
 +    frMsg('Izin lokasi ditolak. GPS tetap mati.');
@@ -307,7 +305,7 @@ index 306579b..3164a1e 100644
 +    frSharing = true;
 +    frSetSwitch(true, false);
 +    if (mine.data.lat != null) { frMyPos = { lat: mine.data.lat, lng: mine.data.lng }; frRenderMe(); }
-+    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, () => {}, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
++    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
 +  }
 +  await frLoadFriends();
 +  if (frTimer) clearInterval(frTimer);
@@ -353,7 +351,7 @@ index 306579b..3164a1e 100644
  /* ============================================================
     INIT
     ============================================================ */
-@@ -2327,4 +2631,6 @@ function admClose() {
+@@ -2327,4 +2629,6 @@ function admClose() {
    setInterval(clockTick, 1000);
    loadLiveWeather();
    setInterval(loadLiveWeather, 600000);
@@ -361,7 +359,7 @@ index 306579b..3164a1e 100644
 +  frInit();
  })();
 diff --git a/index.html b/index.html
-index 6b8a717..b50f36b 100644
+index 6b8a717..70ad135 100644
 --- a/index.html
 +++ b/index.html
 @@ -140,6 +140,23 @@
@@ -378,7 +376,7 @@ index 6b8a717..b50f36b 100644
 +          <span>Lokasi GPS saya</span>
 +          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
 +        </label>
-+        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama atau email teman..." autocomplete="off">
++        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
 +        <div id="friendResults" class="fr-list"></div>
 +        <div id="friendIncoming" class="fr-list"></div>
 +        <div id="friendList" class="fr-list"></div>
@@ -430,23 +428,27 @@ index 11158af..786ec1e 100644
 +.app.dark .fr-btn{background:#1c2b29;color:#eae5db}
 diff --git a/supabase-update-friends.sql b/supabase-update-friends.sql
 new file mode 100644
-index 0000000..ce55387
+index 0000000..5bed3f1
 --- /dev/null
 +++ b/supabase-update-friends.sql
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,248 @@
 +-- ============================================================
-+-- NAVORA — tambahan: Cari Teman + GPS teman (dari Navora Next.js/D1)
-+-- Jalankan SEKALI di Supabase: menu SQL Editor > tempel isi ini > Run.
-+-- Aman dijalankan ulang. Tidak menghapus data lama.
++-- NAVORA — Cari Teman + GPS teman (Supabase)
++-- Jalankan SEKALI di SQL Editor, lalu Run. Aman dijalankan ulang.
++-- SQL ini tidak menghapus data lama.
 +--
-+-- Syarat: Akun Supabase aktif (signUp/signIn). Cara pakai di aplikasi:
-+-- teman ditemukan dari tabel public.profiles (email, display_name).
-+-- =================================================================
++-- Privasi:
++-- - Email di public.profiles TIDAK bisa dibaca pengguna lain.
++--   Kebijakan lama "profil cari teman" dan "profil sendiri" untuk
++--   SELECT pada profiles dihapus di bawah agar tidak ada jalan baca email.
++-- - Pencarian teman hanya lewat fungsi search_profiles di bawah.
++--   Email hanya cocok bila ditulis persis. Hasilnya hanya id + nama.
++-- - GPS teman hanya terbaca bila: pertemanan accepted DAN sharing=true.
++-- ============================================================
 +
-+-- ---------- 0. Nama tampilan di profil ----------
++-- ---------- 0. Nama tampilan ----------
 +alter table public.profiles add column if not exists display_name text;
 +
-+-- Isi nama dari metadata akun saat daftar (bila ada).
 +create or replace function public.handle_new_user() returns trigger
 +language plpgsql security definer set search_path = public as $$
 +begin
@@ -454,25 +456,114 @@ index 0000000..ce55387
 +  values (
 +    new.id,
 +    new.email,
-+    coalesce(new.raw_user_meta_data ->> 'name', new.raw_user_meta_data ->> 'display_name', split_part(coalesce(new.email, ''), '@', 1)),
++    coalesce(
++      nullif(new.raw_user_meta_data ->> 'name', ''),
++      nullif(new.raw_user_meta_data ->> 'display_name', ''),
++      'Teman'
++    ),
 +    not exists (select 1 from public.profiles where is_admin)
 +  )
 +  on conflict (id) do update
 +    set email = excluded.email,
-+        display_name = coalesce(public.profiles.display_name, excluded.display_name);
++        display_name = case
++          when public.profiles.display_name = 'Teman' then excluded.display_name
++          else public.profiles.display_name
++        end;
 +  return new;
 +end $$;
 +
-+-- Profil lama: isi display_name dari email bila kosong.
++-- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
 +update public.profiles
-+set display_name = split_part(email, '@', 1)
-+where display_name is null and email is not null;
++set display_name = 'Teman'
++where display_name is null or btrim(display_name) = '';
 +
-+-- Semua pengguna yang sudah masuk dapat melihat profil teman
-+-- untuk pencarian. Profil hanya berisi id, email, nama, admin.
++-- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
++alter table public.profiles enable row level security;
++
++drop policy if exists "profil sendiri" on public.profiles;
 +drop policy if exists "profil cari teman" on public.profiles;
-+create policy "profil cari teman" on public.profiles
-+  for select using (auth.uid() is not null);
++-- Baca milik sendiri saja: kode admin lama perlu is_admin milik sendiri.
++-- Email milik sendiri tidak dibagi ke orang lain oleh kebijakan ini.
++drop policy if exists "profil baca sendiri" on public.profiles;
++create policy "profil baca sendiri" on public.profiles
++  for select using (auth.uid() = id);
++-- Admin panel membaca is_admin milik sendiri lewat fungsi di bawah,
++-- bukan lewat SELECT langsung ke profiles (lihat bagian 5).
++
++-- Pencarian teman. Keamanan:
++-- - Harus sudah masuk (auth.uid() tidak boleh null).
++-- - Nama: cocok sebagian, minimal 2 huruf.
++-- - Email: hanya cocok persis (lower), bukan sebagian.
++-- - Hasil hanya id + display_name. Email tidak pernah keluar.
++create or replace function public.search_profiles(q text)
++returns table (id uuid, display_name text)
++language plpgsql security definer set search_path = public as $$
++declare
++  term text := btrim(coalesce(q, ''));
++begin
++  if auth.uid() is null then
++    return;
++  end if;
++  if length(term) < 2 then
++    return;
++  end if;
++  return query
++  select p.id, coalesce(p.display_name, 'Teman')
++  from public.profiles p
++  where p.id <> auth.uid()
++    and (
++      p.display_name ilike '%' || replace(replace(term, '\', '\\'), '%', '\%') || '%'
++      or lower(p.email) = lower(term)
++    )
++  order by p.display_name nulls last, p.id
++  limit 10;
++end $$;
++
++revoke all on function public.search_profiles(text) from public;
++grant execute on function public.search_profiles(text) to authenticated;
++
++-- Detail nama teman (accepted, atau pengirim permintaan pending ke saya).
++-- Hasil hanya id + nama. Email tidak ikut.
++create or replace function public.friend_profiles(ids uuid[])
++returns table (id uuid, display_name text)
++language plpgsql security definer set search_path = public as $$
++begin
++  if auth.uid() is null or ids is null or cardinality(ids) = 0 then
++    return;
++  end if;
++  return query
++  select p.id, coalesce(p.display_name, 'Teman')
++  from public.profiles p
++  where p.id = any(ids)
++    and exists (
++      select 1 from public.friendships f
++      where (
++        f.status = 'accepted'
++        and (
++          (f.requester_id = auth.uid() and f.addressee_id = p.id)
++          or
++          (f.addressee_id = auth.uid() and f.requester_id = p.id)
++        )
++      ) or (
++        f.status = 'pending'
++        and f.requester_id = p.id
++        and f.addressee_id = auth.uid()
++      )
++    );
++end $$;
++
++revoke all on function public.friend_profiles(uuid[]) from public;
++grant execute on function public.friend_profiles(uuid[]) to authenticated;
++
++-- Status admin milik sendiri, untuk panel admin.
++create or replace function public.my_is_admin()
++returns boolean
++language sql security definer set search_path = public as $$
++  select coalesce((select p.is_admin from public.profiles p where p.id = auth.uid()), false);
++$$;
++
++revoke all on function public.my_is_admin() from public;
++grant execute on function public.my_is_admin() to authenticated;
 +
 +-- ---------- 1. Pertemanan ----------
 +create table if not exists public.friendships (
@@ -491,27 +582,57 @@ index 0000000..ce55387
 +create policy "teman lihat milik sendiri" on public.friendships
 +  for select using (auth.uid() = requester_id or auth.uid() = addressee_id);
 +
++-- Kirim permintaan: harus dari diri sendiri, status harus standar.
 +drop policy if exists "teman kirim permintaan" on public.friendships;
 +create policy "teman kirim permintaan" on public.friendships
-+  for insert with check (auth.uid() = requester_id);
++  for insert with check (
++    auth.uid() = requester_id
++    and status = 'pending'
++  );
 +
-+-- Terima/tolak hanya oleh penerima permintaan (addressee).
++-- Terima permintaan: hanya penerima, dan hanya dari pending ke accepted.
++-- Kolom lain tidak bisa diubah pengguna lewat API karena trigger di bawah.
 +drop policy if exists "teman jawab permintaan" on public.friendships;
 +create policy "teman jawab permintaan" on public.friendships
 +  for update using (auth.uid() = addressee_id and status = 'pending')
-+  with check (auth.uid() = addressee_id);
++  with check (auth.uid() = addressee_id and status = 'accepted');
 +
 +drop policy if exists "teman hapus milik sendiri" on public.friendships;
 +create policy "teman hapus milik sendiri" on public.friendships
 +  for delete using (auth.uid() = requester_id or auth.uid() = addressee_id);
 +
++-- Trigger: kunci kolom saat update. Hanya status boleh berubah,
++-- dan hanya pending -> accepted oleh penerima.
++create or replace function public.lock_friendship_update() returns trigger
++language plpgsql security definer set search_path = public as $$
++begin
++  if new.requester_id is distinct from old.requester_id
++     or new.addressee_id is distinct from old.addressee_id
++     or new.created_at is distinct from old.created_at then
++    raise exception 'Kolom pertemanan tidak bisa diubah.';
++  end if;
++  if not (old.status = 'pending' and new.status = 'accepted') then
++    raise exception 'Status hanya bisa berubah dari pending ke accepted.';
++  end if;
++  return new;
++end $$;
++
++drop trigger if exists trg_lock_friendship_update on public.friendships;
++create trigger trg_lock_friendship_update
++  before update on public.friendships
++  for each row execute function public.lock_friendship_update();
++
 +-- ---------- 2. Lokasi GPS ----------
 +create table if not exists public.locations (
 +  user_id uuid primary key references auth.users(id) on delete cascade,
-+  lat double precision,
-+  lng double precision,
++  lat double precision check (lat is null or (lat >= -90 and lat <= 90)),
++  lng double precision check (lng is null or (lng >= -180 and lng <= 180)),
 +  sharing boolean not null default false,
-+  updated_at timestamptz
++  updated_at timestamptz,
++  -- Bila GPS mati, koordinat wajib kosong di database.
++  check (sharing = true or (lat is null and lng is null)),
++  -- Bila GPS menyala, koordinat wajib ada.
++  check (sharing = false or (lat is not null and lng is not null))
 +);
 +alter table public.locations enable row level security;
 +
@@ -532,8 +653,7 @@ index 0000000..ce55387
 +create policy "gps hapus milik sendiri" on public.locations
 +  for delete using (auth.uid() = user_id);
 +
-+-- Teman yang sudah accepted DAN sedang sharing bisa membaca lokasi.
-+-- Bila sharing dimatikan, lat/lng di aplikasi dibuat NULL, jadi tetap kosong.
++-- Teman accepted DAN sharing=true saja yang bisa membaca.
 +drop policy if exists "gps teman accepted" on public.locations;
 +create policy "gps teman accepted" on public.locations
 +  for select using (
@@ -548,6 +668,18 @@ index 0000000..ce55387
 +        )
 +    )
 +  );
++
++-- Database lama yang sudah punya baris sharing=false dengan koordinat:
++-- kosongkan koordinatnya sekarang.
++update public.locations set lat = null, lng = null
++where sharing = false and (lat is not null or lng is not null);
++
++-- ---------- 3. Catatan migrasi ----------
++-- Kebijakan profiles lain di luar file ini (mis. untuk admin.js)
++-- tetap berlaku bila ada. File ini hanya menghapus dua kebijakan
++-- baca profil di atas. Uji panel admin setelah Run: bila panel
++-- admin tidak bisa cek is_admin, jalankan grant baca milik sendiri
++-- hanya untuk kolom is_admin lewat my_is_admin() di kode admin.
 -- 
 2.43.0
 

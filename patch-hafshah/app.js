@@ -2341,11 +2341,11 @@ let frMarkers = {};
 function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
 function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
 function frInitials(name, email) {
-  const s = String(name || email || '?').trim();
+  const s = String(name || '?').trim();
   const parts = s.split(/[\s@.]+/).filter(Boolean);
   return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
 }
-function frName(p) { return (p && (p.display_name || p.email)) || 'Teman'; }
+function frName(p) { return (p && p.display_name) || 'Teman'; }
 function frSetSwitch(on, disabled) {
   const sw = $('#gpsToggle');
   if (!sw) return;
@@ -2400,7 +2400,7 @@ async function frLoadFriends() {
   const seq = ++frSeq;
   const [fr, loc] = await Promise.all([
     sb.from('friendships').select('requester_id,addressee_id,status').or('requester_id.eq.' + me + ',addressee_id.eq.' + me),
-    sb.from('locations').select('user_id,lat,lng,sharing,updated_at'),
+    sb.from('locations').select('user_id,lat,lng,sharing,updated_at').eq('sharing', true),
   ]);
   if (seq !== frSeq) return frLastFriends;
   frRows = fr.data || [];
@@ -2408,7 +2408,7 @@ async function frLoadFriends() {
   frRows.forEach(r => { if (r.status === 'accepted') acceptedIds.push(r.requester_id === me ? r.addressee_id : r.requester_id); });
   let profs = [];
   if (acceptedIds.length) {
-    const pr = await sb.from('profiles').select('id,email,display_name').in('id', acceptedIds);
+    const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
     profs = pr.data || [];
   }
   const locBy = {};
@@ -2416,7 +2416,7 @@ async function frLoadFriends() {
   const friends = acceptedIds.map(id => {
     const p = profs.find(x => x.id === id) || {};
     const l = locBy[id] || {};
-    return { id, name: frName(p), email: p.email || '', lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
+    return { id, name: frName(p), lat: l.lat ?? null, lng: l.lng ?? null, updated_at: l.updated_at || null };
   });
   frLastFriends = friends;
   frRenderPins(friends);
@@ -2427,7 +2427,7 @@ async function frLoadFriends() {
 
 function frRowHtml(p, btns) {
   return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p), p.email)) + '</span>' +
-    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>' + esc(p.email || '') + '</small></span>' + btns + '</div>';
+    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
 }
 function frRenderFriendList(friends) {
   const box = $('#friendList'); if (!box) return;
@@ -2435,7 +2435,7 @@ function frRenderFriendList(friends) {
   box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
     const hasPos = f.lat != null && f.lng != null;
     return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name, f.email)) + '</span>' +
-      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + esc(f.email) + (hasPos ? ' · GPS menyala' : ' · GPS mati') + '</small></span>' +
+      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
       (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
       '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
   }).join('');
@@ -2445,7 +2445,7 @@ async function frRenderIncoming() {
   const pending = frRows.filter(r => r.status === 'pending' && r.addressee_id === frUser.id);
   if (!pending.length) { box.innerHTML = ''; return; }
   const ids = pending.map(r => r.requester_id);
-  const pr = await sb.from('profiles').select('id,email,display_name').in('id', ids);
+  const pr = await sb.rpc('friend_profiles', { ids });
   const profs = pr.data || [];
   box.innerHTML = '<p class="fr-label">Permintaan masuk</p>' + pending.map(r => {
     const p = profs.find(x => x.id === r.requester_id) || { id: r.requester_id };
@@ -2459,12 +2459,7 @@ async function frSearch(q) {
   const box = $('#friendResults'); if (!box) return;
   const query = String(q || '').trim();
   if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
-  const like = '%' + query.replace(/[%_]/g, '') + '%';
-  const { data, error } = await sb.from('profiles')
-    .select('id,email,display_name')
-    .neq('id', frUser.id)
-    .or('email.ilike.' + like + ',display_name.ilike.' + like)
-    .limit(10);
+  const { data, error } = await sb.rpc('search_profiles', { q: query });
   if (error || !data) { box.innerHTML = ''; return; }
   box.innerHTML = data.map(p => {
     const st = frStatusOf(p.id);
@@ -2497,7 +2492,7 @@ async function frAct(kind, otherId) {
       frMsg('Teman dihapus.');
     }
   } catch (e) {
-    frMsg('Gagal: ' + (e.message || 'coba lagi'));
+    frMsg('Gagal. Coba lagi.');
     return;
   }
   await frLoadFriends();
@@ -2513,6 +2508,9 @@ async function frSendPos(lat, lng) {
   if (!error) { frLastSent = Date.now(); frLastPos = { lat, lng }; }
 }
 
+function frWatchErr(err) {
+  if (err && err.code === 1 && frSharing) frSetSharing(false);
+}
 function frOnPos(pos) {
   const lat = pos.coords.latitude, lng = pos.coords.longitude;
   frMyPos = { lat, lng };
@@ -2541,7 +2539,7 @@ async function frSetSharing(on) {
     frOnPos(pos);
     await frSendPos(pos.coords.latitude, pos.coords.longitude);
     frStatus('GPS menyala. Teman accepted bisa melihat lokasi Anda.');
-    frWatchId = navigator.geolocation.watchPosition(frOnPos, () => {}, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
+    frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
   }, () => {
     frSetSwitch(false, false);
     frMsg('Izin lokasi ditolak. GPS tetap mati.');
@@ -2564,7 +2562,7 @@ async function frInit() {
     frSharing = true;
     frSetSwitch(true, false);
     if (mine.data.lat != null) { frMyPos = { lat: mine.data.lat, lng: mine.data.lng }; frRenderMe(); }
-    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, () => {}, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
+    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
   }
   await frLoadFriends();
   if (frTimer) clearInterval(frTimer);
