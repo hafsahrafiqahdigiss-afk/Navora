@@ -1,5 +1,5 @@
 -- ============================================================
--- NAVORA — tambahan: balas komentar jurnal
+-- NAVORA — tambahan (opsional): kolom parent_id untuk balasan komentar jurnal
 -- Jalankan SEKALI di Supabase: menu SQL Editor > tempel isi ini > Run.
 -- ============================================================
 

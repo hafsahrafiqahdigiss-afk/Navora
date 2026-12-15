@@ -2882,22 +2882,42 @@ function renderReplyTarget() {
   if (cancel) cancel.setAttribute('aria-label', t('jr.replyCancel'));
 }
 
+/* Balasan disimpan di kolom parent_id bila kolom itu ada. Bila belum ada,
+   id komentar yang dibalas ditulis di awal body dengan penanda [[re:<id>]]. */
+const CMT_REPLY_RE = /^\[\[re:([0-9a-f-]{36})\]\]\s*/i;
+function cmtParentId(c) {
+  if (c.parent_id) return c.parent_id;
+  const m = String(c.body || '').match(CMT_REPLY_RE);
+  return m ? m[1].toLowerCase() : null;
+}
+function cmtBody(c) { return String(c.body || '').replace(CMT_REPLY_RE, ''); }
+function cmtRootId(c, list) {
+  let cur = c, guard = 0;
+  while (guard++ < 20) {
+    const pid = cmtParentId(cur);
+    if (!pid) return cur.id;
+    const p = list.find(x => x.id === pid);
+    if (!p) return cur.id;
+    cur = p;
+  }
+  return cur.id;
+}
+
 function renderComments() {
   const box = $('#cmtList');
   if (!box) return;
   const list = jComments.filter(c => c.post_id === cmtPostId);
-  const roots = list.filter(c => !c.parent_id || !list.some(p => p.id === c.parent_id));
-  const replyBtn = c => jRepliesOk
-    ? `<button class="cmt__reply" type="button" data-creply="${esc(c.id)}" data-cname="${esc(c.name || t('jr.guest'))}">${t('jr.reply')}</button>`
-    : '';
+  const roots = list.filter(c => cmtRootId(c, list) === c.id);
+  const replyBtn = c => `<button class="cmt__reply" type="button" data-creply="${esc(c.id)}" data-cname="${esc(c.name || t('jr.guest'))}">${t('jr.reply')}</button>`;
   const row = (c, isReply) => `
     <div class="cmt${isReply ? ' cmt--reply' : ''}">
       <b>${esc(c.name || t('jr.guest'))}</b>
-      <p>${esc(c.body)}</p>
+      <p>${esc(cmtBody(c))}</p>
       <div class="cmt__foot"><small>${jAgo(c.created_at)}</small>${replyBtn(c)}</div>
     </div>`;
+  const kidsOf = root => list.filter(r => r.id !== root.id && cmtRootId(r, list) === root.id);
   box.innerHTML = roots.length ? roots.map(c =>
-    row(c, false) + list.filter(r => r.parent_id === c.id).map(r => row(r, true)).join('')
+    row(c, false) + kidsOf(c).map(r => row(r, true)).join('')
   ).join('')
     : `<p class="empty-feed">${t('jr.noComments')}</p>`;
   renderReplyTarget();
@@ -3052,7 +3072,10 @@ $('#cmtSend').addEventListener('click', async () => {
   if (!body || !cmtPostId || !sb) return;
   const name = accountDisplayName();
   const row = { post_id: cmtPostId, name, body };
-  if (cmtReplyTo) row.parent_id = cmtReplyTo.id;
+  if (cmtReplyTo) {
+    if (jRepliesOk) row.parent_id = cmtReplyTo.id;
+    else row.body = `[[re:${cmtReplyTo.id}]] ${body}`;
+  }
   const { data, error } = await sb.from('comments').insert(row).select().single();
   if (error) return toast(t('jr.failed'));
   jComments.push(data);
