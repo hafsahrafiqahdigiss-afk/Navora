@@ -76,6 +76,8 @@ const I18N = {
     'jr.empty': 'Belum ada postingan. Ketuk Unggah untuk mulai.',
     'jr.comments': 'Komentar', 'jr.writeComment': 'Tulis komentar...', 'jr.send': 'Kirim',
     'jr.noComments': 'Belum ada komentar.', 'jr.deleted': 'Postingan dihapus',
+    'jr.reply': 'Balas', 'jr.replying': 'Membalas', 'jr.replyCancel': 'Batal membalas',
+    'common.toTop': 'Kembali ke atas',
     'jr.delete': 'Hapus postingan', 'jr.confirmDel': 'Hapus postingan ini?',
     'jr.delFail': 'Kamu tidak bisa menghapus postingan ini.',
     'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
@@ -297,6 +299,8 @@ const I18N = {
     'jr.empty': 'No posts yet. Tap Upload to start.',
     'jr.comments': 'Comments', 'jr.writeComment': 'Write a comment...', 'jr.send': 'Send',
     'jr.noComments': 'No comments yet.', 'jr.deleted': 'Post deleted',
+    'jr.reply': 'Reply', 'jr.replying': 'Replying to', 'jr.replyCancel': 'Cancel reply',
+    'common.toTop': 'Back to top',
     'jr.delete': 'Delete post', 'jr.confirmDel': 'Delete this post?',
     'jr.delFail': 'You cannot delete this post.',
     'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
@@ -1025,7 +1029,19 @@ function showTab(id) {
   state.tab = id;
   const v = $('#view-' + id);
   if (v) v.scrollTop = 0;
+  updateToTop();
   if (id === 'peta') setTimeout(() => map && map.invalidateSize(), 60);
+}
+
+/* ---------- tombol kembali ke atas ---------- */
+function activeTabView() {
+  return document.querySelector('.view[data-tab].is-active');
+}
+function updateToTop() {
+  const btn = $('#toTop');
+  if (!btn) return;
+  const v = activeTabView();
+  btn.classList.toggle('is-on', !!v && !state.push && v.scrollTop > 240);
 }
 
 function openPush(id, after) {
@@ -1036,6 +1052,7 @@ function openPush(id, after) {
   v.classList.add('is-active');
   v.scrollTop = 0;
   state.push = id;
+  updateToTop();
   if (after) after(v);
 }
 
@@ -1049,6 +1066,7 @@ function closePush(restore = true) {
     if (state.tab === 'peta') setTimeout(() => map && map.invalidateSize(), 60);
     if (prevFocus && prevFocus.focus) prevFocus.focus();
   }
+  updateToTop();
 }
 let prevFocus = null;
 
@@ -1080,12 +1098,17 @@ function applyLang(lang, save = true) {
 
   $('#langValue').textContent = t('lang.current');
   $('#langFlag').textContent = lang === 'id' ? '🇮🇩' : '🇬🇧';
+  const toTopEl = $('#toTop');
+  if (toTopEl) toTopEl.setAttribute('aria-label', t('common.toTop'));
+  const replyCancel = $('#cmtReplyCancel');
+  if (replyCancel) replyCancel.setAttribute('aria-label', t('jr.replyCancel'));
   $$('.lang-opt').forEach(b => b.classList.toggle('is-active', b.dataset.setLang === lang));
 
   renderExplore();
   renderFeature();
   renderWorldClock();
   renderJournal();
+  renderComments();
   renderTransTarget();
   renderPhrases();
   renderGuide();
@@ -1257,6 +1280,12 @@ const logoutTopBtn = $('#logoutBtnTop');
 if (logoutTopBtn) logoutTopBtn.addEventListener('click', () => exitApp(true));
 
 $$('.tab').forEach(tb => tb.addEventListener('click', () => showTab(tb.dataset.view)));
+$$('.view[data-tab]').forEach(v => v.addEventListener('scroll', updateToTop, { passive: true }));
+const toTopBtn = $('#toTop');
+if (toTopBtn) toTopBtn.addEventListener('click', () => {
+  const v = activeTabView();
+  if (v) v.scrollTo({ top: 0, behavior: 'smooth' });
+});
 $('#bellBtn').addEventListener('click', () => toast(t('toast.noNotif')));
 $('#themeBtn').addEventListener('click', () => {
   const on = !state.dark;
@@ -2598,6 +2627,8 @@ let jLikes = [];
 let jComments = [];
 let jBusy = false;
 let cmtPostId = null;
+let cmtReplyTo = null;
+let jRepliesOk = null;
 
 function jAgo(iso) {
   const d = new Date(iso);
@@ -2843,19 +2874,45 @@ async function toggleLike(id) {
   renderJournal();
 }
 
+function renderReplyTarget() {
+  const wrap = $('#cmtReplyTo'), nm = $('#cmtReplyName'), cancel = $('#cmtReplyCancel');
+  if (!wrap || !nm) return;
+  wrap.hidden = !cmtReplyTo;
+  nm.textContent = cmtReplyTo ? cmtReplyTo.name : '';
+  if (cancel) cancel.setAttribute('aria-label', t('jr.replyCancel'));
+}
+
 function renderComments() {
   const box = $('#cmtList');
   if (!box) return;
   const list = jComments.filter(c => c.post_id === cmtPostId);
-  box.innerHTML = list.length ? list.map(c => `
-    <div class="cmt"><b>${esc(c.name)}</b><p>${esc(c.body)}</p><small>${jAgo(c.created_at)}</small></div>`).join('')
+  const roots = list.filter(c => !c.parent_id || !list.some(p => p.id === c.parent_id));
+  const replyBtn = c => jRepliesOk
+    ? `<button class="cmt__reply" type="button" data-creply="${esc(c.id)}" data-cname="${esc(c.name || t('jr.guest'))}">${t('jr.reply')}</button>`
+    : '';
+  const row = (c, isReply) => `
+    <div class="cmt${isReply ? ' cmt--reply' : ''}">
+      <b>${esc(c.name || t('jr.guest'))}</b>
+      <p>${esc(c.body)}</p>
+      <div class="cmt__foot"><small>${jAgo(c.created_at)}</small>${replyBtn(c)}</div>
+    </div>`;
+  box.innerHTML = roots.length ? roots.map(c =>
+    row(c, false) + list.filter(r => r.parent_id === c.id).map(r => row(r, true)).join('')
+  ).join('')
     : `<p class="empty-feed">${t('jr.noComments')}</p>`;
+  renderReplyTarget();
 }
 
-function openComments(id) {
+async function openComments(id) {
   cmtPostId = id;
+  cmtReplyTo = null;
   renderComments();
   openPanel('cmt');
+  if (jRepliesOk === null && sb) {
+    const { error } = await sb.from('comments').select('parent_id').limit(1);
+    jRepliesOk = !error;
+    if (cmtPostId === id) renderComments();
+  }
 }
 
 /* ---------- jurnal contoh (sebelum penyimpanan online tersambung) ---------- */
@@ -2976,14 +3033,31 @@ $('#postSend').addEventListener('click', async () => {
 
 /* ---------- komentar ---------- */
 $('#cmtBackdrop').addEventListener('click', () => closePanel('cmt'));
+const cmtListEl = $('#cmtList');
+if (cmtListEl) cmtListEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-creply]');
+  if (!b) return;
+  cmtReplyTo = { id: b.dataset.creply, name: b.dataset.cname || t('jr.guest') };
+  renderReplyTarget();
+  const input = $('#cmtInput');
+  if (input) input.focus();
+});
+const cmtReplyCancelBtn = $('#cmtReplyCancel');
+if (cmtReplyCancelBtn) cmtReplyCancelBtn.addEventListener('click', () => {
+  cmtReplyTo = null;
+  renderReplyTarget();
+});
 $('#cmtSend').addEventListener('click', async () => {
   const body = $('#cmtInput').value.trim();
   if (!body || !cmtPostId || !sb) return;
-  const name = loadJSON('navora:name', '') || t('jr.guest');
-  const { data, error } = await sb.from('comments').insert({ post_id: cmtPostId, name, body }).select().single();
+  const name = accountDisplayName();
+  const row = { post_id: cmtPostId, name, body };
+  if (cmtReplyTo) row.parent_id = cmtReplyTo.id;
+  const { data, error } = await sb.from('comments').insert(row).select().single();
   if (error) return toast(t('jr.failed'));
   jComments.push(data);
   $('#cmtInput').value = '';
+  cmtReplyTo = null;
   renderComments();
   renderJournal();
 });

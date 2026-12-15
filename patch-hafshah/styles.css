@@ -313,8 +313,21 @@ img{display:block}
 .cmt b{font-size:12px}
 .cmt p{font-size:12px;line-height:1.5;color:#3a4a47;margin:3px 0}
 .cmt small{font-size:10px;color:var(--muted)}
+.cmt__foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cmt__reply{font-size:10.5px;font-weight:600;color:var(--teal);padding:2px 4px;border-radius:6px}
+.cmt__reply:hover{background:rgba(35,110,104,.1)}
+.cmt--reply{margin-left:18px;background:#f1ece2}
+.cmt-reply-to{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--teal-soft);color:var(--teal);border-radius:12px;padding:8px 12px;font-size:11.5px;margin-bottom:10px}
+.cmt-reply-to[hidden]{display:none}
+.cmt-reply-to b{color:var(--teal)}
+.cmt-reply-to button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:var(--teal)}
+.cmt-reply-to svg{width:13px;height:13px}
 .app.dark .cmt{background:#1c2b29}
+.app.dark .cmt--reply{background:#223330}
 .app.dark .cmt p{color:#c8d4d1}
+.app.dark .cmt__reply{color:#8fd0c7}
+.app.dark .cmt-reply-to{background:#223330;color:#c9ece6}
+.app.dark .cmt-reply-to b,.app.dark .cmt-reply-to button{color:#c9ece6}
 .gd-admin-list{display:grid;gap:10px;margin-top:10px}
 .gd-admin{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .gd-admin img{width:100%;height:150px;object-fit:cover}
@@ -514,6 +527,20 @@ img{display:block}
 .tab.is-active svg{transform:translateY(-1px)}
 .view--dark.is-active ~ .tabbar{background:rgba(20,31,30,.94);border-color:rgba(255,255,255,.07)}
 .app.dark .tabbar{background:rgba(20,31,30,.94);border-color:rgba(255,255,255,.07)}
+
+/* ---------- tombol kembali ke atas ---------- */
+.to-top{
+  position:absolute;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal);color:#fff;box-shadow:0 12px 26px rgba(10,45,42,.28);
+  opacity:0;transform:translateY(12px) scale(.92);pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease, background .2s;
+}
+.to-top svg{width:20px;height:20px}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{filter:brightness(1.07)}
+.to-top:active{transform:scale(.95)}
+.app.dark .to-top{background:var(--teal-2);color:#fff}
 
 /* ---------- toast ---------- */
 .toast{

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=nofriends1">
+<link rel="stylesheet" href="styles.css?v=replies1">
 </head>
 <body>
 
@@ -57,6 +57,7 @@
     <symbol id="ic-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4v-5Z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="ic-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
     <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="ic-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
     <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5l1 2.2 2.4-.6 1.2 2 2.3 1-.6 2.4 1.6 2-1.6 2 .6 2.4-2.3 1-1.2 2-2.4-.6-1 2.2-1-2.2-2.4.6-1.2-2-2.3-1 .6-2.4-1.6-2 1.6-2-.6-2.4 2.3-1 1.2-2 2.4.6 1-2.2Z"/></symbol>
     <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
     <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
@@ -667,6 +668,8 @@
       <button class="tab" data-view="profil"><svg><use href="#ic-user"/></svg><span data-i18n="nav.profile">Profil</span></button>
     </nav>
 
+    <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas"><svg><use href="#ic-up"/></svg></button>
+
     <div class="toast" id="toast"></div>
 
     <!-- ---------- PANEL BAHASA ---------- -->
@@ -715,6 +718,10 @@
       <div class="sheet__handle"></div>
       <h3 id="cmtSheetTitle" data-i18n="jr.comments">Komentar</h3>
       <div class="cmt-list" id="cmtList"></div>
+      <div class="cmt-reply-to" id="cmtReplyTo" hidden>
+        <span><small data-i18n="jr.replying">Membalas</small> <b id="cmtReplyName"></b></span>
+        <button type="button" id="cmtReplyCancel" aria-label="Batal membalas"><svg><use href="#ic-close"/></svg></button>
+      </div>
       <label class="field">
         <small data-i18n="jr.writeComment">Tulis komentar...</small>
         <input id="cmtInput" type="text" maxlength="200" autocomplete="off">
@@ -900,6 +907,6 @@
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
 <script src="sync-data.js?v=sync2"></script>
-<script src="app.js?v=nofriends1"></script>
+<script src="app.js?v=replies1"></script>
 </body>
 </html>
