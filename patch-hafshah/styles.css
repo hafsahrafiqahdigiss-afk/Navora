@@ -1204,3 +1204,48 @@ img{display:block}
 .app.dark .exs-field{background:rgba(255,255,255,.05)}
 .app.dark .exs-type{background:rgba(13,58,56,.9);color:#eafffb}
 .app.dark .exs-card mark{background:#8a5a1d}
+
+/* ===== Tempat Wisata + foto admin + Cek Keberangkatan ===== */
+.detail-wisata{display:block}
+.wz-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:10px 0 18px}
+.wz-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wz-card__body{padding:12px 14px 14px}
+.wz-card h4{font-size:15px;margin:2px 0 2px}
+.wz-card__city{font-size:12px;color:var(--teal-deep);font-weight:700;margin:0 0 6px}
+.wz-card__desc{font-size:13px;line-height:1.55;color:var(--ink);margin:0 0 8px}
+.wz-card__fact{font-size:12.5px;line-height:1.55;background:var(--cream);border-radius:12px;padding:9px 11px;margin:0 0 10px}
+.wz-card__fact b{color:var(--teal-deep)}
+.photo-frame{position:relative;background:var(--cream);border-bottom:1px solid var(--line);min-height:150px;display:block}
+.photo-frame--country{min-height:170px;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:8px 0 14px;background:var(--cream)}
+.photo-frame__img{display:block;width:100%;height:190px;object-fit:cover}
+.photo-frame--country .photo-frame__img{height:210px}
+.photo-frame__empty{display:grid;place-items:center;min-height:150px;padding:18px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.55}
+.photo-frame__acts{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap}
+.photo-btn{border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(10,45,42,.25)}
+.photo-btn--ghost{background:rgba(255,255,255,.92);color:var(--ink)}
+.wz-save.is-saved{background:var(--teal);color:#fff;border-color:var(--teal)}
+.saved-places{display:grid;gap:12px;margin-top:12px}
+.saved-place-thumb{min-height:110px;background:var(--cream);border-radius:14px;overflow:hidden;display:block}
+.saved-place-thumb img{width:100%;height:130px;object-fit:cover;display:block}
+.saved-place-empty{display:grid;place-items:center;min-height:110px;font-size:12px;color:var(--muted);text-align:center;padding:14px}
+.saved-place-desc{font-size:12.5px;line-height:1.55;color:var(--muted);padding:0 12px 12px;margin:-2px 0 0}
+.flight-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:14px 0 4px}
+.flight-card__head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.flight-card__head b{font-size:14px;display:block}
+.flight-card__head small{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.flight-help{margin-left:auto;flex:none}
+.flight-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.flight-empty{font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.flight-admin{display:grid;gap:8px;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.flight-admin__acts{display:flex;gap:8px;flex-wrap:wrap}
+.flight-how{margin-top:10px;font-size:12.5px}
+.flight-how summary{cursor:pointer;font-weight:700;color:var(--teal-deep)}
+.flight-how p{white-space:pre-line;line-height:1.6;color:var(--muted);margin:6px 0 0}
+@media(min-width:640px){.wz-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.wz-grid{grid-template-columns:1fr 1fr 1fr}.saved-places{grid-template-columns:1fr 1fr}}
+.app.dark .wz-card{background:#1a2725;border-color:rgba(255,255,255,.08)}
+.app.dark .photo-frame{background:#16211f;border-color:rgba(255,255,255,.08)}
+.app.dark .photo-frame__empty{color:#9db8b4}
+.app.dark .wz-card__fact{background:#16211f;color:#d8e6e2}
+.app.dark .flight-card{background:#1a2725;border-color:rgba(255,255,255,.08)}
+.app.dark .flight-how p{color:#9db8b4}

@@ -101,6 +101,19 @@ const I18N = {
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
     'detail.plan': 'Rencanakan Perjalanan',
+    'wz.tab': 'Tempat Wisata', 'wz.title': 'Tempat Wisata', 'wz.fact': 'Fakta Wisata',
+    'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
+    'wz.photoNone': 'Belum ada foto. Admin bisa memasangnya dengan Ganti Foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
+    'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
+    'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
+    'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
+    'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
+    'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
+    'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
+    'flights.errUrl': 'URL harus diawali http:// atau https://',
+    'flights.howTitle': 'Cara Menggunakan Fitur Cek Penerbangan',
+    'flights.how': '1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.\n2. Aplikasi mencatat keberangkatan terbuka di tab baru.\n3. Cari nomor penerbangan, rute, atau bandara di sana.\n4. NAVORA tetap terbuka. Kembali ke tab ini setelah selesai.',
+    'flights.adminOnly': 'Hanya Admin yang bisa mengatur link ini.',
     'gd.regions': 'Jurnal & Budaya',
     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
@@ -290,6 +303,19 @@ const I18N = {
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
     'detail.plan': 'Plan a Trip',
+    'wz.tab': 'Tourist Attractions', 'wz.title': 'Tourist Attractions', 'wz.fact': 'Attraction Fact',
+    'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
+    'wz.photoNone': 'No photo yet. The Admin can add one with Change Photo.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
+    'wz.photoSaved': 'Photo saved', 'wz.photoRemoved': 'Photo removed', 'wz.photoErr': 'Photo could not be saved. Use a smaller photo.',
+    'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
+    'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
+    'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
+    'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
+    'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
+    'flights.errUrl': 'URL must start with http:// or https://',
+    'flights.howTitle': 'How to Use Flight Check',
+    'flights.how': '1. Tap Check Departure Schedule.\n2. The departure board app opens in a new tab.\n3. Search your flight number, route or airport there.\n4. NAVORA stays open. Come back to this tab when done.',
+    'flights.adminOnly': 'Only the Admin can set this link.',
     'gd.regions': 'Journal & Culture',
     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
     'rg.searchPh': 'Search region, food, tradition...',
@@ -1048,7 +1074,7 @@ $('#signupForm').addEventListener('submit', e => {
   if (!name || !email || !pass) return authMsg('up', t('auth.errFields'));
   if (authFind(email)) { authMsg('up', t('auth.errDup')); return; }
   const users = authUsers();
-  users.push({ name, email, pass: authHash(pass), at: Date.now() });
+  users.push({ name, email, pass: authHash(pass), at: Date.now(), role: users.length === 0 ? 'admin' : 'user' });
   saveJSON(AUTH_USERS_KEY, users);
   const user = authFind(email);
   enterApp(user);
@@ -1981,6 +2007,25 @@ function destNoteItemHTML(k, n) {
 
 function renderSavedPanel() {
   const box = $('#savedPanel');
+  if (box) {
+    const wKeys = Object.keys(savedPlaces);
+    if (wKeys.length && box.querySelector('[data-saved-places]') === null) {
+      box.insertAdjacentHTML('beforeend', `<div class="saved-places" data-saved-places>${wKeys.map(wid => {
+        const w = findWisata(wid);
+        if (!w) return '';
+        const pt = photoOf('wz:' + wid);
+        return `<article class="saved-card saved-place-card">
+          <div class="saved-place-thumb">${pt ? `<img src="${esc(pt)}" alt="${esc(w.name)}" loading="lazy">` : `<span class="saved-place-empty">${esc(t('wz.photoNone'))}</span>`}</div>
+          <div class="saved-card__head">
+            <span class="flag-sm">${COUNTRIES[w.country] ? COUNTRIES[w.country].flag : ''}</span>
+            <div><b>${esc(w.name)}</b><small>${esc(w.city)} · ${esc(COUNTRIES[w.country] ? cname(COUNTRIES[w.country]) : '')}</small></div>
+            <div class="saved-card__acts"><button class="mini-btn mini-btn--del" data-wz-remove="${esc(wid)}">${esc(t('wz.unsave'))}</button></div>
+          </div>
+          <p class="saved-place-desc">${esc(w.desc)}</p>
+        </article>`;
+      }).join('')}</div>`);
+    }
+  }
   if (!box) return;
   const keys = savedKeys();
   const cnt = $('#savedCount');
@@ -2134,6 +2179,7 @@ function fillDetail(key) {
   if (dw) { dw.src = c.img; dw.alt = cname(c); }
   renderDetailGuide(key);
   renderDetailCulture(key);
+  renderDetailWisata(key);
   updateLocalWidget();
   renderDestNotes();
   syncSaveButtons();
@@ -2168,7 +2214,9 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   const dc = $('#detailCulture');
   const df = $('#detailFacts');
   const dr = $('#detailRegions');
-  const target = b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
+  const dwa = $('#detailWisata');
+  const target = b.dataset.dtab === 'wisata' ? (dwa && dwa.innerHTML ? dwa : $('#aboutText'))
+    : b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
     : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : (dr && dr.innerHTML ? dr : $('#aboutText')))
     : b.dataset.dtab === 'regions' ? (dr && dr.innerHTML ? dr : $('#aboutText')) : null;
   if (target) {
@@ -2217,6 +2265,43 @@ if (destNoteCancel) destNoteCancel.addEventListener('click', () => {
 });
 
 /* aksi di panel tersimpan & tombol catatan (delegasi, dipakai di 2 tempat) */
+let _photoTargetId = null;
+document.addEventListener('change', e => {
+  const inp = e.target.closest('[data-photo-input]');
+  if (!inp) return;
+  const id = inp.dataset.photoInput;
+  const f = inp.files && inp.files[0];
+  inp.value = '';
+  if (!f || !id) return;
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  const rd = new FileReader();
+  rd.onload = () => { savePhoto(id, String(rd.result || '')); };
+  rd.readAsDataURL(f);
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-photo-btn],[data-photo-remove],[data-wz-save],[data-wz-remove],[data-wz-open]')) return;
+  const photoBtn = e.target.closest('[data-photo-btn]');
+  if (photoBtn) {
+    if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+    const id = photoBtn.dataset.photoBtn;
+    const wrap = photoBtn.closest('.photo-frame');
+    const inp = wrap && wrap.querySelector('[data-photo-input="' + id + '"]');
+    if (inp) inp.click();
+    return;
+  }
+  const photoRemove = e.target.closest('[data-photo-remove]');
+  if (photoRemove) {
+    if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+    removePhoto(photoRemove.dataset.photoRemove);
+    return;
+  }
+  const wzSave = e.target.closest('[data-wz-save]');
+  if (wzSave) { toggleSavedPlace(wzSave.dataset.wzSave); return; }
+  const wzOpen = e.target.closest('[data-wz-open]');
+  if (wzOpen) { const w = findWisata(wzOpen.dataset.wzOpen); if (w) { openDetail(w.country); scrollToWisata(w.id); } }
+  // data-wz-remove ditangani renderSavedPanel di bawah
+});
+
 document.addEventListener('click', e => {
   const open = e.target.closest('[data-saved-open]');
   if (open) { openDetail(open.dataset.savedOpen); return; }
@@ -2656,6 +2741,7 @@ $('#postSend').addEventListener('click', async () => {
   closePanel('post');
   toast(t('jr.posted'));
   loadJournal();
+  renderFlightCard();
 });
 
 /* ---------- komentar ---------- */
@@ -3646,6 +3732,153 @@ async function friendsSyncShareToggle() {
   }
 }
 
+
+
+/* ============================================================
+   TEMPAT WISATA + FOTO KHUSUS ADMIN + CEK KEBERANGKATAN PESAWAT
+   (ditambahkan tanpa mengubah data negara/kuliner/budaya lama)
+   ============================================================ */
+const PHOTOS_KEY = 'navora:photos';
+const SAVED_PLACES_KEY = 'navora:saved-places';
+const FLY_KEY = 'navora:flight-link';
+let savedPlaces = loadJSON(SAVED_PLACES_KEY, {});
+if (!savedPlaces || typeof savedPlaces !== 'object' || Array.isArray(savedPlaces)) savedPlaces = {};
+
+function isLocalAdmin() {
+  const u = currentUser();
+  if (u && String(u.role || '').toLowerCase() === 'admin') return true;
+  return !!jIsAdmin;
+}
+function photosAll() {
+  const p = loadJSON(PHOTOS_KEY, {});
+  return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+}
+function photoOf(id) { return photosAll()[id] || ''; }
+function savePhoto(id, dataUrl) {
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  if (!id || !dataUrl) return;
+  const p = photosAll(); p[id] = dataUrl;
+  try { saveJSON(PHOTOS_KEY, p); }
+  catch { toast(t('wz.photoErr')); return; }
+  toast(t('wz.photoSaved'));
+  refreshPhotoFrames(id);
+}
+function removePhoto(id) {
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  const p = photosAll(); delete p[id];
+  saveJSON(PHOTOS_KEY, p);
+  toast(t('wz.photoRemoved'));
+  refreshPhotoFrames(id);
+}
+function refreshPhotoFrames(id) {
+  if (state.detail) renderDetailWisata(state.detail);
+  renderDetailGuide && state.detail && renderDetailGuide(state.detail);
+  if (state.guide) renderGuide();
+  renderSavedPanel();
+}
+function photoFrameHtml(id, name, kind) {
+  const src = photoOf(id);
+  const admin = isLocalAdmin();
+  const body = src
+    ? `<img class="photo-frame__img" src="${esc(src)}" alt="${esc(name || '')}" loading="lazy">`
+    : `<span class="photo-frame__empty">${esc(t('wz.photoNone'))}</span>`;
+  const adminBtns = admin
+    ? `<span class="photo-frame__acts">
+        <button type="button" class="photo-btn" data-photo-btn="${esc(id)}">${esc(t('wz.change'))}</button>
+        ${src ? `<button type="button" class="photo-btn photo-btn--ghost" data-photo-remove="${esc(id)}">${esc(t('wz.reset'))}</button>` : ''}
+        <input type="file" accept="image/*" class="photo-input" data-photo-input="${esc(id)}" hidden>
+      </span>` : '';
+  return `<div class="photo-frame photo-frame--${esc(kind || 'place')}" data-photo-frame="${esc(id)}">${body}${adminBtns}</div>`;
+}
+function findWisata(id) {
+  const all = window.WISATA || {};
+  for (const key of Object.keys(all)) {
+    const list = all[key] || [];
+    for (const w of list) if (w.id === id) return Object.assign({}, w, { country: key });
+  }
+  return null;
+}
+function toggleSavedPlace(id) {
+  if (savedPlaces[id]) { delete savedPlaces[id]; toast(t('wz.unsavedToast')); }
+  else { savedPlaces[id] = { at: Date.now() }; toast(t('wz.savedToast')); }
+  saveJSON(SAVED_PLACES_KEY, savedPlaces);
+  document.querySelectorAll('[data-wz-save="' + CSS.escape(id) + '"]').forEach(b => {
+    b.classList.toggle('is-saved', !!savedPlaces[id]);
+    b.textContent = savedPlaces[id] ? t('wz.unsave') : t('wz.save');
+  });
+  renderSavedPanel();
+}
+function wisataCardHtml(w, countryKey) {
+  const pid = 'wz:' + w.id;
+  const saved = !!savedPlaces[w.id];
+  return `<article class="wz-card" id="wz-${esc(w.id)}">
+    ${photoFrameHtml(pid, w.name, 'place')}
+    <div class="wz-card__body">
+      <h4>${esc(w.name)}</h4>
+      <p class="wz-card__city">${esc(w.city)}</p>
+      <p class="wz-card__desc">${esc(w.desc)}</p>
+      <p class="wz-card__fact"><b>${esc(t('wz.fact'))}:</b> ${esc(w.fact)}</p>
+      <button type="button" class="mini-btn wz-save ${saved ? 'is-saved' : ''}" data-wz-save="${esc(w.id)}">${esc(saved ? t('wz.unsave') : t('wz.save'))}</button>
+    </div>
+  </article>`;
+}
+function renderDetailWisata(key) {
+  const box = $('#detailWisata');
+  if (!box) return;
+  const list = (window.WISATA && window.WISATA[key]) || [];
+  if (!list.length) { box.innerHTML = ''; return; }
+  const c = COUNTRIES[key];
+  box.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${esc(t('wz.title'))}</span> <span class="muted">${esc(c ? cname(c) : key)}</span></h3>
+    ${photoFrameHtml('country:' + key, c ? cname(c) : key, 'country')}
+    <div class="wz-grid">${list.map(w => wisataCardHtml(w, key)).join('')}</div>`;
+}
+function scrollToWisata(id) {
+  setTimeout(() => {
+    const el = document.getElementById('wz-' + id);
+    const v = $('#view-detail');
+    if (el && v) v.scrollTo({ top: el.offsetTop - 12, behavior: 'smooth' });
+  }, 80);
+}
+function renderFlightCard() {
+  const box = $('#flightCard');
+  if (!box) return;
+  const cfg = loadJSON(FLY_KEY, null);
+  const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
+  const admin = isLocalAdmin();
+  box.querySelector('[data-flights-link]').hidden = !has;
+  box.querySelector('[data-flights-link]').href = has ? cfg.url : '#';
+  if (has && cfg.label) box.querySelector('[data-flights-label]').textContent = cfg.label;
+  box.querySelector('[data-flights-empty]').hidden = has;
+  const form = box.querySelector('[data-flights-form]');
+  if (form) form.hidden = !admin;
+  box.querySelector('[data-flights-url]').value = has ? cfg.url : '';
+  box.querySelector('[data-flights-name]').value = has ? (cfg.label || '') : '';
+}
+document.addEventListener('click', e => {
+  const how = e.target.closest('[data-flights-how]');
+  if (how) { toast(t('flights.how')); return; }
+  const rem = e.target.closest('[data-wz-remove]');
+  if (rem) { toggleSavedPlace(rem.dataset.wzRemove); }
+});
+const _flyFormEl = document.querySelector('[data-flights-form]');
+if (_flyFormEl) _flyFormEl.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  const box = $('#flightCard');
+  const url = box.querySelector('[data-flights-url]').value.trim();
+  const label = box.querySelector('[data-flights-name]').value.trim();
+  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
+  saveJSON(FLY_KEY, { url, label });
+  renderFlightCard();
+  toast(t('flights.saved'));
+});
+const _flyClear = document.querySelector('[data-flights-clear]');
+if (_flyClear) _flyClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
+  saveJSON(FLY_KEY, null);
+  renderFlightCard();
+  toast(t('flights.cleared'));
+});
 
 /* ============================================================
    INIT

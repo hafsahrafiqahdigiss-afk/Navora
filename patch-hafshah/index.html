@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=exsearch2">
+<link rel="stylesheet" href="styles.css?v=wisata1">
 </head>
 <body>
 
@@ -241,6 +241,28 @@
         </button>
       </div>
 
+      <div class="flight-card" id="flightCard">
+        <div class="flight-card__head">
+          <span class="quick__ic"><svg><use href="#ic-compass"/></svg></span>
+          <div>
+            <b data-i18n="flights.title">Cek Keberangkatan Pesawat</b>
+            <small data-i18n="flights.open">Cek Jadwal Keberangkatan Pesawat</small>
+          </div>
+          <button type="button" class="icon-btn icon-btn--plain flight-help" data-flights-how aria-label="Cara menggunakan"><svg><use href="#ic-help"/></svg></button>
+        </div>
+        <a class="btn btn--teal flight-open" data-flights-link href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="flights.open">Cek Jadwal Keberangkatan Pesawat</span><span data-flights-label></span></a>
+        <p class="flight-empty" data-flights-empty data-i18n="flights.notSet">Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.</p>
+        <form class="flight-admin" data-flights-form hidden>
+          <label class="field"><small data-i18n="flights.url">URL situs/aplikasi cek penerbangan</small><input type="url" data-flights-url placeholder="https://contoh.com/jadwal" autocomplete="off"></label>
+          <label class="field"><small data-i18n="flights.label">Nama singkat (opsional)</small><input type="text" data-flights-name maxlength="60" placeholder="Contoh: Jadwal Bandara" autocomplete="off"></label>
+          <div class="flight-admin__acts">
+            <button class="btn btn--teal" type="submit" data-i18n="flights.save">Simpan Link</button>
+            <button class="btn btn--soft2" type="button" data-flights-clear data-i18n="flights.clear">Hapus Link</button>
+          </div>
+        </form>
+        <details class="flight-how"><summary data-i18n="flights.howTitle">Cara Menggunakan Fitur Cek Penerbangan</summary><p data-i18n="flights.how">1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.</p></details>
+      </div>
+
       <div class="section-head">
         <h3 data-i18n="wc.title">Waktu di ASEAN</h3>
         <span class="muted" data-i18n="wc.note">Waktu setempat</span>
@@ -420,6 +442,7 @@
           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
           <button data-dtab="regions" data-i18n="detail.regions">Jurnal &amp; Budaya</button>
+          <button data-dtab="wisata" data-i18n="wz.tab">Tempat Wisata</button>
         </div>
 
         <div class="stats" id="detailStats">
@@ -447,6 +470,7 @@
         <div class="detail-info" id="detailInfo"></div>
         <div class="detail-culture" id="detailCulture" hidden></div>
         <div class="detail-regions" id="detailRegions"></div>
+        <div class="detail-wisata" id="detailWisata"></div>
 
         <button class="weather-card" id="weatherCard">
           <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
@@ -752,7 +776,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="data.js?v=filipina1"></script>
-<script src="app.js?v=exsearch2"></script>
+<script src="data.js?v=filipina2"></script>
+<script src="wisata-data.js?v=wisata1"></script>
+<script src="app.js?v=wisata1"></script>
 </body>
 </html>
