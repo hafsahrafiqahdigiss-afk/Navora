@@ -54,11 +54,22 @@ export default function FriendsPanel({ onMyPosition, onFriends, onLocateFriend, 
   const watchId = useRef<number | null>(null);
   const sharingRef = useRef(false);
   const friendsRef = useRef<Friend[]>([]);
+  const loadSeq = useRef(0);
+  const lastSent = useRef(0);
+  const lastPos = useRef<{ lat: number; lng: number } | null>(null);
+  const sending = useRef(false);
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const qRef = useRef("");
+  const mountedRef = useRef(true);
 
   const load = useCallback(async (query: string) => {
+    const seq = ++loadSeq.current;
     try {
-      const res = await fetch(`/api/friends?q=${encodeURIComponent(query)}`, { cache: "no-store" });
-      if (!res.ok) return;
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(`/api/friends?q=${encodeURIComponent(query)}`, { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok || seq !== loadSeq.current) return;
       const data = (await res.json()) as {
         results: Candidate[];
         friends: Friend[];
@@ -80,11 +91,25 @@ export default function FriendsPanel({ onMyPosition, onFriends, onLocateFriend, 
     }
   }, [onFriends, onMyPosition]);
 
+  useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
+
+  // Pencarian: jangan kirim tiap ketikan. Tunggu 450ms, lalu kirim sekali.
+  // Polling teman: tiap 30 detik, dan berhenti kalau tab tidak terlihat.
   useEffect(() => {
-    load(q);
-    const t = setInterval(() => load(q), 20000);
-    return () => clearInterval(t);
+    qRef.current = q;
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => load(q), 450);
+    return () => { if (searchTimer.current) clearTimeout(searchTimer.current); };
   }, [q, load]);
+
+  useEffect(() => {
+    const tick = () => { if (!document.hidden && mountedRef.current) load(qRef.current); };
+    const t = setInterval(tick, 30000);
+    const onVis = () => { if (!document.hidden) tick(); };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("focus", onVis);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("focus", onVis); };
+  }, [load]);
 
   const locateById = useCallback(
     (id: number) => {
@@ -113,21 +138,32 @@ export default function FriendsPanel({ onMyPosition, onFriends, onLocateFriend, 
     if (watchId.current != null) return;
     watchId.current = navigator.geolocation.watchPosition(
       async (pos) => {
-        if (!sharingRef.current) return;
+        if (!sharingRef.current || sending.current) return;
         const { latitude, longitude } = pos.coords;
         onMyPosition({ lat: latitude, lng: longitude });
+        const now = Date.now();
+        const moved = lastPos.current ? Math.abs(lastPos.current.lat - latitude) + Math.abs(lastPos.current.lng - longitude) : 999;
+        // Kirim ke server paling cepat tiap 12 detik, dan hanya bila posisi berubah cukup.
+        if (now - lastSent.current < 12000 && moved < 0.0005) return;
+        lastSent.current = now;
+        lastPos.current = { lat: latitude, lng: longitude };
+        sending.current = true;
         try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 10000);
           await fetch("/api/friends", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "location", lat: latitude, lng: longitude }),
+            signal: ctrl.signal,
           });
+          clearTimeout(t);
         } catch {
-          /* abaikan */
-        }
+          /* abaikan, posisi berikutnya akan dicoba lagi */
+        } finally { sending.current = false; }
       },
       () => setMsg("GPS ditolak. Izinkan lokasi di browser agar teman bisa melihat Anda."),
-      { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 },
+      { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 },
     );
   };
 
@@ -141,11 +177,15 @@ export default function FriendsPanel({ onMyPosition, onFriends, onLocateFriend, 
     setBusy(true);
     setMsg("");
     try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 15000);
       const res = await fetch("/api/friends", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        signal: ctrl.signal,
       });
+      clearTimeout(t);
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error ?? "Gagal. Coba lagi.");
       setMsg(info);

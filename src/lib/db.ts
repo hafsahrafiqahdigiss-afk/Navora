@@ -139,6 +139,21 @@ const SCHEMA: string[] = [
     sharing INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT
   )`,
+  `CREATE TABLE IF NOT EXISTS guide_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    country_key TEXT NOT NULL,
+    section TEXT NOT NULL CHECK (section IN ('food', 'tradition')),
+    title TEXT NOT NULL,
+    body TEXT NOT NULL DEFAULT '',
+    photo_url TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_users_email_lower ON users(LOWER(email))`,
+  `CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token)`,
+  `CREATE INDEX IF NOT EXISTS idx_journal_user ON journal_entries(user_id, id DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_checkpoints_user ON checkpoints(user_id, done, id DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_friendships_requester ON friendships(requester_id, status)`,
+  `CREATE INDEX IF NOT EXISTS idx_friendships_addressee ON friendships(addressee_id, status)`,
 ];
 
 let readyPromise: Promise<D1Like | null> | null = null;
@@ -484,9 +499,55 @@ export async function setSharing(userId: number, sharing: boolean) {
 
 export async function updateLocation(userId: number, lat: number, lng: number) {
   const now = new Date().toISOString();
+  const prev = await getMyLocation(userId);
+  // Jangan tulis ke database kalau posisi hampir sama dengan sebelumnya.
+  // GPS di HP mengirim posisi sangat sering; throttle ini menjaga API tetap ringan.
+  if (prev.sharing === 1 && prev.lat != null && prev.lng != null) {
+    const moved = Math.abs(prev.lat - lat) + Math.abs(prev.lng - lng);
+    if (moved < 0.0002) return;
+  }
   await qRun(
     `INSERT INTO locations (user_id, lat, lng, sharing, updated_at) VALUES (?, ?, ?, 1, ?)
      ON CONFLICT(user_id) DO UPDATE SET lat = excluded.lat, lng = excluded.lng, sharing = 1, updated_at = excluded.updated_at`,
     [userId, lat, lng, now],
   );
+}
+
+/* ---------- guide admin (disamakan dengan aplikasi Hafshah) ---------- */
+
+export type GuideEntry = {
+  id: number;
+  country_key: string;
+  section: string;
+  title: string;
+  body: string;
+  photo_url: string | null;
+  created_at: string;
+};
+
+export type AdminJournalRow = JournalEntry & { user_name: string; user_email: string };
+
+export async function listGuideEntries() {
+  return qAll<GuideEntry>("SELECT * FROM guide_entries ORDER BY id DESC LIMIT 200");
+}
+
+export async function createGuideEntry(countryKey: string, section: string, title: string, body: string, photoUrl: string | null) {
+  if (section !== "food" && section !== "tradition") return;
+  await qRun("INSERT INTO guide_entries (country_key, section, title, body, photo_url) VALUES (?, ?, ?, ?, ?)", [countryKey, section, title.slice(0, 80), body.slice(0, 500), photoUrl]);
+}
+
+export async function deleteGuideEntry(id: number) {
+  await qRun("DELETE FROM guide_entries WHERE id = ?", [id]);
+}
+
+export async function listAllJournal() {
+  return qAll<AdminJournalRow>(
+    `SELECT j.*, u.name AS user_name, u.email AS user_email
+     FROM journal_entries j JOIN users u ON u.id = j.user_id
+     ORDER BY j.id DESC LIMIT 200`,
+  );
+}
+
+export async function deleteJournalAsAdmin(id: number) {
+  await qRun("DELETE FROM journal_entries WHERE id = ?", [id]);
 }

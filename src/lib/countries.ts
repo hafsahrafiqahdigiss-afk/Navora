@@ -12,6 +12,8 @@ export type Country = {
   temp: number;
   tz: string;
   tzLabel: string;
+  wxLat: number;
+  wxLng: number;
 };
 
 // Data disamakan dengan aplikasi Hafshah (Navora-Asean): nama, tagline,
@@ -32,6 +34,8 @@ export const COUNTRIES: Country[] = [
     temp: 32,
     tz: "Asia/Bangkok",
     tzLabel: "GMT+7",
+    wxLat: 13.75,
+    wxLng: 100.5,
   },
   {
     key: "indonesia",
@@ -48,6 +52,8 @@ export const COUNTRIES: Country[] = [
     temp: 31,
     tz: "Asia/Jakarta",
     tzLabel: "GMT+7",
+    wxLat: -8.65,
+    wxLng: 115.22,
   },
   {
     key: "vietnam",
@@ -64,6 +70,8 @@ export const COUNTRIES: Country[] = [
     temp: 30,
     tz: "Asia/Ho_Chi_Minh",
     tzLabel: "GMT+7",
+    wxLat: 10.78,
+    wxLng: 106.7,
   },
   {
     key: "malaysia",
@@ -80,6 +88,8 @@ export const COUNTRIES: Country[] = [
     temp: 31,
     tz: "Asia/Kuala_Lumpur",
     tzLabel: "GMT+8",
+    wxLat: 3.14,
+    wxLng: 101.69,
   },
   {
     key: "singapura",
@@ -96,6 +106,8 @@ export const COUNTRIES: Country[] = [
     temp: 30,
     tz: "Asia/Singapore",
     tzLabel: "GMT+8",
+    wxLat: 1.29,
+    wxLng: 103.85,
   },
   {
     key: "filipina",
@@ -112,6 +124,8 @@ export const COUNTRIES: Country[] = [
     temp: 32,
     tz: "Asia/Manila",
     tzLabel: "GMT+8",
+    wxLat: 14.6,
+    wxLng: 120.98,
   },
   {
     key: "kamboja",
@@ -128,6 +142,8 @@ export const COUNTRIES: Country[] = [
     temp: 33,
     tz: "Asia/Phnom_Penh",
     tzLabel: "GMT+7",
+    wxLat: 13.36,
+    wxLng: 103.86,
   },
   {
     key: "laos",
@@ -144,6 +160,8 @@ export const COUNTRIES: Country[] = [
     temp: 28,
     tz: "Asia/Vientiane",
     tzLabel: "GMT+7",
+    wxLat: 19.89,
+    wxLng: 102.14,
   },
   {
     key: "myanmar",
@@ -160,6 +178,8 @@ export const COUNTRIES: Country[] = [
     temp: 31,
     tz: "Asia/Yangon",
     tzLabel: "GMT+6:30",
+    wxLat: 16.8,
+    wxLng: 96.15,
   },
   {
     key: "brunei",
@@ -176,6 +196,8 @@ export const COUNTRIES: Country[] = [
     temp: 30,
     tz: "Asia/Brunei",
     tzLabel: "GMT+8",
+    wxLat: 4.89,
+    wxLng: 114.94,
   },
   {
     key: "timorleste",
@@ -192,6 +214,8 @@ export const COUNTRIES: Country[] = [
     temp: 30,
     tz: "Asia/Dili",
     tzLabel: "GMT+9",
+    wxLat: -8.56,
+    wxLng: 125.56,
   },
 ];
 

@@ -1,19 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/session";
+import SplashAdmin from "./SplashAdmin";
 
 export const dynamic = "force-dynamic";
 
-function Star({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <polygon
-        points="32,2 34.5,26 44.5,19.5 38,29.5 62,32 38,34.5 44.5,44.5 34.5,38 32,62 29.5,38 19.5,44.5 26,34.5 2,32 26,29.5 19.5,19.5 29.5,26"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+function LegacyStarUnused() { return null; }
+void LegacyStarUnused;
 
 export default async function Home() {
   const user = await getCurrentUser();
@@ -36,7 +29,7 @@ export default async function Home() {
 
       <section className="relative z-10 mx-auto flex min-h-dvh w-full max-w-lg flex-col items-center justify-between px-7 py-10 text-center text-white">
         <div className="pt-6">
-          <Star className="mx-auto mb-5 h-20 w-20 drop-shadow-lg" />
+          <SplashAdmin>
           <h1 className="font-serif text-5xl font-semibold tracking-[0.24em] indent-[0.24em] drop-shadow-md">
             NAVORA
           </h1>
@@ -45,6 +38,7 @@ export default async function Home() {
             <br />
             perjalanan dengan percaya diri.
           </p>
+          </SplashAdmin>
         </div>
 
         <div className="w-full max-w-sm space-y-3">

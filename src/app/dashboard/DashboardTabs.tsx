@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import NavoraMap, { type FriendPin } from "@/components/NavoraMap";
 import FriendsPanel from "@/components/FriendsPanel";
+import AdminPanel from "@/components/AdminGate";
+import { useLiveWeather, weatherIcon, type Weather } from "@/lib/weather";
 import { COUNTRIES, countryByKey, type Country } from "@/lib/countries";
 
 type Journal = {
@@ -12,6 +14,8 @@ type Journal = {
   body: string;
   created_at: string;
 };
+
+type GuideEntry = { id: number; country_key: string; section: string; title: string; body: string; photo_url: string | null };
 
 type Checkpoint = { id: number; label: string; done: number };
 
@@ -35,12 +39,14 @@ export default function DashboardTabs({
   journal,
   checkpoints,
   members,
+  guideEntries,
 }: {
   userName: string;
   userEmail: string;
   journal: Journal[];
   checkpoints: Checkpoint[];
   members: number;
+  guideEntries: GuideEntry[];
 }) {
   const [tab, setTab] = useState<TabId>("peta");
   const [selectedKey, setSelectedKey] = useState("thailand");
@@ -51,8 +57,21 @@ export default function DashboardTabs({
   const [focus, setFocus] = useState<{ lat: number; lng: number; key: number } | null>(null);
   const [clock, setClock] = useState("--:--");
   const [featIdx, setFeatIdx] = useState(0);
+  const [layer, setLayer] = useState<"std" | "topo">("std");
+  const [adminOpen, setAdminOpen] = useState(false);
+  const weather = useLiveWeather();
   const locateFn = useRef<((id: number) => void) | null>(null);
   const featTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const taps = useRef<number[]>([]);
+
+  const secretTap = () => {
+    const now = Date.now();
+    taps.current = taps.current.filter((t) => now - t <= 3500);
+    taps.current.push(now);
+    if (taps.current.length >= 7) { taps.current = []; setAdminOpen(true); }
+  };
+  const tempOf = (c: Country) => weather[c.key]?.temp ?? c.temp;
+  const wxOf = (c: Country) => weather[c.key];
 
   const selected = countryByKey(selectedKey) ?? COUNTRIES[0];
 
@@ -212,8 +231,19 @@ export default function DashboardTabs({
               friends={friends}
               myPos={myPos}
               focus={focus}
+              layer={layer}
+              weather={weather}
               onSelectCountry={handleSelect}
             />
+            <div className="absolute right-3 top-3 z-[500] flex flex-col gap-2">
+              <button type="button" onClick={() => setLayer(layer === "std" ? "topo" : "std")} aria-label="Ganti lapisan peta" title={layer === "std" ? "Peta topografi" : "Peta jalan"} className="grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow-lg">
+                🗺️
+              </button>
+              <button type="button" onClick={() => myPos && setFocus({ lat: myPos.lat, lng: myPos.lng, key: Date.now() })} aria-label="Ke lokasi saya" title="Ke lokasi saya" className="grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow-lg">
+                ◎
+              </button>
+            </div>
+            <span className="absolute bottom-2 left-2 z-[500] rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-teal-deep shadow">{layer === "std" ? "Peta jalan" : "Peta topografi"}</span>
           </div>
 
           <button
@@ -228,7 +258,7 @@ export default function DashboardTabs({
                 {selected.flag} {selected.name}
               </span>
               <span className="block truncate text-sm text-muted">{selected.tag} · {selected.city}</span>
-              <span className="block text-xs text-muted">🕐 {clock} · {selected.tzLabel} · {selected.temp}°C</span>
+              <span className="block text-xs text-muted">🕐 {clock} · {selected.tzLabel} · {tempOf(selected)}°C {wxOf(selected) ? weatherIcon(wxOf(selected)!.code) : ""}</span>
             </span>
             <span className="text-orange-2" aria-hidden>›</span>
           </button>
@@ -275,7 +305,7 @@ export default function DashboardTabs({
               <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
                 <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-semibold backdrop-blur">Populer minggu ini</span>
                 <h3 className="mt-2 font-serif text-3xl font-semibold">{feature.city}, {feature.name}</h3>
-                <p className="text-sm text-white/85">{feature.tag} · {feature.temp}°C</p>
+                <p className="text-sm text-white/85">{feature.tag} · {tempOf(feature)}°C {weather[feature.key] ? weatherIcon(weather[feature.key].code) : ""}</p>
                 <div className="mt-3 flex gap-1.5">
                   {COUNTRIES.map((c, i) => (
                     <span key={c.key} className={`h-1.5 rounded-full transition-all ${i === featIdx ? "w-6 bg-orange" : "w-1.5 bg-white/50"}`} />
@@ -293,7 +323,7 @@ export default function DashboardTabs({
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {COUNTRIES.map((c) => (
-                <WorldClock key={c.key} country={c} />
+                <WorldClock key={c.key} country={c} weather={weather[c.key]} />
               ))}
             </div>
           </div>
@@ -305,7 +335,7 @@ export default function DashboardTabs({
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {COUNTRIES.map((c) => (
-                <CountryCard key={c.key} country={c} onOpen={() => { setSelectedKey(c.key); setTab("peta"); }} />
+                <CountryCard key={c.key} country={c} weather={weather[c.key]} onOpen={() => { setSelectedKey(c.key); setTab("peta"); }} />
               ))}
             </div>
           </div>
@@ -327,12 +357,42 @@ export default function DashboardTabs({
                   <img src={c.img} alt={c.popCity} className="h-24 w-full object-cover" />
                   <span className="block px-3 py-2">
                     <span className="block truncate text-sm font-semibold text-teal-deep">{c.popCity}</span>
-                    <span className="block truncate text-xs text-muted">{c.flag} {c.name} · {c.temp}°C</span>
+                    <span className="block truncate text-xs text-muted">{c.flag} {c.name} · {tempOf(c)}°C</span>
                   </span>
                 </button>
               ))}
             </div>
           </div>
+
+          {guideEntries.length > 0 && (
+            <div>
+              <div className="mb-3 flex items-end justify-between">
+                <h3 className="font-serif text-xl font-semibold text-teal-deep">Isi ASEAN dari Admin</h3>
+                <span className="text-xs text-muted">{guideEntries.length} isi</span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {guideEntries.map((g) => {
+                  const c = countryByKey(g.country_key);
+                  return (
+                    <article key={g.id} className="card overflow-hidden">
+                      {g.photo_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={g.photo_url} alt={g.title} className="h-36 w-full object-cover" />
+                      ) : c ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={c.img} alt={c.name} className="h-36 w-full object-cover" />
+                      ) : null}
+                      <div className="p-4">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-2">{c ? `${c.flag} ${c.name}` : g.country_key} · {g.section === "food" ? "Makanan khas" : "Tradisi"}</p>
+                        <h4 className="mt-1 font-serif text-lg font-semibold text-teal-deep">{g.title}</h4>
+                        {g.body && <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted">{g.body}</p>}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -516,14 +576,22 @@ export default function DashboardTabs({
             <button type="submit" className="btn-ghost w-full border-red-300/50 text-red-600">Keluar dari Akun</button>
           </form>
           <p className="text-center text-xs text-muted">NAVORA v1.0 — Travel with Confidence</p>
+          <p className="text-center text-[11px] text-muted/70">Ketuk bintang logo di layar awal 7 kali untuk panel admin.</p>
         </div>
       )}
+
+      <AdminPanel open={adminOpen} onClose={() => setAdminOpen(false)} />
 
       {/* ===== Tab bar bawah (gaya Hafshah) ===== */}
       <nav
         className="fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2 border-t border-ink/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:max-w-6xl"
         aria-label="Menu utama"
       >
+        <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2">
+          <button type="button" onClick={secretTap} aria-label="NAVORA" className="pointer-events-auto text-orange/70">
+            <svg viewBox="0 0 64 64" className="h-6 w-6 drop-shadow" aria-hidden><polygon points="32,2 34.5,26 44.5,19.5 38,29.5 62,32 38,34.5 44.5,44.5 34.5,38 32,62 29.5,38 19.5,44.5 26,34.5 2,32 26,29.5 19.5,19.5 29.5,26" fill="currentColor" /></svg>
+          </button>
+        </div>
         <div className="grid grid-cols-5">
           {TABS.map((t) => {
             const active = tab === t.id;
@@ -551,7 +619,7 @@ export default function DashboardTabs({
   );
 }
 
-function WorldClock({ country }: { country: Country }) {
+function WorldClock({ country, weather }: { country: Country; weather?: Weather }) {
   const [time, setTime] = useState("--:--");
   useEffect(() => {
     const tick = () => {
@@ -574,12 +642,12 @@ function WorldClock({ country }: { country: Country }) {
         {country.name} <span className="text-muted/70">{country.tzLabel}</span>
       </p>
       <p className="mt-0.5 font-serif text-xl font-semibold text-teal-deep">{time}</p>
-      <p className="text-[11px] text-muted">{country.city} · {country.temp}°C</p>
+      <p className="text-[11px] text-muted">{country.city} · {weather?.temp ?? country.temp}°C {weather ? weatherIcon(weather.code) : ""}</p>
     </div>
   );
 }
 
-function CountryCard({ country, onOpen }: { country: Country; onOpen: () => void }) {
+function CountryCard({ country, weather, onOpen }: { country: Country; weather?: Weather; onOpen: () => void }) {
   return (
     <article className="card overflow-hidden">
       <button type="button" className="block w-full text-left" onClick={onOpen}>
@@ -596,6 +664,7 @@ function CountryCard({ country, onOpen }: { country: Country; onOpen: () => void
           <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-teal-2">{country.tag}</p>
           <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">{country.about}</p>
           <p className="mt-2 text-xs font-semibold text-orange-2">Lihat di peta →</p>
+          <p className="mt-1 text-[11px] text-muted">{weather ? `${weatherIcon(weather.code)} Cuaca live · ${weather.temp ?? country.temp}°C` : `${country.temp}°C`}</p>
         </div>
       </button>
     </article>

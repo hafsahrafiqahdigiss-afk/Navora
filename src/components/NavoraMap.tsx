@@ -16,10 +16,12 @@ type Props = {
   friends: FriendPin[];
   myPos: { lat: number; lng: number } | null;
   focus: { lat: number; lng: number; key: number } | null;
+  layer: "std" | "topo";
+  weather: Record<string, { temp: number | null }>;
   onSelectCountry: (key: string) => void;
 };
 
-export default function NavoraMap({ countries, friends, myPos, focus, onSelectCountry }: Props) {
+export default function NavoraMap({ countries, friends, myPos, focus, layer, weather, onSelectCountry }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<unknown>(null);
   const countryMarkers = useRef<Map<string, unknown>>(new Map());
@@ -28,6 +30,14 @@ export default function NavoraMap({ countries, friends, myPos, focus, onSelectCo
   const selectedRef = useRef<string>("");
   const [failed, setFailed] = useState(false);
   const leafletRef = useRef<typeof import("leaflet") | null>(null);
+  const tileRef = useRef<unknown>(null);
+  const layerRef = useRef(layer);
+  const weatherRef = useRef(weather);
+  weatherRef.current = weather;
+  const countriesRef = useRef(countries);
+  countriesRef.current = countries;
+
+  const tempOf = (c: Country) => weatherRef.current[c.key]?.temp ?? c.temp;
 
   useEffect(() => {
     let cancelled = false;
@@ -47,10 +57,11 @@ export default function NavoraMap({ countries, friends, myPos, focus, onSelectCo
           scrollWheelZoom: false,
         });
         mapRef.current = map;
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: "&copy; OpenStreetMap contributors",
-        }).addTo(map);
+        const tile = layerRef.current === "topo"
+          ? L.tileLayer("https://tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)" })
+          : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" });
+        tile.addTo(map);
+        tileRef.current = tile;
 
         const flagIcon = (flag: string, active: boolean) =>
           L.divIcon({
@@ -71,7 +82,7 @@ export default function NavoraMap({ countries, friends, myPos, focus, onSelectCo
         countries.forEach((c) => {
           const m = L.marker([c.lat, c.lng], { icon: flagIcon(c.flag, false), keyboard: true })
             .addTo(map)
-            .bindTooltip(`${c.flag} ${c.name} ${c.temp}°C`, {
+            .bindTooltip(`${c.flag} ${c.name} ${tempOf(c)}°C`, {
               direction: "top",
               offset: [0, -34],
               opacity: 1,
@@ -96,6 +107,29 @@ export default function NavoraMap({ countries, friends, myPos, focus, onSelectCo
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (layerRef.current === layer && tileRef.current) return;
+    layerRef.current = layer;
+    const L = leafletRef.current as unknown as typeof import("leaflet") | null;
+    const map = mapRef.current as import("leaflet").Map | null;
+    if (!L || !map) return;
+    if (tileRef.current) (tileRef.current as import("leaflet").TileLayer).remove();
+    const tile = layer === "topo"
+      ? L.tileLayer("https://tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: "&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)" })
+      : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" });
+    tile.addTo(map);
+    tileRef.current = tile;
+  }, [layer]);
+
+  useEffect(() => {
+    const map = mapRef.current as import("leaflet").Map | null;
+    if (!map) return;
+    countryMarkers.current.forEach((m, key) => {
+      const c = countriesRef.current.find((x) => x.key === key);
+      if (c) (m as import("leaflet").Marker).setTooltipContent(`${c.flag} ${c.name} ${tempOf(c)}°C`);
+    });
+  }, [weather]);
 
   useEffect(() => {
     const L = leafletRef.current as unknown as
@@ -174,6 +208,19 @@ export default function NavoraMap({ countries, friends, myPos, focus, onSelectCo
       }
     });
   }, [countries]);
+
+  useEffect(() => {
+    const map = mapRef.current as import("leaflet").Map | null;
+    const L = leafletRef.current as unknown as typeof import("leaflet") | null;
+    return () => {
+      if (map && L) { try { map.remove(); } catch { /* sudah dilepas */ } }
+      mapRef.current = null;
+      countryMarkers.current.clear();
+      friendLayer.current = null;
+      myMarker.current = null;
+      tileRef.current = null;
+    };
+  }, []);
 
   if (failed) {
     return (
