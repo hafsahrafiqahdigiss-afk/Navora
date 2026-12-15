@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=auth1">
+<link rel="stylesheet" href="styles.css?v=exsearch2">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
     <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/>
     </symbol>
+    <symbol id="ic-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c.6-3 2.8-4.5 5.5-4.5S13.4 16 14 19"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.7c2.4.2 4.2 1.6 4.7 4.3"/></symbol>
     <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/>
     </symbol>
@@ -157,28 +158,12 @@
         <div class="map-controls">
           <button class="map-btn" id="locateBtn" aria-label="Lokasi saya"><svg><use href="#ic-location"/></svg></button>
           <button class="map-btn" id="layersBtn" aria-label="Lapisan peta"><svg><use href="#ic-layers"/></svg></button>
+          <button class="map-btn friends-map-btn" id="friendsMapBtn" aria-label="Cari teman" title="Cari teman"><svg><use href="#ic-friends"/></svg><i class="map-btn__dot" id="friendsBadge" hidden></i></button>
           <div class="map-zoom">
             <button class="map-btn" id="zoomIn" aria-label="Perbesar"><svg><use href="#ic-zoom"/></svg></button>
             <button class="map-btn" id="zoomOut" aria-label="Perkecil"><svg><use href="#ic-minus"/></svg></button>
           </div>
         </div>
-      </div>
-
-      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
-      <div class="fr-card" id="friendsCard">
-        <div class="fr-head">
-          <b>Cari Teman</b>
-          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
-        </div>
-        <label class="fr-toggle">
-          <span>Lokasi GPS saya</span>
-          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
-        </label>
-        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
-        <div id="friendResults" class="fr-list"></div>
-        <div id="friendIncoming" class="fr-list"></div>
-        <div id="friendList" class="fr-list"></div>
-        <p class="fr-note" id="frMsg" role="status"></p>
       </div>
 
       <div class="map-card" id="mapCard" role="button" tabindex="0">
@@ -279,7 +264,7 @@
 
       <div class="section-head">
         <h3 data-i18n="exp.dest">Destinasi Pilihan</h3>
-        <span class="muted" id="destCount">11 negara</span>
+        <span class="dest-head__right"><button class="friends-open-btn" type="button" data-open-friends><svg><use href="#ic-friends"/></svg><span data-i18n="friends.open">Cari Teman</span></button><span class="muted" id="destCount">11 negara</span></span>
       </div>
       <div class="grid" id="destGrid"></div>
 
@@ -434,7 +419,7 @@
           <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
-          <button data-dtab="regions" data-i18n="detail.regions">Jurnal Traveler</button>
+          <button data-dtab="regions" data-i18n="detail.regions">Jurnal &amp; Budaya</button>
         </div>
 
         <div class="stats" id="detailStats">
@@ -615,6 +600,36 @@
       <button class="btn btn--teal sheet__close" data-close-sheet data-i18n="common.close">Tutup</button>
     </div>
 
+
+    <!-- ---------- PANEL CARI TEMAN ---------- -->
+    <div class="sheet-backdrop" id="friendsBackdrop" hidden></div>
+    <div class="sheet friends-sheet" id="friendsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="friendsSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="friendsSheetTitle" data-i18n="friends.title">Cari Teman</h3>
+      <p class="sheet__sub" data-i18n="friends.sub">Cari akun teman yang sudah daftar di NAVORA, kirim permintaan, lalu lihat lokasi teman di peta bila dia membagikannya.</p>
+      <p class="friends-status" id="friendsStatus" hidden></p>
+      <form id="friendsConnectForm" class="friends-connect">
+        <label class="field"><small data-i18n="friends.email">Email asli untuk terhubung online</small><input id="friendsEmail" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+        <label class="field"><small data-i18n="friends.pass">Kata sandi akun ini</small><input id="friendsPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
+        <p class="auth-msg" id="friendsMsg" role="alert" hidden></p>
+        <button class="btn btn--teal" type="submit" data-i18n="friends.connectBtn">Hubungkan / Masuk Online</button>
+        <p class="friends-hint" data-i18n="friends.connectHint">Pakai email asli yang sama dengan temanmu. Bila email baru, akun online dibuat dari email dan kata sandi ini.</p>
+      </form>
+      <div class="friends-share" id="friendsShareRow" hidden>
+        <div><b data-i18n="friends.share">Bagikan lokasiku di peta</b><small data-i18n="friends.shareHint">Hanya teman yang sudah terhubung yang bisa melihat lokasimu.</small></div>
+        <button type="button" class="friends-toggle" id="friendsShareBtn" role="switch" aria-checked="false" aria-label="Bagikan lokasi"><i></i></button>
+      </div>
+      <form id="friendsSearchForm" class="friends-search">
+        <label class="field"><small data-i18n="friends.searchLabel">Cari nama atau email teman</small><input id="friendsQuery" type="search" autocomplete="off" data-i18n-ph="friends.searchPh" placeholder="Nama teman atau email persis"></label>
+        <button class="btn btn--orange" type="submit" data-i18n="friends.search">Cari</button>
+      </form>
+      <div id="friendsResults"></div>
+      <div id="friendsIncomingWrap"><h4 class="friends-h" data-i18n="friends.incoming">Permintaan masuk</h4><div id="friendsIncoming"></div></div>
+      <h4 class="friends-h" data-i18n="friends.myFriends">Teman saya</h4>
+      <div id="friendsList"></div>
+      <button class="btn btn--teal sheet__close" type="button" data-close-friends data-i18n="common.close">Tutup</button>
+    </div>
+
     <!-- ---------- PANEL UNGGAH JURNAL ---------- -->
     <div class="sheet-backdrop" id="postBackdrop" hidden></div>
     <div class="sheet" id="postSheet" hidden role="dialog" aria-modal="true" aria-labelledby="postSheetTitle">
@@ -738,6 +753,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=exsearch1"></script>
+<script src="app.js?v=exsearch2"></script>
 </body>
 </html>
