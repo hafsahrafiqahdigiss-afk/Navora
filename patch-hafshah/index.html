@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=replies1">
+<link rel="stylesheet" href="styles.css?v=replies2">
 </head>
 <body>
 
@@ -287,7 +287,7 @@
 
       <!-- ===== Panel 2: Tiket Pesawat ===== -->
       <div class="exp-panel" data-epanel="pesawat" hidden>
-        <p class="exp-panel__hint" data-i18n="flights.panelHint">Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya aktif; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.</p>
+        <p class="exp-panel__hint" data-i18n="flights.panelHint">Pilih bandara ASEAN untuk melihat info keberangkatan hari ini di dalam NAVORA. Tidak ada tautan ke situs luar.</p>
         <div class="flight-card" id="flightCard">
           <div class="flight-card__head">
             <span class="quick__ic"><svg><use href="#ic-compass"/></svg></span>
@@ -297,9 +297,7 @@
             </div>
             <button type="button" class="icon-btn icon-btn--plain flight-help" data-flights-how aria-label="Cara menggunakan"><svg><use href="#ic-help"/></svg></button>
           </div>
-          <a class="btn btn--soft2 flight-open" data-flights-link href="https://www.flightradar24.com/data/airports/cgk/departures" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="flights.openExt">Buka papan keberangkatan luar (opsional)</span><span data-flights-label></span></a>
-          <p class="flight-empty" data-flights-empty data-i18n="flights.notSet" hidden>Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.</p>
-          <p class="flight-empty" data-flights-default-note data-i18n="flights.defaultNote">Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN. Link di atas adalah tautan luar opsional; admin bisa mengganti atau menghapusnya dari panel admin.</p>
+          <p class="flight-empty" data-flights-default-note data-i18n="flights.defaultNote">Semua info keberangkatan tampil di dalam NAVORA. Tidak ada tautan ke FlightRadar24 atau situs luar lain.</p>
           <div class="dep-controls">
             <select class="dep-select" data-dep-airport aria-label="Pilih bandara"></select>
             <input type="search" class="dep-search" data-dep-search placeholder="Cari nomor penerbangan, mis. GA-402" autocomplete="off" aria-label="Cari nomor penerbangan">
@@ -314,7 +312,7 @@
 
       <!-- ===== Panel 3: Hotel ===== -->
       <div class="exp-panel" data-epanel="hotel" hidden>
-        <p class="exp-panel__hint" data-i18n="hotels.panelHint">Cari hotel di semua negara dan kota ASEAN, lalu tekan Pesan Hotel. Info dan link pesan hotel diatur admin.</p>
+        <p class="exp-panel__hint" data-i18n="hotels.panelHint">Cari hotel di semua negara dan kota ASEAN, lalu tekan Chat Hotel untuk chat langsung dengan admin hotel di dalam NAVORA.</p>
         <div class="flight-card" id="hotelCard">
           <div class="flight-card__head">
             <span class="quick__ic"><svg><use href="#ic-pin"/></svg></span>
@@ -331,7 +329,7 @@
           <p class="flight-empty" id="hotelSyncNote" data-i18n="hotels.syncNote">Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.</p>
           <div class="hotel-grid" data-hotel-grid></div>
           <p class="flight-empty" data-hotel-empty hidden></p>
-          <p class="flight-empty" data-i18n="hotels.note">Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.</p>
+          <p class="flight-empty" data-i18n="hotels.note">Tekan Chat Hotel untuk chat langsung dengan admin hotel/penginapan ini di dalam NAVORA. Tidak membuka Traveloka atau situs luar lain.</p>
         </div>
       </div>
 
@@ -387,8 +385,8 @@
         <div class="trip-card__head">
           <button class="flag-lg flag-btn" id="tripFlag" aria-label="Ganti bendera negara tujuan" title="Ganti bendera">🇹🇭</button>
           <div>
-            <h3 id="tripTitle">Trip ke Thailand</h3>
-            <p id="tripDate">12 – 18 Mei 2025</p>
+            <h3 id="tripTitle" class="is-empty" data-ph="Nama trip"></h3>
+            <p id="tripDate" class="is-empty" data-ph="Tanggal"></p>
           </div>
           <button class="icon-btn icon-btn--plain trip-edit" id="editTrip" aria-label="Ubah trip"><svg><use href="#ic-pencil"/></svg></button>
         </div>
@@ -712,6 +710,29 @@
       <button class="btn btn--teal sheet__close" type="button" id="wzLocClose" data-i18n="common.close">Tutup</button>
     </div>
 
+    <!-- ---------- PANEL DETAIL PENERBANGAN ---------- -->
+    <div class="sheet-backdrop" id="flightDetailBackdrop" hidden></div>
+    <div class="sheet" id="flightDetailSheet" hidden role="dialog" aria-modal="true" aria-labelledby="flightDetailTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="flightDetailTitle" data-i18n="flights.detailTitle">Info penerbangan</h3>
+      <div class="wz-loc" id="flightDetailBody"></div>
+      <button class="btn btn--teal sheet__close" type="button" id="flightDetailClose" data-i18n="common.close">Tutup</button>
+    </div>
+
+    <!-- ---------- PANEL CHAT HOTEL ---------- -->
+    <div class="sheet-backdrop" id="hotelChatBackdrop" hidden></div>
+    <div class="sheet" id="hotelChatSheet" hidden role="dialog" aria-modal="true" aria-labelledby="hotelChatTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="hotelChatTitle" data-i18n="hotels.chatTitle">Chat dengan admin hotel</h3>
+      <p class="flight-empty" id="hotelChatSub" data-i18n="hotels.chatSub">Tanya kamar, harga, dan ketersediaan. Balasan tampil di sini.</p>
+      <div class="hchat-list" id="hotelChatBody"></div>
+      <label class="field">
+        <small data-i18n="hotels.chatPh">Tulis pesan untuk admin hotel...</small>
+        <input id="hotelChatInput" type="text" maxlength="400" autocomplete="off">
+      </label>
+      <button class="btn btn--teal" type="button" id="hotelChatSend" data-i18n="hotels.chatSend">Kirim</button>
+    </div>
+
     <!-- ---------- PANEL KOMENTAR ---------- -->
     <div class="sheet-backdrop" id="cmtBackdrop" hidden></div>
     <div class="sheet" id="cmtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cmtSheetTitle">
@@ -794,17 +815,11 @@
 
         <!-- ===== Admin: Hotel ===== -->
         <div class="adm-pane" id="aTabHotel">
-          <form class="adm-card" id="aHotelLinkForm">
-            <h3>Link Pesan Hotel</h3>
-            <p class="adm-sub">Link ini dipakai tombol "Pesan Hotel" di semua hotel. Hanya admin yang bisa mengubahnya.</p>
-            <label class="field"><small>URL link pesan hotel (berlaku untuk semua hotel)</small><input type="url" id="aHotelUrl" placeholder="https://contoh.com/pesan-hotel" autocomplete="off"></label>
-            <label class="field"><small>Nama singkat (opsional)</small><input type="text" id="aHotelLabel" maxlength="60" placeholder="Contoh: Traveloka" autocomplete="off"></label>
-            <div class="adm-row">
-              <button class="btn btn--teal" type="submit">Simpan Link Hotel</button>
-              <button class="btn btn--soft2" type="button" id="aHotelLinkClear">Hapus Link Hotel</button>
-            </div>
-            <p class="adm-msg" id="aHotelLinkMsg"></p>
-          </form>
+          <div class="adm-card">
+            <h3>Chat Hotel Masuk</h3>
+            <p class="adm-sub">Tamu tidak lagi membuka Traveloka. Mereka chat langsung dengan admin hotel dari tombol Chat Hotel di kartu hotel. Ketuk "Buka chat" untuk membalas.</p>
+            <div class="adm-hotel-list" id="aHotelChatList"></div>
+          </div>
 
           <div class="adm-card">
             <div class="adm-card__head">
@@ -837,17 +852,10 @@
 
         <!-- ===== Admin: Penerbangan ===== -->
         <div class="adm-pane" id="aTabPesawat" hidden>
-          <form class="adm-card" id="aFlightForm">
-            <h3>Link Cek Penerbangan Luar (opsional)</h3>
-            <p class="adm-sub">Papan keberangkatan ASEAN di dalam aplikasi sudah otomatis memakai data nyata dan berganti tiap hari. Link ini hanya tombol tambahan ke situs luar.</p>
-            <label class="field"><small>URL situs/aplikasi cek penerbangan</small><input type="url" id="aFlightUrl" placeholder="https://contoh.com/jadwal" autocomplete="off"></label>
-            <label class="field"><small>Nama singkat (opsional)</small><input type="text" id="aFlightLabel" maxlength="60" placeholder="Contoh: FlightRadar24" autocomplete="off"></label>
-            <div class="adm-row">
-              <button class="btn btn--teal" type="submit">Simpan Link</button>
-              <button class="btn btn--soft2" type="button" id="aFlightClear">Hapus Link</button>
-            </div>
-            <p class="adm-msg" id="aFlightMsg"></p>
-          </form>
+          <div class="adm-card">
+            <h3>Info Keberangkatan di Dalam NAVORA</h3>
+            <p class="adm-sub">Papan keberangkatan memakai API yang sudah ada (AeroDataBox bila kuncinya aktif di config.js/secrets, atau planedata.io). Tidak ada link ke FlightRadar24 atau situs luar. Tamu melihat waktu, nomor penerbangan, kota tujuan, dan status (tepat waktu, boarding, ditunda, berangkat), lalu ketuk baris untuk info rinci.</p>
+          </div>
           <div class="adm-card">
             <h3>Papan Keberangkatan ASEAN</h3>
             <p class="adm-sub">Papan ini dibuat otomatis oleh NAVORA. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya diisi di config.js, atau planedata.io bila kosong. Diperbarui tiap 60 detik. Bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.</p>
@@ -907,6 +915,6 @@
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
 <script src="sync-data.js?v=sync2"></script>
-<script src="app.js?v=replies2"></script>
+<script src="culture-photos.js?v=budaya1"></script><script src="app.js?v=replies3"></script>
 </body>
 </html>

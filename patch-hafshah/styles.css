@@ -328,6 +328,29 @@ img{display:block}
 .app.dark .cmt__reply{color:#8fd0c7}
 .app.dark .cmt-reply-to{background:#223330;color:#c9ece6}
 .app.dark .cmt-reply-to b,.app.dark .cmt-reply-to button{color:#c9ece6}
+.cmt-thread{display:grid;gap:8px}
+.cmt__acts{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.cmt__act{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);padding:2px 5px;border-radius:6px;line-height:1.4}
+.cmt__act svg{width:12px;height:12px}
+.cmt__act:hover{background:rgba(35,110,104,.1)}
+.cmt__act.is-liked{color:#d8544a}
+.cmt__act.is-liked svg{fill:currentColor}
+.cmt__act--save{color:var(--teal)}
+.cmt__act--del{color:#c0524b}
+.cmt__toggle{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;color:var(--teal);padding:4px 6px;margin:0 0 0 2px;border-radius:6px;justify-self:start}
+.cmt__toggle:hover{background:rgba(35,110,104,.1)}
+.cmt-kids{display:grid;gap:8px}
+.cmt__edit{display:grid;gap:6px;margin:4px 0}
+.cmt__edit-input{width:100%;font:inherit;font-size:12px;padding:6px 8px;border:1px solid rgba(18,33,31,.14);border-radius:8px;background:#fff;color:var(--ink)}
+.cmt__edit-acts{display:flex;gap:6px;justify-content:flex-end}
+.cmt__edited{font-size:10px;color:var(--muted)}
+.cmt__act.is-liked svg *{fill:currentColor}
+.app.dark .cmt__act{color:#93a8a4}
+.app.dark .cmt__act.is-liked{color:#ff8a7a}
+.app.dark .cmt__act--save,.app.dark .cmt__toggle{color:#8fd0c7}
+.app.dark .cmt__act--del{color:#ff9b90}
+.app.dark .cmt__edit-input{background:#12201e;color:#f2ede4;border-color:rgba(255,255,255,.16)}
+.trip-card__head h3.is-empty::before,.trip-card__head p.is-empty::before{content:attr(data-ph);opacity:.45;font-weight:500}
 .gd-admin-list{display:grid;gap:10px;margin-top:10px}
 .gd-admin{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .gd-admin img{width:100%;height:150px;object-fit:cover}
@@ -1435,3 +1458,19 @@ img{display:block}
 .app.dark .sc-fold summary,.app.dark .sc-holidays b{color:#f4efe7}
 .sc-hol-note{font-size:10.5px;line-height:1.5;margin-top:2px}
 .sc-sync-at{margin:6px 0 0;font-size:10px;color:var(--muted)}
+
+/* ---------- detail penerbangan + chat hotel (di dalam NAVORA) ---------- */
+.flight-detail__code{font-size:20px;margin:2px 0 2px;color:var(--teal-deep)}
+.dep-table tr[data-flight-row]{cursor:pointer}
+.dep-table tr[data-flight-row]:hover{background:var(--cream)}
+.hchat-list{display:grid;gap:10px;max-height:46vh;overflow:auto;padding:6px 2px 12px}
+.hchat-row{display:grid;gap:3px;max-width:88%}
+.hchat-row.is-mine{justify-self:end;text-align:right}
+.hchat-row.is-admin{justify-self:start}
+.hchat-who{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hchat-bubble{margin:0;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.55;background:var(--cream);color:var(--ink);border:1px solid var(--line)}
+.hchat-row.is-mine .hchat-bubble{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hchat-time{font-size:10.5px;color:var(--muted)}
+.hchat-admin{align-items:flex-start}
+.app.dark .hchat-bubble{background:#16211f;color:#d8e6e2}
+.app.dark .hchat-row.is-mine .hchat-bubble{background:var(--teal);color:#fff}
