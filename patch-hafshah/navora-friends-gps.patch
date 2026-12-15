@@ -1,4 +1,4 @@
-From cd80231c2efd5af78c6905bc49c7df0523ebe1fd Mon Sep 17 00:00:00 2001
+From b9a3824c813a2ae5c50d1cbee62a2f3f98f76bc3 Mon Sep 17 00:00:00 2001
 From: Codebuff <noreply@codebuff.com>
 Date: Tue, 15 Dec 2026 03:49:08 +0000
 Subject: [PATCH 1/2] feat: Cari Teman + GPS Supabase, tombol lokasi saya,
@@ -7,16 +7,16 @@ Subject: [PATCH 1/2] feat: Cari Teman + GPS Supabase, tombol lokasi saya,
 ---
  app.js                      | 314 +++++++++++++++++++++++++++++++++++-
  index.html                  |  17 ++
- styles.css                  |  32 ++++
+ styles.css                  |  31 ++++
  supabase-update-friends.sql | 259 +++++++++++++++++++++++++++++
- 4 files changed, 618 insertions(+), 4 deletions(-)
+ 4 files changed, 617 insertions(+), 4 deletions(-)
  create mode 100644 supabase-update-friends.sql
 
 diff --git a/app.js b/app.js
-index 6e6ce71..ad93229 100644
+index 6db153c..85a9097 100644
 --- a/app.js
 +++ b/app.js
-@@ -430,7 +430,9 @@ async function loadLiveWeather() {
+@@ -465,7 +465,9 @@ async function loadLiveWeather() {
      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
      '&timezone=auto&forecast_days=7';
    try {
@@ -27,7 +27,7 @@ index 6e6ce71..ad93229 100644
      if (!res.ok) throw new Error('HTTP ' + res.status);
      const json = await res.json();
      const list = Array.isArray(json) ? json : [json];
-@@ -891,6 +893,9 @@ function initMap() {
+@@ -952,6 +954,9 @@ function initMap() {
      markers[p.key] = m;
    });
  
@@ -37,7 +37,7 @@ index 6e6ce71..ad93229 100644
    setTimeout(() => {
      if (map) map.invalidateSize();
      const active = MAP_POINTS.find(p => p.key === state.map);
-@@ -920,8 +925,13 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
+@@ -986,8 +991,13 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
  $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
  $('#zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
  $('#locateBtn').addEventListener('click', () => {
@@ -52,7 +52,7 @@ index 6e6ce71..ad93229 100644
    map.flyTo([p.lat, p.lng], 5, { duration: .8 });
    toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
  });
-@@ -2302,8 +2312,8 @@ async function admOpenPanel() {
+@@ -2778,8 +2788,8 @@ async function admOpenPanel() {
    if (!sb) return admShowLogin();
    const { data: { user } } = await sb.auth.getUser();
    if (!user) return admShowLogin();
@@ -63,7 +63,7 @@ index 6e6ce71..ad93229 100644
      await sb.auth.signOut();
      return admShowLogin('Akun ini bukan admin.');
    }
-@@ -2472,6 +2482,300 @@ function admClose() {
+@@ -2948,6 +2958,300 @@ function admClose() {
    star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
  })();
  
@@ -364,7 +364,7 @@ index 6e6ce71..ad93229 100644
  /* ============================================================
     INIT
     ============================================================ */
-@@ -2496,4 +2800,6 @@ function admClose() {
+@@ -2973,4 +3277,6 @@ function admClose() {
    setInterval(clockTick, 1000);
    loadLiveWeather();
    setInterval(loadLiveWeather, 600000);
@@ -372,10 +372,10 @@ index 6e6ce71..ad93229 100644
 +  frInit();
  })();
 diff --git a/index.html b/index.html
-index a6a6c87..b8c4ee6 100644
+index 2f7e130..8922af8 100644
 --- a/index.html
 +++ b/index.html
-@@ -140,6 +140,23 @@
+@@ -139,6 +139,23 @@
          </div>
        </div>
  
@@ -400,14 +400,13 @@ index a6a6c87..b8c4ee6 100644
          <img src="img/watarun.jpg" alt="Thailand">
          <div class="map-card__text">
 diff --git a/styles.css b/styles.css
-index 2201e37..06889f9 100644
+index 4e65386..2b32155 100644
 --- a/styles.css
 +++ b/styles.css
-@@ -854,3 +854,35 @@ img{display:block}
- .detail-h--culture{margin-top:0}
- .detail-culture .gd-group{margin:14px 0 0}
- .detail-culture .gd-admin-list{margin-top:8px}
-+/* gabungan: bagian repo terbaru + patch Cari Teman/GPS */
+@@ -1089,3 +1089,34 @@ img{display:block}
+ .gd-group__ic .cvi{width:28px;height:28px}
+ .gd-group>header:has(.cvi){align-items:center}
+ @media (min-width:768px){ .cvi--main{width:64px} .rg-cat__ic .cvi{width:28px;height:28px} }
 +/* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
 +.fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
 +.fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -707,8 +706,7 @@ index 0000000..7d406c4
 -- 
 2.43.0
 
-
-From e56afddca8897e70dfe246ba2405cc5f1a59cc67 Mon Sep 17 00:00:00 2001
+From bfe8333cdd08ac8bc45cdd5b3fa0735f3fc6d32a Mon Sep 17 00:00:00 2001
 From: Codebuff <noreply@codebuff.com>
 Date: Tue, 15 Dec 2026 05:04:15 +0000
 Subject: [PATCH 2/2] feat: Cari Teman + GPS Supabase, panel admin aman,
@@ -736,10 +734,10 @@ index a0232f9..1466b0c 100644
      return showLogin('Akun ini bukan admin.');
    }
 diff --git a/app.js b/app.js
-index ad93229..66307ed 100644
+index 85a9097..da2ceaa 100644
 --- a/app.js
 +++ b/app.js
-@@ -2502,6 +2502,7 @@ let frSending = false;
+@@ -2978,6 +2978,7 @@ let frSending = false;
  let frTimer = null;
  let frSearchTimer = null;
  let frSeq = 0;
@@ -747,7 +745,7 @@ index ad93229..66307ed 100644
  let frMapRef = null;
  let frFriendLayer = null;
  let frMeMarker = null;
-@@ -2511,7 +2512,7 @@ function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
+@@ -2987,7 +2988,7 @@ function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
  function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
  function frInitials(name) {
    const s = String(name || '?').trim();
@@ -756,7 +754,7 @@ index ad93229..66307ed 100644
    return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
  }
  function frName(p) { return (p && p.display_name) || 'Teman'; }
-@@ -2578,6 +2579,7 @@ async function frLoadFriends() {
+@@ -3054,6 +3055,7 @@ async function frLoadFriends() {
    let profs = [];
    if (acceptedIds.length) {
      const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
@@ -764,7 +762,7 @@ index ad93229..66307ed 100644
      profs = pr.data || [];
    }
    const locBy = {};
-@@ -2629,8 +2631,11 @@ async function frRenderIncoming() {
+@@ -3105,8 +3107,11 @@ async function frRenderIncoming() {
  async function frSearch(q) {
    const box = $('#friendResults'); if (!box) return;
    const query = String(q || '').trim();
@@ -776,7 +774,7 @@ index ad93229..66307ed 100644
    if (error || !data) { box.innerHTML = ''; return; }
    box.innerHTML = data.map(p => {
      const st = frStatusOf(p.id);
-@@ -2717,10 +2722,28 @@ async function frSetSharing(on) {
+@@ -3193,10 +3198,28 @@ async function frSetSharing(on) {
    }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
  }
  

@@ -12,7 +12,7 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profil',
     'splash.login': 'Masuk', 'splash.register': 'Daftar',
     'splash.guest': 'atau lanjut sebagai Tamu <span>→</span>',
-    'search.ph': 'Cari negara, kota, atau destinasi...',
+    'search.ph': 'Cari negara atau destinasi...',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
@@ -75,12 +75,17 @@ const I18N = {
     'set.data': 'Data & Penyimpanan', 'set.help': 'Bantuan & Dukungan', 'set.about': 'Tentang NAVORA',
     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
-    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.culture': 'Budaya & Kuliner',
+    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Wilayah & Daerah', 'detail.culture': 'Budaya & Kuliner',
     'detail.localCulture': 'Budaya khas {c}',
     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
     'detail.plan': 'Rencanakan Perjalanan',
+    'gd.regions': 'Wilayah & Daerah',
+    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.culture': 'Kuliner & Budaya',
+    'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
+    'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
+    'rg.items': 'item', 'rg.noResult': 'Tidak ada wilayah yang cocok. Coba kata lain.',
     'gd.entry': 'Ensiklopedia ASEAN',
     'gd.entrySub': 'Fakta negara, provinsi, kuliner, budaya, dan mata uang',
     'gd.title': 'Ensiklopedia ASEAN',
@@ -118,6 +123,17 @@ const I18N = {
     'toast.tripDetail': 'Detail trip: 12 – 18 Mei 2025, Bangkok',
     'toast.newNote': 'Catatan baru segera hadir',
     'toast.saved': 'Destinasi disimpan', 'toast.unsaved': 'Simpanan dihapus',
+    'saved.title': 'Destinasi Tersimpan', 'saved.count': '{n} tersimpan', 'saved.empty': 'Belum ada destinasi tersimpan. Simpan negara dari peta atau halaman detail, lalu tulis catatanmu di sini.',
+    'saved.open': 'Buka detail', 'saved.remove': 'Hapus simpanan',
+    'note.open': 'Catatan destinasi', 'note.sub': 'Tips kunjungan, jam buka, budget, atau catatan pribadi.',
+    'note.label': 'Tulis catatan', 'note.save': 'Tambah catatan', 'note.saveEdit': 'Simpan perubahan',
+    'note.empty': 'Belum ada catatan untuk destinasi ini.', 'note.edit': 'Ubah', 'note.delete': 'Hapus',
+    'note.added': 'Catatan ditambahkan', 'note.updated': 'Catatan diperbarui', 'note.deleted': 'Catatan dihapus',
+    'note.needText': 'Tulis isi catatan dulu.',
+    'save.dest': 'Simpan destinasi', 'save.saved': 'Tersimpan',
+    'lw.localTime': 'Waktu lokal', 'lw.weather': 'Cuaca', 'lw.loading': 'Memuat cuaca…',
+    'lw.offline': 'Cuaca langsung belum termuat — menampilkan suhu contoh. Jam tetap berjalan.',
+    'lw.indonesiaNote': 'Indonesia punya 3 zona waktu. Jam di sini memakai WIB (Jakarta). WITA = WIB+1, WIT = WIB+2.',
     'toast.storySaved': 'Cerita disimpan',
     'toast.linkCopied': 'Tautan cerita disalin',
     'toast.noStory': 'Belum ada cerita di tab ini.',
@@ -135,7 +151,7 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profile',
     'splash.login': 'Sign in', 'splash.register': 'Sign up',
     'splash.guest': 'or continue as a Guest <span>→</span>',
-    'search.ph': 'Search country, city or place...',
+    'search.ph': 'Search country or destination...',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
     'feature.pill': 'Popular this week', 'feature.title': 'Phuket, Thailand',
@@ -198,12 +214,17 @@ const I18N = {
     'set.data': 'Data & Storage', 'set.help': 'Help & Support', 'set.about': 'About NAVORA',
     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
-    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.culture': 'Culture & Food',
+    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Regions & Areas', 'detail.culture': 'Culture & Food',
     'detail.localCulture': 'Local culture of {c}',
     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
     'detail.plan': 'Plan a Trip',
+    'gd.regions': 'Regions & Areas',
+    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.culture': 'Food & Culture',
+    'rg.searchPh': 'Search region, food, tradition...',
+    'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
+    'rg.items': 'items', 'rg.noResult': 'No region matches. Try another word.',
     'gd.entry': 'ASEAN Encyclopedia',
     'gd.entrySub': 'Country facts, provinces, food, culture and currencies',
     'gd.title': 'ASEAN Encyclopedia',
@@ -241,6 +262,17 @@ const I18N = {
     'toast.tripDetail': 'Trip detail: 12 – 18 May 2025, Bangkok',
     'toast.newNote': 'New note coming soon',
     'toast.saved': 'Destination saved', 'toast.unsaved': 'Removed from saved',
+    'saved.title': 'Saved Destinations', 'saved.count': '{n} saved', 'saved.empty': 'No saved destinations yet. Save a country from the map or its detail page, then write your note here.',
+    'saved.open': 'Open details', 'saved.remove': 'Remove',
+    'note.open': 'Destination note', 'note.sub': 'Visit tips, opening hours, budget, or your own note.',
+    'note.label': 'Write a note', 'note.save': 'Add note', 'note.saveEdit': 'Save changes',
+    'note.empty': 'No notes for this destination yet.', 'note.edit': 'Edit', 'note.delete': 'Delete',
+    'note.added': 'Note added', 'note.updated': 'Note updated', 'note.deleted': 'Note deleted',
+    'note.needText': 'Write the note first.',
+    'save.dest': 'Save destination', 'save.saved': 'Saved',
+    'lw.localTime': 'Local time', 'lw.weather': 'Weather', 'lw.loading': 'Loading weather…',
+    'lw.offline': 'Live weather did not load — showing sample temperature. The clock still runs.',
+    'lw.indonesiaNote': 'Indonesia has 3 time zones. The clock here uses WIB (Jakarta). WITA = WIB+1, WIT = WIB+2.',
     'toast.storySaved': 'Story saved',
     'toast.linkCopied': 'Story link copied',
     'toast.noStory': 'No stories in this tab yet.',
@@ -407,6 +439,9 @@ function wxInfo(code) {
 }
 const wxOf = key => LIVE[key] || null;
 function tzOf(key) {
+  // Indonesia: jam selalu WIB (Jakarta, UTC+7) sesuai keterangan di widget.
+  // Suhu cuaca tetap dari titik Bali (WX_POINTS) — itu data terpisah.
+  if (key === 'indonesia') return 7;
   const w = LIVE[key];
   if (w && Number.isFinite(w.offset)) return w.offset;
   return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
@@ -481,6 +516,7 @@ function refreshWeatherViews() {
   renderFeature();
   renderWorldClock();
   renderWeather();
+  renderSavedPanel();
   if (state.detail) fillDetail(state.detail);
   Object.entries(markers).forEach(([k, m]) => {
     if (m && m.setTooltipContent && COUNTRIES[k]) {
@@ -581,8 +617,10 @@ function clockTick() {
   }
   const country = COUNTRIES[state.map];
   if (country && $('#mapCardTime')) {
-    $('#mapCardTime').textContent = hhmm(nowAt(tzOf(state.map))) + ' ' + pick('waktu setempat', 'local time');
+    $('#mapCardTime').textContent = hhmm(nowAt(tzOf(state.map))) + ' ' + zoneName(state.map, tzOf(state.map));
   }
+  if (country && $('#mapCardWx')) $('#mapCardWx').textContent = wxTemp(state.map) + '°C · ' + wxDesc(state.map);
+  if (state.detail) updateLocalWidget();
   if (state.detail) {
     const c = COUNTRIES[state.detail];
     if (c && $('#detailTime')) $('#detailTime').textContent = hhmm(nowAt(tzOf(state.detail)));
@@ -650,13 +688,33 @@ function tzLabel(tz) {
   return 'UTC+' + h + (m ? ':' + pad(m) : '');
 }
 
+const TZ_ZONES = {
+  thailand: ['ICT', 'Indochina Time'],
+  indonesia: ['WIB', 'Waktu Indonesia Barat'], // utama: WIB; + WITA (UTC+8), WIT (UTC+9)
+  vietnam: ['ICT', 'Indochina Time'],
+  malaysia: ['MYT', 'Malaysia Time'],
+  singapura: ['SGT', 'Singapore Time'],
+  filipina: ['PHT', 'Philippine Time'],
+  kamboja: ['ICT', 'Indochina Time'],
+  laos: ['ICT', 'Indochina Time'],
+  myanmar: ['MMT', 'Myanmar Time'],
+  brunei: ['BNT', 'Brunei Time'],
+  timorleste: ['TLT', 'Timor-Leste Time'],
+};
+const hhmmss = d => hhmm(d) + ':' + pad(d.getSeconds());
+function zoneName(key, tz) {
+  const z = TZ_ZONES[key];
+  const base = z ? z[0] + ' · ' : '';
+  return base + tzLabel(tz);
+}
+
 function renderWorldClock() {
   const box = $('#worldClock');
   if (!box) return;
   box.innerHTML = FEATURE_ORDER.map(k => {
     const c = COUNTRIES[k];
     return `<button class="wclock" data-wc="${k}">
-      <span class="wclock__top"><span class="flag-sm">${c.flag}</span><em>${tzLabel(tzOf(k))}</em></span>
+      <span class="wclock__top"><span class="flag-sm">${c.flag}</span><em>${zoneName(k, tzOf(k))}</em></span>
       <b data-wc-time="${k}">--:--</b>
       <small>${esc(guideName(k))}</small>
     </button>`;
@@ -781,6 +839,9 @@ function applyLang(lang, save = true) {
   renderFlagGrid();
   renderNotes();
   renderWeather();
+  renderSavedPanel();
+  renderDestNotes();
+  syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
 
@@ -912,6 +973,7 @@ function selectCountry(key) {
   $('#mapCardTag').textContent = ctag(c);
   $('#mapCard img').src = c.img;
   $('#mapCard img').alt = cname(c);
+  syncSaveButtons();
   clockTick();
   if (markers[key]) {
     markers[key].openTooltip();
@@ -920,6 +982,10 @@ function selectCountry(key) {
 }
 
 $('#mapCard').addEventListener('click', () => openDetail(state.map));
+const mapSaveBtn = $('#mapSaveBtn');
+if (mapSaveBtn) mapSaveBtn.addEventListener('click', e => { e.stopPropagation(); toggleSaved(state.map); });
+const mapOpenBtn = $('#mapOpenBtn');
+if (mapOpenBtn) mapOpenBtn.addEventListener('click', e => { e.stopPropagation(); openDetail(state.map); });
 $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(state.map); } });
 
 $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
@@ -989,7 +1055,8 @@ document.addEventListener('click', e => {
 $$('#mapChips .chip').forEach(chip => chip.addEventListener('click', () => {
   $$('#mapChips .chip').forEach(c => c.classList.remove('is-active'));
   chip.classList.add('is-active');
-  const type = chip.dataset.chip;
+  const rawType = chip.dataset.chip;
+  const type = ['semua', 'negara', 'destinasi'].includes(rawType) ? rawType : 'semua';
   if (type === 'semua' || type === 'negara') {
     if (map) map.flyTo([4.5, 108], 4, { duration: .7 });
   } else {
@@ -1182,6 +1249,33 @@ const CULTURE_SECTIONS = [
   ['gift', 'gd.adminGift'], ['language', 'gd.adminLang'],
 ];
 
+/* Ikon SVG per negara: main (judul), culture, food, gift. Teks tidak berubah. */
+const ICONS_RAW = {
+thailand:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2"/><path d="M32 13L35 19H29L32 13Z" fill="#F59E0B"/><path d="M22 22C26 20 38 20 42 22L39 27H25L22 22Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/><path d="M18 29C23 27 41 27 46 29L43 35H21L18 29Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/><rect x="20" y="35" width="24" height="7" rx="1.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/><path d="M13 44H51" stroke="#1E40AF" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M7 16H21L19 22H9L7 16Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/><circle cx="14" cy="12" r="4" fill="#F59E0B"/><path d="M14 5V8" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9.5 11 12 10 14 11.5C16 13 18.5 12 19 14" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>',gift:'<rect x="5" y="10" width="18" height="13" rx="2" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#3B82F6"/><path d="M14 8V23" stroke="#1D4ED8" stroke-width="2"/>'},
+indonesia:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M26 20H38L36 25H28L26 20Z" fill="#B45309"/><path d="M21 26H43L41 31H23L21 26Z" fill="#D97706"/><path d="M15 32H49L47 38H17L15 32Z" fill="#92400E"/><path d="M12 44H52" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="11" stroke="#7C3AED" stroke-width="2" fill="#F5F3FF"/><circle cx="14" cy="14" r="4" fill="#A78BFA"/><path d="M14 3V7M14 21V25M3 14H7M21 14H25" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F59E0B"/><path d="M9 10C9 8.5 10.5 7.5 10.5 6M14 10C14 8.5 15.5 7.5 15.5 6M19 10C19 8.5 20.5 7.5 20.5 6" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>',gift:'<rect x="5" y="11" width="18" height="12" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#10B981"/><path d="M14 8V23" stroke="#059669" stroke-width="2"/>'},
+vietnam:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M32 16L15 33H49L32 16Z" fill="#FDE68A" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/><path d="M32 16V33" stroke="#D97706" stroke-width="1.5"/><path d="M16 42L24 36L31 42L39 35L48 42" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 45H50" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4V7" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><rect x="7" y="7" width="14" height="14" rx="5" fill="#FEF3C7" stroke="#DC2626" stroke-width="2"/><path d="M14 7V21M7 14H21" stroke="#F59E0B" stroke-width="1.5"/><path d="M14 21V24" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M8.5 14C9.5 11.5 12 11 14 12.5C16 14 18.5 12.5 19.5 14" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="11" r="1.5" fill="#16A34A"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#78350F"/>'},
+malaysia:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><rect x="21" y="18" width="7" height="28" rx="1" fill="#3B82F6"/><rect x="36" y="18" width="7" height="28" rx="1" fill="#3B82F6"/><path d="M24.5 12L26.5 18H22.5L24.5 12Z" fill="#1D4ED8"/><path d="M39.5 12L41.5 18H37.5L39.5 12Z" fill="#1D4ED8"/><rect x="28" y="29" width="8" height="3" fill="#FACC15"/><path d="M14 46H50" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4C18 8 22 10 24 14C20 15 17 17 14 24C11 17 8 15 4 14C6 10 10 8 14 4Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5" fill="#F59E0B"/>',food:'<path d="M5 15H23C23 19.4183 19.4183 23 15 23H13C8.58172 23 5 19.4183 5 15Z" fill="#16A34A"/><path d="M9 15C9 11.5 11.2 9 14 9C16.8 9 19 11.5 19 15H9Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="16.5" cy="13" r="2" fill="#DC2626"/>',gift:'<rect x="6" y="10" width="16" height="13" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M10 10V8C10 6.34315 11.3431 5 13 5H15C16.6569 5 18 6.34315 18 8V10" stroke="#D97706" stroke-width="2"/><circle cx="14" cy="16" r="2" fill="#B45309"/>'},
+singapura:{main:'<circle cx="32" cy="32" r="30" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/><rect x="16" y="24" width="6" height="18" rx="1" fill="#FB7185"/><rect x="24" y="18" width="7" height="24" rx="1" fill="#E11D48"/><path d="M34 22C40 22 45 25 48 28H34V22Z" fill="#F43F5E"/><rect x="34" y="28" width="12" height="14" rx="1" fill="#FDA4AF"/><path d="M13 44H51" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4V7" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="15" rx="8" ry="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><path d="M14 8V22M8 15H20" stroke="#FB7185" stroke-width="1.5"/><path d="M11 22L10 25M17 22L18 25" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F97316"/><path d="M8 14C8 10.6863 10.6863 8 14 8C17.3137 8 20 10.6863 20 14" stroke="#E11D48" stroke-width="2"/><circle cx="14" cy="11" r="2" fill="#FACC15"/>',gift:'<rect x="6" y="9" width="16" height="14" rx="3" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/><path d="M9 14H19" stroke="#FB7185" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="18.5" r="1.5" fill="#E11D48"/>'},
+filipina:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><circle cx="32" cy="27" r="7" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><path d="M32 14V18M32 36V40M19 27H23M41 27H45M23 18L26 21M38 33L41 36M41 18L38 21M26 33L23 36" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><path d="M14 44C19 41 25 45 32 42C39 39 45 44 50 42" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 8L15.8 12.2L20 14L15.8 15.8L14 20L12.2 15.8L8 14L12.2 12.2L14 8Z" fill="#EF4444"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9.5 11.5 12 10.5 14 12C16 13.5 18.5 12 19 14" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>',gift:'<ellipse cx="14" cy="14.5" rx="7" ry="8.5" fill="#FDE047" stroke="#EAB308" stroke-width="2"/><path d="M14 6C15.5 4 17.5 4 18.5 5.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>'},
+kamboja:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M32 14L35 23H29L32 14Z" fill="#B45309"/><rect x="27" y="23" width="10" height="19" fill="#D97706"/><path d="M21 20L23.5 26H18.5L21 20Z" fill="#B45309"/><rect x="17" y="26" width="10" height="16" fill="#F59E0B"/><path d="M43 20L45.5 26H40.5L43 20Z" fill="#B45309"/><rect x="37" y="26" width="10" height="16" fill="#F59E0B"/><path d="M13 44H51" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 7L17 12L14 16L11 12L14 7Z" fill="#F59E0B"/><path d="M8 18C10.5 16 17.5 16 20 18" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M8.5 14C8.5 11.2 11 9 14 9C17 9 19.5 11.2 19.5 14" fill="#FDE68A"/><circle cx="14" cy="11.5" r="1.5" fill="#16A34A"/>',gift:'<rect x="5" y="6" width="18" height="16" rx="2" fill="#FFF1F2" stroke="#DC2626" stroke-width="2"/><path d="M11 6V22M17 6V22M5 11H23M5 17H23" stroke="#FB7185" stroke-width="1.5"/>'},
+laos:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><path d="M32 13L36 22H28L32 13Z" fill="#F59E0B"/><rect x="25" y="22" width="14" height="5" rx="2" fill="#FBBF24"/><rect x="21" y="27" width="22" height="6" rx="2" fill="#D97706"/><rect x="17" y="33" width="30" height="8" rx="2" fill="#B45309"/><path d="M13 44H51" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 8L19 14L14 20L9 14L14 8Z" fill="#F59E0B"/><circle cx="14" cy="14" r="2" fill="#FFFFFF"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FDE68A"/><circle cx="12" cy="12" r="1.5" fill="#16A34A"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#B45309"/>'},
+myanmar:{main:'<circle cx="32" cy="32" r="30" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M32 12L35 20H29L32 12Z" fill="#F59E0B"/><path d="M25 20H39L41 28H23L25 20Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/><path d="M20 28H44L46 37H18L20 28Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/><rect x="16" y="37" width="32" height="5" rx="1" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.2"/><path d="M13 44H51" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/><path d="M14 8L15.8 12.2L20 14L15.8 15.8L14 20L12.2 15.8L8 14L12.2 12.2L14 8Z" fill="#F59E0B"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#16A34A"/><path d="M9 14C9.8 11.5 12 11 14 12.5C16 14 18.2 12.5 19 14" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#F59E0B"/>',gift:'<rect x="6" y="8" width="16" height="14" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><path d="M14 11L17.5 15L14 19L10.5 15L14 11Z" fill="#34D399" stroke="#059669" stroke-width="1.2"/>'},
+brunei:{main:'<circle cx="32" cy="32" r="30" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M32 13V18" stroke="#CA8A04" stroke-width="2" stroke-linecap="round"/><path d="M20 34C20 25 25.4 19 32 19C38.6 19 44 25 44 34H20Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><rect x="17" y="34" width="30" height="9" rx="1.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/><path d="M13 45H51" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="4" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><path d="M14 8L18 14L14 20L10 14L14 8Z" fill="#FACC15" stroke="#A16207" stroke-width="1.2"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F59E0B"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FEF3C7"/><circle cx="15.5" cy="12" r="1.5" fill="#D97706"/>',gift:'<rect x="5" y="10" width="18" height="13" rx="2" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#FACC15"/><path d="M14 8V23" stroke="#A16207" stroke-width="2"/>'},
+timorleste:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M24 18L25.8 22.2L30.3 22.6L26.9 25.6L27.9 30L24 27.6L20.1 30L21.1 25.6L17.7 22.6L22.2 22.2L24 18Z" fill="#FACC15"/><path d="M14 43L27 31L37 39L45 32L51 43H14Z" fill="#DC2626"/><path d="M14 45H50" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="3" fill="#FFF1F2" stroke="#DC2626" stroke-width="2"/><path d="M5 11H23M5 17H23" stroke="#F59E0B" stroke-width="2"/><path d="M14 7L17 11L14 15L11 11L14 7Z" fill="#DC2626"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FDE68A"/><circle cx="14" cy="11.5" r="1.5" fill="#DC2626"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#78350F"/>'}
+};
+function cvi(key, kind){
+  const c = ICONS_RAW[key]; if(!c || !c[kind]) return '';
+  const vb = kind === 'main' ? '0 0 64 64' : '0 0 28 28';
+  const cls = kind === 'main' ? 'cvi cvi--main' : 'cvi';
+  return '<svg class="'+cls+'" viewBox="'+vb+'" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+c[kind]+'</svg>';
+}
+function cviForSection(key, section){
+  if(section === 'food') return cvi(key, 'food');
+  if(section === 'tradition') return cvi(key, 'culture');
+  if(section === 'gift') return cvi(key, 'gift');
+  return '';
+}
+
 /* Isi tambahan dari admin (foto & audio). Dipakai di Ensiklopedia dan detail negara. */
 function adminEntriesHtml(countryKey) {
   const extra = gEntries.filter(e => e.country_key === countryKey);
@@ -1213,8 +1307,9 @@ function adminEntriesHtml(countryKey) {
         <div><h5>${esc(e.title)}</h5>${body}</div>
       </article>`;
     }).join('');
+    const secIcon = cviForSection(countryKey, section);
     return `<section class="gd-group">
-      <header><h4>${t(labelKey)}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
+      <header>${secIcon ? `<span class="gd-group__ic">${secIcon}</span>` : ''}<h4>${t(labelKey)}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
       ${tip}
       <div class="gd-admin-list">${cards}</div>
     </section>`;
@@ -1228,7 +1323,7 @@ function renderDetailCulture(key) {
   const html = k ? adminEntriesHtml(k) : '';
   box.hidden = !html;
   box.innerHTML = html
-    ? `<h3 class="detail-h detail-h--culture"><span>${esc(fill(t('detail.localCulture'), { c: guideName(k) }))}</span></h3>${html}`
+    ? `<h3 class="detail-h detail-h--sec detail-h--culture"><span>${esc(fill(t('detail.localCulture'), { c: guideName(k) }))}</span></h3>${html}`
     : '';
 }
 
@@ -1241,6 +1336,177 @@ function renderGuideChips() {
     <button class="chip ${k === state.guide ? 'is-active' : ''}" data-gcountry="${k}">
       <span class="flag-sm">${guideFlag(k)}</span> ${guideName(k)}
     </button>`).join('');
+}
+
+function iconSvg(name) { return `<svg><use href="#ic-${name}"/></svg>`; }
+
+function splitItems(v) {
+  return String(v || '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
+}
+
+function factCardsHtml(g) {
+  const cards = [];
+  if (g.fact) cards.push(`<article class="fact-card fact-card--country">
+    <span class="fact-card__ic">${iconSvg('star')}</span>
+    <div><small>${t('gd.fact')}</small><p>${esc(g.fact)}</p></div>
+  </article>`);
+  if (g.cityFact) cards.push(`<article class="fact-card fact-card--city">
+    <span class="fact-card__ic">${iconSvg('pin')}</span>
+    <div><small>${t('gd.cityFact')}</small><p>${esc(g.cityFact)}</p></div>
+  </article>`);
+  return cards.length ? `<div class="fact-row">${cards.join('')}</div>` : '';
+}
+
+function infoGridHtml(g) {
+  const parts = [];
+  if (g.lang) parts.push(`<article class="info-card">
+    <span class="info-card__ic">${iconSvg('lang')}</span>
+    <small>${t('gd.lang')}</small><p>${esc(g.lang)}</p>
+  </article>`);
+  if (g.cur) parts.push(`<article class="info-card info-card--money">
+    <span class="info-card__sym">${esc(g.cur.sym)}</span>
+    <small>${t('gd.currency')}</small>
+    <p><b>${esc(g.cur.code)}</b> · ${esc(g.cur.name)}</p>
+    <span class="info-card__note">${esc(g.cur.note || '')}</span>
+  </article>`);
+  return parts.length ? `<div class="info-grid">${parts.join('')}</div>` : '';
+}
+
+function rowCatsHtml(r, key) {
+  const defs = [
+    ['gd.food', 'food', r[1], 'food'],
+    ['gd.culture', 'culture', r[2], 'culture'],
+    ['gd.localLang', 'lang', r[3], null],
+    ['gd.gift', 'gift', r[4], 'gift'],
+  ];
+  return defs.filter(([, , v]) => v && String(v).trim()).map(([lk, cls, v, kind]) => {
+    const ic = kind ? cvi(key, kind) : '';
+    return `
+    <div class="rg-cat rg-cat--${cls}">
+      <span class="rg-cat__label">${ic ? `<span class="rg-cat__ic">${ic}</span>` : '<i></i>'}${t(lk)}</span>
+      <div class="rg-chips">${splitItems(v).map(x => `<span class="rg-chip">${esc(x)}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function regionGroupsHtml(g, key) {
+  return g.groups.map(gr => {
+    const isRows = Array.isArray(gr.rows) && gr.rows.length;
+    const items = isRows ? gr.rows : (gr.facts || []);
+    const open = items.length <= 6;
+    const kind = isRows ? 'rows' : 'facts';
+    const body = isRows
+      ? `<div class="rg-rows">${gr.rows.map(r => `<article class="rg-row" data-rg-item data-rg-search="${esc(r.join(' ').toLowerCase())}">
+          <header><span class="rg-row__ic">${iconSvg('pin')}</span><h5>${esc(r[0])}</h5></header>
+          <div class="rg-cats">${rowCatsHtml(r, key)}</div>
+        </article>`).join('')}</div>`
+      : `<div class="rg-facts">${(gr.facts || []).map(([n, f]) => `<article class="rg-fact" data-rg-item data-rg-search="${esc((n + ' ' + f).toLowerCase())}">
+          <span class="rg-fact__ic">${iconSvg('pin')}</span>
+          <div><b>${esc(n)}</b><p>${esc(f)}</p></div>
+        </article>`).join('')}</div>`;
+    const note = gr.note ? `<p class="rg-note"><b>${t('gd.note')}</b> ${esc(gr.note)}</p>` : '';
+    const sub = [gr.s, items.length + ' ' + t('rg.items')].filter(Boolean).join(' · ');
+    return `<section class="rg-group ${open ? 'is-open' : ''}" data-rg-kind="${kind}">
+      <button type="button" class="rg-group__head" data-rg-toggle aria-expanded="${open}">
+        <span class="rg-group__ic">${iconSvg(isRows ? 'bookmark' : 'pin')}</span>
+        <span class="rg-group__txt"><h4>${esc(gr.t)}</h4><small>${esc(sub)}</small></span>
+        <span class="rg-group__chev">${iconSvg('right')}</span>
+      </button>
+      <div class="rg-group__body">${body}${note}</div>
+    </section>`;
+  }).join('');
+}
+
+function regionsHtml(g, key) {
+  return `<div data-rg-box>
+    <div class="rg-tools">
+      <div class="rg-tabs" role="tablist">
+        <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="wilayah">${t('rg.wilayah')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="kuliner">${t('rg.culture')}</button>
+      </div>
+      <div class="rg-tools__row">
+        <label class="rg-search">${iconSvg('search')}<input type="search" data-rg-search placeholder="${esc(t('rg.searchPh'))}" autocomplete="off"></label>
+        <button type="button" class="rg-toggleall" data-rg-toggleall>${t('rg.openAll')}</button>
+      </div>
+    </div>
+    <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
+  </div>`;
+}
+
+function setGroupOpen(gr, open) {
+  gr.classList.toggle('is-open', open);
+  const btn = gr.querySelector('[data-rg-toggle]');
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+}
+
+function syncToggleAll(box) {
+  const btn = box.querySelector('[data-rg-toggleall]');
+  if (!btn) return;
+  const groups = [...box.querySelectorAll('.rg-group:not([hidden])')];
+  const allOpen = groups.length && groups.every(g => g.classList.contains('is-open'));
+  btn.textContent = allOpen ? t('rg.closeAll') : t('rg.openAll');
+}
+
+function applyRegionFilter(box) {
+  const tab = box.dataset.rgTab || 'all';
+  const q = (box.dataset.rgQuery || '').trim().toLowerCase();
+  let any = false;
+  box.querySelectorAll('.rg-group').forEach(gr => {
+    let show = true;
+    if (tab === 'kuliner' && gr.dataset.rgKind !== 'rows') show = false;
+    let visible = 0, total = 0;
+    gr.querySelectorAll('[data-rg-item]').forEach(it => {
+      total++;
+      const ok = !q || (it.dataset.rgSearch || '').includes(q);
+      it.hidden = !ok;
+      if (ok) visible++;
+    });
+    if (q && total && !visible) show = false;
+    gr.hidden = !show;
+    if (show) {
+      any = true;
+      if (q) setGroupOpen(gr, true);
+    }
+  });
+  const empty = box.querySelector('.rg-empty');
+  if (empty) empty.hidden = any;
+  syncToggleAll(box);
+}
+
+function bindRegionTools(box) {
+  if (!box || box.dataset.rgBound) return;
+  box.dataset.rgBound = '1';
+  box.addEventListener('click', e => {
+    const tabBtn = e.target.closest('[data-rg-tab]');
+    if (tabBtn) {
+      box.querySelectorAll('[data-rg-tab]').forEach(b => b.classList.toggle('is-active', b === tabBtn));
+      box.dataset.rgTab = tabBtn.dataset.rgTab;
+      applyRegionFilter(box);
+      return;
+    }
+    const allBtn = e.target.closest('[data-rg-toggleall]');
+    if (allBtn) {
+      const groups = [...box.querySelectorAll('.rg-group:not([hidden])')];
+      const open = !groups.every(g => g.classList.contains('is-open'));
+      groups.forEach(g => setGroupOpen(g, open));
+      syncToggleAll(box);
+      return;
+    }
+    const head = e.target.closest('[data-rg-toggle]');
+    if (head) {
+      const gr = head.closest('.rg-group');
+      if (gr) { setGroupOpen(gr, !gr.classList.contains('is-open')); syncToggleAll(box); }
+    }
+  });
+  const input = box.querySelector('[data-rg-search]');
+  if (input) input.addEventListener('input', () => {
+    box.dataset.rgQuery = input.value;
+    applyRegionFilter(box);
+  });
+  delete box.dataset.rgTab;
+  delete box.dataset.rgQuery;
+  syncToggleAll(box);
 }
 
 function guideKv(label, value) {
@@ -1278,47 +1544,40 @@ function renderGuide() {
   const g = GUIDE[state.guide] || GUIDE.indonesia;
   const country = COUNTRIES[state.guide];
   const extraHtml = adminEntriesHtml(state.guide);
-  const groups = g.groups.map(gr => {
-    const head = `<header><h4>${gr.t}</h4>${gr.s ? `<span>${gr.s}</span>` : ''}</header>`;
-    const facts = gr.facts ? `<ul class="gd-facts">${gr.facts.map(([n, f]) => `<li><b>${n}</b><p>${f}</p></li>`).join('')}</ul>` : '';
-    const rows = gr.rows ? `<div class="gd-rows">${gr.rows.map(r => `
-      <article class="gd-row">
-        <h5>${r[0]}</h5>
-        ${guideKv(t('gd.food'), r[1])}
-        ${guideKv(t('gd.culture'), r[2])}
-        ${guideKv(t('gd.localLang'), r[3])}
-        ${guideKv(t('gd.gift'), r[4])}
-      </article>`).join('')}</div>` : '';
-    const note = gr.note ? `<p class="gd-note"><b>${t('gd.note')}</b> ${gr.note}</p>` : '';
-    return `<section class="gd-group">${head}${rows}${facts}${note}</section>`;
-  }).join('');
 
   body.innerHTML = `
     <div class="gd-head">
       <span class="flag-xl">${guideFlag(state.guide)}</span>
+      <span class="gd-head__icon">${cvi(state.guide, 'main')}</span>
       <div>
         <h3>${guideName(state.guide)}</h3>
         <p>${country ? country.native : 'República Democrática de Timor-Leste'}</p>
       </div>
     </div>
 
-    <article class="gd-card gd-card--accent">
-      <span class="gd-card__tag">${t('gd.fact')}</span>
-      <p class="gd-text">${g.fact}</p>
-    </article>
-    <article class="gd-card">
-      <span class="gd-card__tag">${t('gd.cityFact')}</span>
-      <p class="gd-text">${g.cityFact}</p>
-    </article>
-    <article class="gd-card">
-      <div class="gd-kv"><small>${t('gd.lang')}</small><span>${g.lang}</span></div>
-      <div class="gd-kv"><small>${t('gd.currency')}</small><span><b>${g.cur.code}</b> · ${g.cur.name} (${g.cur.sym})</span></div>
-      <p class="gd-note">${g.cur.note}</p>
-    </article>
+    ${factCardsHtml(g)}
+    ${infoGridHtml(g)}
 
-    ${groups}
+    <h3 class="gd-sec-title">${t('gd.regions')}</h3>
+    ${regionsHtml(g, state.guide)}
     ${extraHtml}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
+
+  const box = body.querySelector('[data-rg-box]');
+  if (box) bindRegionTools(box);
+}
+
+function renderDetailGuide(key) {
+  const f = $('#detailFacts'), info = $('#detailInfo'), reg = $('#detailRegions');
+  if (!f || !info || !reg) return;
+  const g = GUIDE[key] || GUIDE.indonesia;
+  if (!g) { f.innerHTML = ''; info.innerHTML = ''; reg.innerHTML = ''; return; }
+  f.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('detail.facts')}</span></h3>${factCardsHtml(g)}`;
+  f.hidden = !g.fact && !g.cityFact;
+  info.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.lang')} &amp; ${t('gd.currency')}</span></h3>${infoGridHtml(g)}`;
+  reg.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.regions')}</span></h3>${regionsHtml(g, key)}`;
+  const box = reg.querySelector('[data-rg-box]');
+  if (box) bindRegionTools(box);
 }
 
 function handleAudioClick(e) {
@@ -1357,6 +1616,172 @@ $('#openGuide').addEventListener('click', () => {
 $('#openTranslator').addEventListener('click', () => openPush('penerjemah'));
 $('#openWeather').addEventListener('click', () => openWeather(featureKey()));
 
+
+/* ============================================================
+   DESTINASI TERSIMPAN + CATATAN (tersimpan di perangkat ini)
+   Kunci: navora:saved = { countryKey: { key, notes: [{id,text,ts}] } }
+   ============================================================ */
+const SAVED_KEY = 'navora:saved';
+let savedDest = loadJSON(SAVED_KEY, {});
+if (!savedDest || typeof savedDest !== 'object' || Array.isArray(savedDest)) savedDest = {};
+Object.keys(savedDest).forEach(k => {
+  if (!COUNTRIES[k]) delete savedDest[k];
+  else if (!Array.isArray(savedDest[k].notes)) savedDest[k] = { key: k, notes: [] };
+});
+function persistSaved() { saveJSON(SAVED_KEY, savedDest); }
+const isSaved = k => !!savedDest[k];
+const savedKeys = () => Object.keys(savedDest).filter(k => COUNTRIES[k]);
+
+function ensureSaved(k) {
+  if (!savedDest[k]) savedDest[k] = { key: k, notes: [] };
+  return savedDest[k];
+}
+function toggleSaved(k, silent) {
+  if (!COUNTRIES[k]) return false;
+  if (isSaved(k)) { delete savedDest[k]; if (!silent) toast(t('toast.unsaved')); }
+  else { ensureSaved(k); if (!silent) toast(t('toast.saved')); }
+  persistSaved();
+  renderSavedPanel(); syncSaveButtons();
+  return isSaved(k);
+}
+
+function destNoteItemHTML(k, n) {
+  return `<div class="note-item" data-note-id="${esc(n.id)}">
+    <p>${esc(n.text)}</p>
+    <div class="note-item__row">
+      <button class="mini-btn" data-note-edit="${esc(k)}" data-note-id="${esc(n.id)}">${esc(t('note.edit'))}</button>
+      <button class="mini-btn mini-btn--del" data-note-del="${esc(k)}" data-note-id="${esc(n.id)}">${esc(t('note.delete'))}</button>
+    </div>
+  </div>`;
+}
+
+function renderSavedPanel() {
+  const box = $('#savedPanel');
+  if (!box) return;
+  const keys = savedKeys();
+  const cnt = $('#savedCount');
+  if (cnt) cnt.textContent = fill(t('saved.count'), { n: keys.length });
+  if (!keys.length) {
+    box.innerHTML = `<div class="saved-empty">${esc(t('saved.empty'))}</div>`;
+    return;
+  }
+  box.innerHTML = keys.map(k => {
+    const c = COUNTRIES[k];
+    const notes = savedDest[k].notes || [];
+    return `<article class="saved-card">
+      <div class="saved-card__head">
+        <span class="flag-sm">${c.flag}</span>
+        <div><b>${esc(cname(c))}</b><small>${esc(c.popCity)} · ${wxTemp(k)}°C · ${esc(hhmm(nowAt(tzOf(k))))} ${esc(zoneName(k, tzOf(k)))}</small></div>
+        <div class="saved-card__acts">
+          <button class="mini-btn" data-saved-open="${esc(k)}">${esc(t('saved.open'))}</button>
+          <button class="mini-btn mini-btn--del" data-saved-remove="${esc(k)}">${esc(t('saved.remove'))}</button>
+        </div>
+      </div>
+      <div class="saved-card__notes">${notes.map(n => destNoteItemHTML(k, n)).join('')}</div>
+      <div class="saved-add">
+        <textarea data-saved-input="${esc(k)}" rows="2" maxlength="600" placeholder="${esc(t('note.label'))}…"></textarea>
+        <button class="btn btn--teal" style="height:42px" data-saved-add="${esc(k)}">${esc(t('note.save'))}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function syncSaveButtons() {
+  const mk = $('#mapSaveBtn');
+  if (mk) mk.classList.toggle('is-saved', isSaved(state.map));
+  const dk = state.detail;
+  const bk = $('#bookmarkBtn');
+  if (bk && dk) bk.classList.toggle('is-saved', isSaved(dk));
+  const ds = $('#detailSaveBtn');
+  if (ds && dk) {
+    ds.classList.toggle('is-saved', isSaved(dk));
+    const lbl = $('#detailSaveLabel');
+    if (lbl) lbl.textContent = isSaved(dk) ? t('save.saved') : t('save.dest');
+  }
+}
+
+/* panel catatan di halaman detail */
+let editingNoteId = null;
+function renderDestNotes() {
+  const k = state.detail;
+  const list = $('#destNoteList');
+  const title = $('#destNoteTitle');
+  if (!list || !k) return;
+  const c = COUNTRIES[k];
+  if (title) title.textContent = t('note.open') + ' — ' + cname(c);
+  const notes = (savedDest[k] && savedDest[k].notes) || [];
+  list.innerHTML = notes.length
+    ? notes.map(n => destNoteItemHTML(k, n)).join('')
+    : `<p class="muted" style="font-size:12px">${esc(t('note.empty'))}</p>`;
+  const saveBtn = $('#destNoteSave');
+  if (saveBtn) saveBtn.querySelector('span').textContent = editingNoteId ? t('note.saveEdit') : t('note.save');
+  const cancel = $('#destNoteCancel');
+  if (cancel) cancel.hidden = !editingNoteId;
+}
+
+function startEditNote(k, id) {
+  const entry = savedDest[k];
+  const n = entry && entry.notes.find(x => x.id === id);
+  if (!n) return;
+  if (state.detail === k) {
+    editingNoteId = id;
+    $('#destNoteBox').hidden = false;
+    $('#destNoteInput').value = n.text || '';
+    renderDestNotes();
+    $('#destNoteInput').focus();
+  } else {
+    const ta = $(`[data-saved-input="${k}"]`);
+    if (ta) { ta.value = n.text || ''; ta.dataset.editing = id; ta.focus(); }
+  }
+}
+function deleteNote(k, id) {
+  const entry = savedDest[k];
+  if (!entry) return;
+  entry.notes = entry.notes.filter(x => x.id !== id);
+  persistSaved();
+  toast(t('note.deleted'));
+  renderSavedPanel(); renderDestNotes();
+}
+function upsertNote(k, text, editId) {
+  const entry = ensureSaved(k);
+  const clean = String(text || '').trim();
+  if (!clean) { toast(t('note.needText')); return false; }
+  if (editId) {
+    const n = entry.notes.find(x => x.id === editId);
+    if (n) { n.text = clean; n.ts = Date.now(); toast(t('note.updated')); }
+  } else {
+    entry.notes.unshift({ id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6), text: clean, ts: Date.now() });
+    toast(t('note.added'));
+  }
+  persistSaved();
+  renderSavedPanel(); renderDestNotes(); syncSaveButtons();
+  return true;
+}
+
+/* widget jam lokal & cuaca di detail */
+function updateLocalWidget() {
+  const k = state.detail;
+  if (!k || !COUNTRIES[k]) return;
+  const c = COUNTRIES[k];
+  const w = wxOf(k);
+  const tm = $('#lwTime'); if (tm) tm.textContent = hhmmss(nowAt(tzOf(k)));
+  const zn = $('#lwZone'); if (zn) zn.textContent = zoneName(k, tzOf(k)) + (TZ_ZONES[k] ? ' · ' + TZ_ZONES[k][1] : '');
+  const city = $('#lwCity'); if (city) city.textContent = c.popCity + ', ' + cname(c);
+  const wx = $('#lwWx'); if (wx) wx.textContent = wxTemp(k) + '°C';
+  const wd = $('#lwWxDesc'); if (wd) wd.textContent = wxDesc(k);
+  const use = $('#lwWxIcon use'); if (use) use.setAttribute('href', '#ic-' + wxIcon(k));
+  const meta = $('#lwMeta');
+  if (meta) meta.innerHTML = w
+    ? `${pick('Terasa', 'Feels')} ${Number.isFinite(w.feels) ? Math.round(w.feels) : wxTemp(k) + 3}°C<br>${pick('Kelembapan', 'Humidity')} ${Number.isFinite(w.hum) ? Math.round(w.hum) : '—'}% · ${pick('Angin', 'Wind')} ${Number.isFinite(w.wind) ? Math.round(w.wind) : '—'} ${pick('km/j', 'km/h')}`
+    : (liveFail ? t('lw.offline') : t('lw.loading'));
+  const note = $('#lwNote');
+  if (note) {
+    if (k === 'indonesia') { note.hidden = false; note.textContent = t('lw.indonesiaNote'); }
+    else if (!w && liveFail) { note.hidden = false; note.textContent = t('lw.offline'); }
+    else note.hidden = true;
+  }
+}
+
 /* ============================================================
    DETAIL
    ============================================================ */
@@ -1367,6 +1792,8 @@ function fillDetail(key) {
   $('#detailName').textContent = cname(c);
   $('#detailNative').textContent = c.native;
   $('#detailFlag').textContent = c.flag;
+  const dib = $('#detailIconBadge');
+  if (dib) { dib.innerHTML = cvi(key, 'main'); dib.hidden = !cvi(key, 'main'); }
   $('#statCity').textContent = c.city;
   $('#statPop').textContent = formatPop(c);
   $('#statArea').textContent = formatArea(c);
@@ -1381,13 +1808,20 @@ function fillDetail(key) {
   if (dwSun) dwSun.setAttribute('href', '#ic-' + wxIcon(key));
   const dw = $('#detailWeatherImg');
   if (dw) { dw.src = c.img; dw.alt = cname(c); }
+  renderDetailGuide(key);
   renderDetailCulture(key);
+  updateLocalWidget();
+  renderDestNotes();
+  syncSaveButtons();
 }
 
 function openDetail(key) {
   state.detail = key;
+  editingNoteId = null;
+  const dnInput = $('#destNoteInput'); if (dnInput) dnInput.value = '';
+  const dnBox = $('#destNoteBox'); if (dnBox) dnBox.hidden = true;
   fillDetail(key);
-  $('#bookmarkBtn').classList.remove('is-saved');
+  syncSaveButtons();
   $$('#detailTabs button').forEach((b, i) => b.classList.toggle('is-active', i === 0));
   openPush('detail');
 }
@@ -1408,8 +1842,11 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   b.classList.add('is-active');
   const v = $('#view-detail');
   const dc = $('#detailCulture');
-  const target = b.dataset.dtab === 'facts' ? $('#detailStats')
-    : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : $('#aboutText')) : null;
+  const df = $('#detailFacts');
+  const dr = $('#detailRegions');
+  const target = b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
+    : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : (dr && dr.innerHTML ? dr : $('#aboutText')))
+    : b.dataset.dtab === 'regions' ? (dr && dr.innerHTML ? dr : $('#aboutText')) : null;
   if (target) {
     const y = target.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 16;
     v.scrollTo({ top: y, behavior: 'smooth' });
@@ -1420,8 +1857,7 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
 
 $('#bookmarkBtn').addEventListener('click', e => {
   e.stopPropagation();
-  const on = $('#bookmarkBtn').classList.toggle('is-saved');
-  toast(on ? t('toast.saved') : t('toast.unsaved'));
+  toggleSaved(state.detail || state.map);
 });
 
 $('#moreAbout').addEventListener('click', () => {
@@ -1434,6 +1870,46 @@ $('#moreAbout').addEventListener('click', () => {
 });
 $('#weatherCard').addEventListener('click', () => openWeather(state.detail || featureKey()));
 $('#planTrip').addEventListener('click', () => { showTab('checkpoint'); toast(t('toast.planOpen')); });
+
+const detailSaveBtn = $('#detailSaveBtn');
+if (detailSaveBtn) detailSaveBtn.addEventListener('click', () => toggleSaved(state.detail || state.map));
+const detailNoteBtn = $('#detailNoteBtn');
+if (detailNoteBtn) detailNoteBtn.addEventListener('click', () => {
+  const box = $('#destNoteBox');
+  if (!box) return;
+  box.hidden = !box.hidden;
+  if (!box.hidden) { renderDestNotes(); $('#destNoteInput') && $('#destNoteInput').focus(); }
+});
+const destNoteSave = $('#destNoteSave');
+if (destNoteSave) destNoteSave.addEventListener('click', () => {
+  const input = $('#destNoteInput');
+  if (upsertNote(state.detail || state.map, input.value, editingNoteId)) {
+    input.value = ''; editingNoteId = null; renderDestNotes();
+  }
+});
+const destNoteCancel = $('#destNoteCancel');
+if (destNoteCancel) destNoteCancel.addEventListener('click', () => {
+  editingNoteId = null; $('#destNoteInput').value = ''; renderDestNotes();
+});
+
+/* aksi di panel tersimpan & tombol catatan (delegasi, dipakai di 2 tempat) */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-saved-open]');
+  if (open) { openDetail(open.dataset.savedOpen); return; }
+  const rem = e.target.closest('[data-saved-remove]');
+  if (rem) { toggleSaved(rem.dataset.savedRemove); return; }
+  const add = e.target.closest('[data-saved-add]');
+  if (add) {
+    const k = add.dataset.savedAdd;
+    const ta = document.querySelector(`[data-saved-input="${k}"]`);
+    if (ta && upsertNote(k, ta.value, ta.dataset.editing || null)) { ta.value = ''; delete ta.dataset.editing; }
+    return;
+  }
+  const ed = e.target.closest('[data-note-edit]');
+  if (ed) { startEditNote(ed.dataset.noteEdit, ed.dataset.noteId); return; }
+  const del = e.target.closest('[data-note-del]');
+  if (del) { deleteNote(del.dataset.noteDel, del.dataset.noteId); }
+});
 
 /* ============================================================
    CUACA
@@ -2813,6 +3289,7 @@ function frBind() {
   applyLang(savedLang, false);
   renderChecklist();
   renderNotes();
+  renderSavedPanel();
   renderWorldClock();
   renderWeather();
   loadJournal();

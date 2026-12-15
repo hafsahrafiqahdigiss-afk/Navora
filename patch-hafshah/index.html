@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=icons1">
 </head>
 <body>
 
@@ -117,14 +117,13 @@
 
       <div class="map-search">
         <svg class="map-search__icon"><use href="#ic-search"/></svg>
-        <input id="searchInput" type="search" placeholder="Cari negara, kota, atau destinasi..." data-i18n-ph="search.ph" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Cari negara atau destinasi..." data-i18n-ph="search.ph" autocomplete="off">
         <div class="suggest" id="suggest" hidden></div>
       </div>
 
       <div class="chips" id="mapChips">
         <button class="chip is-active" data-chip="semua" data-i18n="chip.all">Semua</button>
         <button class="chip" data-chip="negara" data-i18n="chip.country">Negara</button>
-        <button class="chip" data-chip="kota" data-i18n="chip.city">Kota</button>
         <button class="chip" data-chip="destinasi" data-i18n="chip.dest">Destinasi</button>
       </div>
 
@@ -162,9 +161,12 @@
         <div class="map-card__text">
           <strong id="mapCardName">Thailand</strong>
           <span id="mapCardTag">Nagara Seribu Pagoda</span>
-          <em class="map-card__time"><svg><use href="#ic-clock"/></svg><span id="mapCardTime">--:--</span></em>
+          <em class="map-card__time"><svg><use href="#ic-clock"/></svg><span id="mapCardTime">--:--</span><span class="map-card__wx" id="mapCardWx">--°C</span></em>
         </div>
-        <span class="map-card__go"><svg><use href="#ic-right"/></svg></span>
+        <div class="map-actions">
+          <button class="map-act" id="mapSaveBtn" aria-label="Simpan destinasi" title="Simpan destinasi"><svg><use href="#ic-bookmark"/></svg></button>
+          <button class="map-act map-act--go" id="mapOpenBtn" aria-label="Buka detail" title="Buka detail"><svg><use href="#ic-right"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -208,6 +210,12 @@
         <span class="muted" data-i18n="wc.note">Waktu setempat</span>
       </div>
       <div class="worldclock" id="worldClock"></div>
+
+      <div class="section-head">
+        <h3 data-i18n="saved.title">Destinasi Tersimpan</h3>
+        <span class="muted" id="savedCount">0 tersimpan</span>
+      </div>
+      <div class="saved-panel" id="savedPanel"></div>
 
       <button class="guide-banner" id="openGuide">
         <span class="guide-banner__ic"><svg><use href="#ic-book"/></svg></span>
@@ -343,15 +351,38 @@
       <div class="detail-body">
         <div class="detail-title">
           <span class="flag-xl" id="detailFlag">🇹🇭</span>
+          <span class="detail-icon-badge" id="detailIconBadge" aria-hidden="true"></span>
           <div>
             <h2 id="detailName">Thailand</h2>
             <p id="detailNative">Kingdom of Thailand</p>
           </div>
         </div>
 
+        <div class="local-widget" id="localWidget">
+          <div class="local-widget__time">
+            <span class="local-widget__ic"><svg><use href="#ic-clock"/></svg></span>
+            <div>
+              <small data-i18n="lw.localTime">Waktu lokal</small>
+              <strong id="lwTime">--:--:--</strong>
+              <span id="lwZone">ICT · UTC+7</span>
+            </div>
+          </div>
+          <div class="local-widget__wx">
+            <span class="local-widget__ic local-widget__ic--orange"><svg id="lwWxIcon"><use href="#ic-sun"/></svg></span>
+            <div>
+              <small id="lwCity">Bangkok, Thailand</small>
+              <strong id="lwWx">--°C</strong>
+              <span id="lwWxDesc">Cerah</span>
+            </div>
+            <span class="local-widget__meta" id="lwMeta"></span>
+          </div>
+          <p class="local-widget__note" id="lwNote" hidden></p>
+        </div>
+
         <div class="tabs-line" id="detailTabs">
           <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
+          <button data-dtab="regions" data-i18n="detail.regions">Wilayah &amp; Daerah</button>
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
         </div>
 
@@ -376,6 +407,9 @@
         <h3 class="detail-h"><span data-i18n="detail.about">Tentang</span> <span id="aboutName">Thailand</span></h3>
         <p class="detail-p" id="aboutText">Thailand adalah negara di Asia Tenggara yang terkenal dengan budaya yang kaya, wisata alam yang indah, dan kulinernya yang lezat.</p>
         <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
+        <div class="detail-facts" id="detailFacts"></div>
+        <div class="detail-info" id="detailInfo"></div>
+        <div class="detail-regions" id="detailRegions"></div>
         <div class="detail-culture" id="detailCulture" hidden></div>
 
         <button class="weather-card" id="weatherCard">
@@ -388,6 +422,25 @@
           <p class="weather-card__title" data-i18n="detail.weatherNow">Cuaca Saat Ini</p>
           <img id="detailWeatherImg" src="img/watarun.jpg" alt="">
         </button>
+
+        <div class="detail-actions">
+          <button class="btn btn--soft2" id="detailSaveBtn"><svg><use href="#ic-bookmark"/></svg><span id="detailSaveLabel">Simpan destinasi</span></button>
+          <button class="btn btn--soft2" id="detailNoteBtn"><svg><use href="#ic-pencil"/></svg><span data-i18n="note.open">Catatan destinasi</span></button>
+        </div>
+
+        <section class="dest-note" id="destNoteBox" hidden>
+          <h3 id="destNoteTitle">Catatan destinasi</h3>
+          <p class="dest-note__sub" data-i18n="note.sub">Tips kunjungan, jam buka, budget, atau catatan pribadi.</p>
+          <div class="dest-note__list" id="destNoteList"></div>
+          <label class="field">
+            <small data-i18n="note.label">Tulis catatan</small>
+            <textarea id="destNoteInput" rows="3" maxlength="600" placeholder="Contoh: datang pagi sebelum ramai, budget makan ±Rp150rb"></textarea>
+          </label>
+          <div class="dest-note__actions">
+            <button class="btn btn--teal dest-note__save" id="destNoteSave"><span data-i18n="note.save">Tambah catatan</span></button>
+            <button class="btn btn--soft2 dest-note__cancel" id="destNoteCancel" hidden><span data-i18n="common.cancel">Batal</span></button>
+          </div>
+        </section>
 
         <button class="btn btn--teal" id="planTrip" data-i18n="detail.plan">Rencanakan Perjalanan</button>
       </div>
@@ -634,6 +687,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=icons1"></script>
 </body>
 </html>
