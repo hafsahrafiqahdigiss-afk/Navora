@@ -1129,45 +1129,8 @@ img{display:block}
 @media (max-width:400px){.user-chip__name{max-width:44px}}
 
 
-/* ---------- cari teman ---------- */
+/* ---------- judul bagian destinasi ---------- */
 .dest-head__right{display:flex;align-items:center;gap:9px}
-.friends-open-btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal-deep);border:1px solid rgba(35,110,104,.25);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
-.friends-open-btn svg{width:16px;height:16px}
-.friends-map-btn{position:relative}
-.map-btn__dot{position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:#e05252;border:2px solid #fff}
-.friends-sheet{max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.friends-share[hidden]{display:none}
-.friends-status[hidden]{display:none}
-.friends-status{font-size:12.5px;background:var(--teal-soft);color:var(--teal-deep);border-radius:12px;padding:10px 12px;margin:0 0 12px}
-.friends-connect,.friends-search{display:grid;gap:8px;margin-bottom:14px}
-#friendsEmail{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:normal;-webkit-text-security:none;text-security:none;word-break:break-all}
-.friends-hint{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
-.friends-share{display:flex;align-items:center;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
-.friends-share b{font-size:13px;display:block}
-.friends-share small{font-size:11px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
-.friends-toggle{margin-left:auto;width:50px;height:29px;border-radius:999px;background:rgba(18,33,31,.18);position:relative;flex:none;transition:.2s}
-.friends-toggle i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
-.friends-toggle.is-on{background:var(--teal)}
-.friends-toggle.is-on i{left:24px}
-.friends-h{font-size:13px;margin:16px 0 8px}
-.friend-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
-.friend-avatar{width:38px;height:38px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
-.friend-row__txt{flex:1;min-width:0}
-.friend-row__txt b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.friend-row__txt small{font-size:11px;color:var(--muted);display:block;margin-top:1px}
-.friend-btn{border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;background:var(--teal);color:#fff;white-space:nowrap}
-.friend-btn--soft{background:var(--teal-soft);color:var(--teal-deep)}
-.friend-btn--ghost{background:rgba(18,33,31,.07);color:var(--ink)}
-.friend-btn[disabled]{opacity:.55}
-.friends-empty{font-size:12px;color:var(--muted);padding:6px 2px 10px;line-height:1.55}
-.friend-pin{background:none;border:none}
-.friend-pin__bubble{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--teal);color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 6px 14px rgba(10,45,42,.3)}
-.friend-pin__bubble span{transform:rotate(45deg);font-size:14px;font-weight:800}
-.app.dark .friends-status{background:#223330;color:#c9ece6}
-.app.dark .friends-share{background:#1c2b29;border-color:rgba(255,255,255,.08)}
-.app.dark .friend-row{background:#1a2725;border-color:rgba(255,255,255,.08)}
-.app.dark .friend-avatar{background:#223330;color:#8fd0c7}
-.app.dark .friend-btn--ghost{background:rgba(255,255,255,.09);color:#f2ede4}
 
 /* ---------- Pencarian Eksplorasi ---------- */
 .exs{padding:2px 16px 10px}
@@ -1420,3 +1383,28 @@ img{display:block}
 .sc-link{color:var(--teal-2);font-weight:700;font-size:11.5px;text-decoration:none;white-space:nowrap}
 .sc-link:hover{text-decoration:underline}
 @media(min-width:760px){.sc-card{display:grid;grid-template-columns:300px 1fr}.sc-card__img{height:100%;min-height:260px}}
+
+/* sync2: World Bank, UNESCO, Nager.Date, terjemahan sinkron */
+.sc-extras{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(20,40,38,.12)}
+.app.dark .sc-extras{border-color:rgba(255,255,255,.1)}
+.sc-data{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.sc-data__label{flex:0 0 100%;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--teal-2);margin-bottom:2px}
+.sc-pill{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(47,139,131,.09);color:var(--muted);font-size:10.8px;line-height:1.5}
+.sc-pill b{color:var(--ink);font-weight:700}
+.app.dark .sc-pill{background:rgba(47,139,131,.15);color:#b9c8c5}
+.app.dark .sc-pill b{color:#f4efe7}
+.sc-fold{margin:0 0 8px;border:1px solid rgba(20,40,38,.09);border-radius:12px;padding:0 10px;background:rgba(20,40,38,.02)}
+.app.dark .sc-fold{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.sc-fold summary{cursor:pointer;padding:9px 0;font-size:11.5px;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.sc-fold summary::-webkit-details-marker{display:none}
+.sc-fold summary::after{content:'+';font-size:14px;color:var(--teal-2);font-weight:700}
+.sc-fold[open] summary::after{content:'−'}
+.sc-fold summary span{color:var(--muted);font-size:10.5px;font-weight:600;margin-left:auto}
+.sc-unesco,.sc-holidays{margin:0 0 10px;padding:0 0 0 16px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.sc-unesco li,.sc-holidays li{margin-bottom:2px}
+.sc-unesco a{color:var(--teal-2);text-decoration:none}
+.sc-unesco a:hover{text-decoration:underline}
+.sc-holidays b{color:var(--ink);font-weight:600;margin-right:4px}
+.app.dark .sc-fold summary,.app.dark .sc-holidays b{color:#f4efe7}
+.sc-hol-note{font-size:10.5px;line-height:1.5;margin-top:2px}
+.sc-sync-at{margin:6px 0 0;font-size:10px;color:var(--muted)}

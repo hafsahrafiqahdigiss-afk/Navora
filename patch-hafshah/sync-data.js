@@ -1,20 +1,26 @@
 /* NAVORA — data sinkronisasi API.
- * Dibuat otomatis oleh files/sync_navora.py pada 2026-12-15T13:58:42Z.
- * Sumber: OpenStreetMap (ODbL) untuk hotel; Wikipedia (CC BY-SA),
- * Wikimedia Commons, dan Wikidata (CC0) untuk budaya.
+ * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-15T15:02:22Z.
+ * Sumber: World Bank (CC BY 4.0), UNESCO World Heritage Centre, OpenStreetMap (ODbL),
+ * AeroDataBox (RapidAPI), Azure AI Translator F0, MyMemory, Open-Meteo, Sunrise-Sunset.org,
+ * IANA tzdata, Intl.DateTimeFormat, Nager.Date, Wikipedia (CC BY-SA), Wikimedia Commons, Wikidata (CC0).
  */
 window.NAVORA_SYNC = {
- "generatedAt": "2026-12-15T13:58:42Z",
+ "generatedAt": "2026-12-15T15:02:22Z",
  "sources": [
+  "World Bank API",
+  "UNESCO World Heritage Centre",
   "OpenStreetMap Overpass API",
   "AeroDataBox (RapidAPI)",
-  "Wikipedia",
-  "Wikimedia Commons",
-  "Wikidata",
   "Azure AI Translator F0",
+  "MyMemory Translation API",
   "Open-Meteo",
-  "IANA Time Zone",
-  "Sunrise-Sunset.org"
+  "Sunrise-Sunset.org",
+  "IANA tzdata",
+  "Intl.DateTimeFormat",
+  "Nager.Date",
+  "Wikipedia",
+  "Wikidata",
+  "Wikimedia Commons"
  ],
  "hotels": [
   {
@@ -2025,7 +2031,7 @@ window.NAVORA_SYNC = {
    "qid": "Q869",
    "title": "Budaya Thailand",
    "extract": "Budaya Thailand telah berkembang dari waktu ke waktu, dari zaman praglobalisasi pada era Sukhothai, ke yang lebih kontemporer pada era Ayutthaya, yang menyerap segala budaya Asia. Pengaruh kuat budaya India, Tionghoa, dan Asia Tenggara lain masih melekat dalam budaya tradisional Thailand. Buddhisme, Animisme, dan Westernisasi memainkan peran penting dalam membentuk budaya ini.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Kinnon_Wat_Phra_Kaew.jpeg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg/1280px-Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/-Nijinsky_in_%22Danse_siamoise%22_from_the_%22Orientales%22-_MET_DP237965.jpg/960px--Nijinsky_in_%22Danse_siamoise%22_from_the_%22Orientales%22-_MET_DP237965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2061,7 +2067,7 @@ window.NAVORA_SYNC = {
    "qid": "Q252",
    "title": "Budaya Indonesia",
    "extract": "Kebudayaan Indonesia adalah seluruh kebudayaan negara, kebudayaan setempat, maupun kebudayaan asing yang telah ada di Indonesia sebelum Indonesia merdeka pada tahun 1945. Budaya Indonesia dapat juga diartikan bahwa Indonesia memiliki beragam suku bangsa dan budaya yang beragam seperti tarian daerah, pakaian adat, dan rumah adat. Budaya Indonesia tidak hanya mencakup budaya asli bumiputera, tetapi juga mencakup budaya-budaya pribumi yang mendapat pengaruh budaya Tionghoa, Arab, India, Melanesia dan Eropa.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg/960px-%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Indonesian_Culture.jpg/1280px-Indonesian_Culture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg/960px-%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2097,7 +2103,7 @@ window.NAVORA_SYNC = {
    "qid": "Q881",
    "title": "Budaya Vietnam",
    "extract": "Budaya Vietnam adalah adat dan tradisi yang umumnya dipraktikkan oleh masyarakat Kinh dan suku-suku lainnya di Vietnam.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Orchestre_de_musique_traditionnelle_%28Hanoi%29.jpg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/R%C3%ADo_Saig%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_29.JPG/1280px-R%C3%ADo_Saig%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/500px_photo_%28188692135%29.jpeg/960px-500px_photo_%28188692135%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2169,7 +2175,7 @@ window.NAVORA_SYNC = {
    "qid": "Q334",
    "title": "Budaya Singapura",
    "extract": "Budaya Singapura telah banyak berubah selama beribu tahun. Budaya modern sezaman terdiri dari gabungan budaya Asia dan Eropa, terutama pengaruh Melayu, Asia Selatan, Asia Timur, dan Eurasia. Singapura telah dijuluki sebagai negara tempat \"Timur bertemu Barat\", \"Gerbang ke Asia\", dan \"Kota Taman\".",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Raffles_Place.jpg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Raffles_Place.jpg/1280px-Raffles_Place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2_men_fake-fighting.jpg/960px-2_men_fake-fighting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2208,7 +2214,7 @@ window.NAVORA_SYNC = {
    "qid": "Q928",
    "title": "Budaya Filipina",
    "extract": "Budaya Filipina adalah seluruh kebudayaan yang ada di Filipina. Filipina memiliki beragam warisan budaya seni tradisi dan bahasa yang dituturkan.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg/960px-1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Manila_Bay%2C_Roxas_Boulevard_buildings_with_navy_fleet_%28Ermita_and_Malate%2C_Manila%29%282017-12-31%29.jpg/1280px-Manila_Bay%2C_Roxas_Boulevard_buildings_with_navy_fleet_%28Ermita_and_Malate%2C_Manila%29%282017-12-31%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg/960px-1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2246,7 +2252,7 @@ window.NAVORA_SYNC = {
    "qid": "Q424",
    "title": "Culture of Cambodia",
    "extract": "Throughout Cambodia's long history, religion has been a major source of cultural inspiration. Over nearly two millennia, Cambodians have developed a unique Cambodian culture and belief system from the syncreticism of indigenous animistic beliefs and the Indian religions of Buddhism and Hinduism. Cambodia's achievements in art, architectures, music, and dance from the 9th and 14th century have had a great influence on many neighboring kingdoms, namely Thailand and Laos. The effect of Khmer culture can still be seen today in those countries, as they share many close characteristics with current-day Cambodia. The Tai borrowed from the Khmer many elements of Indianized Khmer culture, including royal ceremonies, customs followed at the court, and especially the Indian epic Ramayana, which influenced not only literature but also classical dance. Even in modern Thai culture the legacy of ancient Khmer culture is still evident.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bayonmarket01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Angkor_Wat_W-Seite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bondet_Bratib_of_Cambodia.jpg/960px-Bondet_Bratib_of_Cambodia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2282,7 +2288,7 @@ window.NAVORA_SYNC = {
    "qid": "Q819",
    "title": "Culture of Laos",
    "extract": "This article describes the cultural aspects of Laos, a landlocked country in Southeast Asia.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Luang_Prabang_Monks_Alm_Dawn_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Karst_peaks_and_green_paddy_fields_under_a_stormy_sky%2C_South_view_from_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg/1280px-Karst_peaks_and_green_paddy_fields_under_a_stormy_sky%2C_South_view_from_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Centre_culturel_Vientiane.jpg/960px-Centre_culturel_Vientiane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2318,7 +2324,7 @@ window.NAVORA_SYNC = {
    "qid": "Q836",
    "title": "Budaya Myanmar",
    "extract": "Budaya Myanmar merupakan seluruh kebudayaan yang ada di Myanmar, baik secara nasional, lokal, maupun budaya asing yang telah ada sebelum Myanmar merdeka pada tahun 1948. Myanmar merupakan negara yang memiliki kebudayaan beranekaragam dan hackerpun dibudidayakan, negara dengan luas 676.578 km² ini berbatasan dengan China di sebelah utara dan timur laut, India dan Bangladesh di sebelah barat, Thailand dan Laos di sebelah timur. Keadaan tersebut tentunya menjadi pengaruh bagi kebudayaan Myanmar.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20131115_Myanmar_4141_Yangon.jpg/960px-20131115_Myanmar_4141_Yangon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%40HaNgryBam.jpg/1280px-%40HaNgryBam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20131115_Myanmar_4141_Yangon.jpg/960px-20131115_Myanmar_4141_Yangon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2356,7 +2362,7 @@ window.NAVORA_SYNC = {
    "qid": "Q921",
    "title": "Budaya Brunei",
    "extract": "Budaya Brunei sangat dipengaruhi oleh budaya Melayu dan Islam. Budaya ini juga dipengaruhi susunan demografis negara. Lebih dari dua pertiga penduduk Brunei adalah orang Melayu, dan selebihnya terdiri dari orang Tionghoa, India, dan kelompok pribumi seperti Murut, Dusun, dan Kedayan. Walaupun bahasa Melayu baku adalah bahasa resmi Brunei, bahasa-bahasa seperti bahasa Melayu Brunei dan Inggris lebih umum dituturkan.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Baju_kurung_Melayu.JPG/960px-Baju_kurung_Melayu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/BN-bsb-jame-asr-hassanil-m-2.jpg/1280px-BN-bsb-jame-asr-hassanil-m-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Baju_kurung_Melayu.JPG/960px-Baju_kurung_Melayu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2393,7 +2399,7 @@ window.NAVORA_SYNC = {
    "qid": "Q574",
    "title": "Culture of Timor-Leste",
    "extract": "The culture of Timor-Leste reflects numerous cultural influences, including Portuguese, Roman Catholic, and Malay, on the indigenous Austronesian cultures in Timor-Leste.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2022-02-24_Rama_ambon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Lospalos_klein.jpg/1280px-Lospalos_klein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2022-02-24_Rama_ambon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -2428,6 +2434,2317 @@ window.NAVORA_SYNC = {
    "source": "Wikipedia + Wikidata + Wikimedia Commons"
   }
  },
- "hotelsUpdated": "2026-12-15T13:53:06Z",
- "cultureUpdated": "2026-12-15T13:58:42Z"
+ "worldbank": {
+  "brunei": {
+   "population": {
+    "value": 466330,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 15031980994,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 32234.6,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 75.5,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 96.3,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 1071000,
+    "year": 2020
+   }
+  },
+  "indonesia": {
+   "population": {
+    "value": 285721236,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 1445642584164,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 5059.6,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 71.3,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 72.8,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 4053000,
+    "year": 2020
+   }
+  },
+  "kamboja": {
+   "population": {
+    "value": 17847982,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 51267065843,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 2872.4,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 70.8,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 68.5,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 1306000,
+    "year": 2020
+   }
+  },
+  "laos": {
+   "population": {
+    "value": 7873046,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 18302970219,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 2324.8,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 69.2,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 65.6,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 886400,
+    "year": 2020
+   }
+  },
+  "myanmar": {
+   "population": {
+    "value": 54850648,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 81665773810,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 1488.9,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 67.1,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 45.4,
+    "year": 2020
+   },
+   "touristArrivals": {
+    "value": 903000,
+    "year": 2020
+   }
+  },
+  "malaysia": {
+   "population": {
+    "value": 35977838,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 472193128645,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 13124.6,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 76.8,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 98.0,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 4333000,
+    "year": 2020
+   }
+  },
+  "filipina": {
+   "population": {
+    "value": 116786962,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 487086123720,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 4170.7,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 69.9,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 67.3,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 1483000,
+    "year": 2020
+   }
+  },
+  "singapura": {
+   "population": {
+    "value": 6111175,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 603869516999,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 98814.0,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 83.3,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 94.4,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 2742000,
+    "year": 2020
+   }
+  },
+  "thailand": {
+   "population": {
+    "value": 71619863,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 577009981112,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 8056.6,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 76.6,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 90.9,
+    "year": 2024
+   }
+  },
+  "timorleste": {
+   "population": {
+    "value": 1418517,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 1902180258,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 1341.0,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 67.9,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 35.0,
+    "year": 2021
+   }
+  },
+  "vietnam": {
+   "population": {
+    "value": 101598527,
+    "year": 2025
+   },
+   "gdp": {
+    "value": 514697215165,
+    "year": 2025
+   },
+   "gdpPerCapita": {
+    "value": 5066.0,
+    "year": 2025
+   },
+   "lifeExpectancy": {
+    "value": 74.7,
+    "year": 2024
+   },
+   "internetUsers": {
+    "value": 84.2,
+    "year": 2024
+   },
+   "touristArrivals": {
+    "value": 3837000,
+    "year": 2020
+   }
+  }
+ },
+ "unesco": {
+  "laos": [
+   {
+    "id": "479",
+    "name": "Town of Luang Prabang",
+    "year": 1995,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/479",
+    "image": "https://whc.unesco.org/uploads/sites/site_479.jpg",
+    "desc": "Luang Prabang is an outstanding example of the fusion of traditional architecture and Lao urban structures with those built by the European colonial authorities in the 19th and 20th centuries. Its unique, remarkably well-preserved townscape illustrates a key s",
+    "shared": false
+   },
+   {
+    "id": "481",
+    "name": "Vat Phou and Associated Ancient Settlements within the Champasak Cultural Landscape",
+    "year": 2001,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/481",
+    "image": "https://whc.unesco.org/uploads/sites/site_481.jpg",
+    "desc": "The Champasak cultural landscape, including the Vat Phou Temple complex, is a remarkably well-preserved planned landscape more than 1,000 years old. It was shaped to express the Hindu vision of the relationship between nature and humanity, using an axis from m",
+    "shared": false
+   },
+   {
+    "id": "951",
+    "name": "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+    "year": 2003,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/951",
+    "image": "https://whc.unesco.org/uploads/sites/site_951.jpg",
+    "desc": "This transboundary property, located along the border between Viet Nam and the Lao People’s Democratic Republic, forms one of the most exceptional and well-preserved limestone karst landscapes in the world. The karst formations in this area began developing ar",
+    "shared": true
+   },
+   {
+    "id": "1587",
+    "name": "Megalithic Jar Sites in Xiengkhuang – Plain of Jars",
+    "year": 2019,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1587",
+    "image": "https://whc.unesco.org/uploads/sites/site_1587.jpg",
+    "desc": "The Plain of Jars, located on a plateau in central Laos, gets its name from more than 2,100 tubular-shaped megalithic stone jars used for funerary practices in the Iron Age. This serial property of 15 components contains large carved stone jars, stone discs, s",
+    "shared": false
+   }
+  ],
+  "vietnam": [
+   {
+    "id": "678",
+    "name": "Complex of Hué Monuments",
+    "year": 1993,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/678",
+    "image": "https://whc.unesco.org/uploads/sites/site_678.jpg",
+    "desc": "Established as the capital of unified Viet Nam in 1802, Hué was not only the political but also the cultural and religious centre under the Nguyen dynasty until 1945. The Perfume River winds its way through the Capital City, the Imperial City, the Forbidden Pu",
+    "shared": false
+   },
+   {
+    "id": "672",
+    "name": "Ha Long Bay - Cat Ba Archipelago",
+    "year": 1994,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/672",
+    "image": "https://whc.unesco.org/uploads/sites/site_672.jpg",
+    "desc": "Covering an area of 65,650 ha and including 1,133 islands and islets, Ha Long Bay - Cat Ba Archipelago is located in the Northeast of Viet Nam, within Quang Ninh Province and Hai Phong City. Comprised of a multitude of limestone islands of islets rising from t",
+    "shared": false
+   },
+   {
+    "id": "948",
+    "name": "Hoi An Ancient Town",
+    "year": 1999,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/948",
+    "image": "https://whc.unesco.org/uploads/sites/site_948.jpg",
+    "desc": "Hoi An Ancient Town is an exceptionally well-preserved example of a South-East Asian trading port dating from the 15th to the 19th century. Its buildings and its street plan reflect the influences, both indigenous and foreign, that have combined to produce thi",
+    "shared": false
+   },
+   {
+    "id": "949",
+    "name": "My Son Sanctuary",
+    "year": 1999,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/949",
+    "image": "https://whc.unesco.org/uploads/sites/site_949.jpg",
+    "desc": "Between the 4th and 13th centuries a unique culture which owed its spiritual origins to Indian Hinduism developed on the coast of contemporary Viet Nam. This is graphically illustrated by the remains of a series of impressive tower-temples located in a dramati",
+    "shared": false
+   },
+   {
+    "id": "951",
+    "name": "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+    "year": 2003,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/951",
+    "image": "https://whc.unesco.org/uploads/sites/site_951.jpg",
+    "desc": "This transboundary property, located along the border between Viet Nam and the Lao People’s Democratic Republic, forms one of the most exceptional and well-preserved limestone karst landscapes in the world. The karst formations in this area began developing ar",
+    "shared": true
+   },
+   {
+    "id": "1328",
+    "name": "Central Sector of the Imperial Citadel of Thang Long - Hanoi",
+    "year": 2010,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1328",
+    "image": "https://whc.unesco.org/uploads/sites/site_1328.jpg",
+    "desc": "The Thang Long Imperial Citadel was built in the 11th century by the Ly Viet Dynasty, marking the independence of the Dai Viet. It was constructed on the remains of a Chinese fortress dating from the 7th century, on drained land reclaimed from the Red River De",
+    "shared": false
+   },
+   {
+    "id": "1358",
+    "name": "Citadel of the Ho Dynasty",
+    "year": 2011,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1358",
+    "image": "https://whc.unesco.org/uploads/sites/site_1358.jpg",
+    "desc": "The 14th -century Ho Dynasty citadel, built according to the feng shui principles, testifies to the flowering of neo-Confucianism in late 14th century Viet Nam and its spread to other parts of east Asia. According to these principles it was sited in a landscap",
+    "shared": false
+   },
+   {
+    "id": "1438",
+    "name": "Trang An Landscape Complex",
+    "year": 2014,
+    "category": "Mixed",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1438",
+    "image": "https://whc.unesco.org/uploads/sites/site_1438.jpg",
+    "desc": "Situated near the southern margin of the Red River Delta, the Trang An Landscape Complex is a spectacular landscape of limestone karst peaks permeated with valleys, many of them partly submerged and surrounded by steep, almost vertical cliffs. Exploration of c",
+    "shared": false
+   },
+   {
+    "id": "1732",
+    "name": "Yen Tu-Vinh Nghiem-Con Son, Kiep Bac Complex of Monuments and Landscapes",
+    "year": 2025,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1732",
+    "image": "https://whc.unesco.org/uploads/sites/site_1732.jpg",
+    "desc": "The property comprises 12 sites across forested mountains, lowlands, and river valleys. Centred on the Yen Tu Mountain Range, it was home to the Tran Dynasty during the 13th and 14th centuries and the birthplace of Truc Lam Buddhism, a uniquely Vietnamese Zen ",
+    "shared": false
+   }
+  ],
+  "kamboja": [
+   {
+    "id": "668",
+    "name": "Angkor",
+    "year": 1992,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/668",
+    "image": "https://whc.unesco.org/uploads/sites/site_668.jpg",
+    "desc": "Angkor is one of the most important archaeological sites in South-East Asia. Stretching over some 400 km2, including forested area, Angkor Archaeological Park contains the magnificent remains of the different capitals of the Khmer Empire, from the 9th to the 1",
+    "shared": false
+   },
+   {
+    "id": "1224",
+    "name": "Temple of Preah Vihear",
+    "year": 2008,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1224",
+    "image": "https://whc.unesco.org/uploads/sites/site_1224.jpg",
+    "desc": "Situated on the edge of a plateau that dominates the plain of Cambodia, the Temple of Preah Vihear is dedicated to Shiva. The Temple is composed of a series of sanctuaries linked by a system of pavements and staircases over an 800 metre long axis and dates bac",
+    "shared": false
+   },
+   {
+    "id": "1532",
+    "name": "Temple Zone of Sambor Prei Kuk, Archaeological Site of Ancient Ishanapura",
+    "year": 2017,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1532",
+    "image": "https://whc.unesco.org/uploads/sites/site_1532.jpg",
+    "desc": "The archaeological site of Sambor Prei Kuk, “the temple in the richness of the forest” in the Khmer language, has been identified as Ishanapura, the capital of the Chenla Empire that flourished in the late 6th and early 7th centuries AD. The property comprises",
+    "shared": false
+   },
+   {
+    "id": "1667",
+    "name": "Koh Ker: Archaeological Site of Ancient Lingapura or Chok Gargyar",
+    "year": 2023,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1667",
+    "image": "https://whc.unesco.org/uploads/sites/site_1667.jpg",
+    "desc": "The archaeological site of Koh Ker is a sacred urban ensemble of numerous temples and sanctuaries including sculptures, inscriptions, wall paintings, and archaeological remains. Constructed over a twenty-three-year period, it was one of two rival Khmer Empire ",
+    "shared": false
+   },
+   {
+    "id": "1748",
+    "name": "Cambodian Memorial Sites: From centres of repression to places of peace and reflection",
+    "year": 2025,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1748",
+    "image": "https://whc.unesco.org/uploads/sites/site_1748.jpg",
+    "desc": "The property consists of three locations that reflect the human rights abuses of the Khmer Rouge regime in Cambodia from 1971 to 1979. The three component parts represent the widespread violence during this period: the former M-13 prison (early repression), th",
+    "shared": false
+   }
+  ],
+  "indonesia": [
+   {
+    "id": "592",
+    "name": "Borobudur Temple Compounds",
+    "year": 1991,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/592",
+    "image": "https://whc.unesco.org/uploads/sites/site_592.jpg",
+    "desc": "This famous Buddhist temple, dating from the 8th and 9th centuries, is located in central Java. It was built in three tiers: a pyramidal base with five concentric square terraces, the trunk of a cone with three circular platforms and, at the top, a monumental ",
+    "shared": false
+   },
+   {
+    "id": "609",
+    "name": "Komodo National Park",
+    "year": 1991,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/609",
+    "image": "https://whc.unesco.org/uploads/sites/site_609.jpg",
+    "desc": "These volcanic islands are inhabited by a population of around 5,700 giant lizards, whose appearance and aggressive behaviour have led to them being called 'Komodo dragons'. They exist nowhere else in the world and are of great interest to scientists studying ",
+    "shared": false
+   },
+   {
+    "id": "642",
+    "name": "Prambanan Temple Compounds",
+    "year": 1991,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/642",
+    "image": "https://whc.unesco.org/uploads/sites/site_642.jpg",
+    "desc": "Built in the 10th century, this is the largest temple compound dedicated to Shiva in Indonesia. Rising above the centre of the last of these concentric squares are three temples decorated with reliefs illustrating the epic of the Ramayana , dedicated to the th",
+    "shared": false
+   },
+   {
+    "id": "608",
+    "name": "Ujung Kulon National Park",
+    "year": 1991,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/608",
+    "image": "https://whc.unesco.org/uploads/sites/site_608.jpg",
+    "desc": "This national park, located in the extreme south-western tip of Java on the Sunda shelf, includes the Ujung Kulon peninsula and several offshore islands and encompasses the natural reserve of Krakatoa. In addition to its natural beauty and geological interest ",
+    "shared": false
+   },
+   {
+    "id": "593",
+    "name": "Sangiran Early Man Site",
+    "year": 1996,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/593",
+    "image": "https://whc.unesco.org/uploads/sites/site_593.jpg",
+    "desc": "Excavations here from 1936 to 1941 led to the discovery of the first hominid fossil at this site. Later, 50 fossils of Meganthropus palaeo and Pithecanthropus erectus/Homo erectus were found – half of all the world's known hominid fossils. Inhabited for the pa",
+    "shared": false
+   },
+   {
+    "id": "955",
+    "name": "Lorentz National Park",
+    "year": 1999,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/955",
+    "image": "https://whc.unesco.org/uploads/sites/site_955.jpg",
+    "desc": "Lorentz National Park (2.35 million ha) is the largest protected area in South-East Asia. It is the only protected area in the world to incorporate a continuous, intact transect from snowcap to tropical marine environment, including extensive lowland wetlands.",
+    "shared": false
+   },
+   {
+    "id": "1167",
+    "name": "Tropical Rainforest Heritage of Sumatra",
+    "year": 2004,
+    "category": "Natural",
+    "danger": true,
+    "url": "https://whc.unesco.org/en/list/1167",
+    "image": "https://whc.unesco.org/uploads/sites/site_1167.jpg",
+    "desc": "The 2.5 million hectare Tropical Rainforest Heritage of Sumatra site comprises three national parks: Gunung Leuser National Park, Kerinci Seblat National Park and Bukit Barisan Selatan National Park. The site holds the greatest potential for long-term conserva",
+    "shared": false
+   },
+   {
+    "id": "1194",
+    "name": "Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy",
+    "year": 2012,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1194",
+    "image": "https://whc.unesco.org/uploads/sites/site_1194.jpg",
+    "desc": "The cultural landscape of Bali consists of five rice terraces and their water temples that cover 19,500 ha. The temples are the focus of a cooperative water management system of canals and weirs, known as subak, that dates back to the 9th century. Included in ",
+    "shared": false
+   },
+   {
+    "id": "1610",
+    "name": "Ombilin Coal Mining Heritage of Sawahlunto",
+    "year": 2019,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1610",
+    "image": "https://whc.unesco.org/uploads/sites/site_1610.jpg",
+    "desc": "Built for the extraction, processing and transport of high-quality coal in an inaccessible region of Sumatra, this industrial site was developed by the Netherlands East Indies’ government in the globally important period of industrialisation from the late 19th",
+    "shared": false
+   },
+   {
+    "id": "1671",
+    "name": "The Cosmological Axis of Yogyakarta and its Historic Landmarks",
+    "year": 2023,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1671",
+    "image": "https://whc.unesco.org/uploads/sites/site_1671.jpg",
+    "desc": "The central axis of Yogyakarta was established in the 18th century by Sultan Mangkubumi, and has continued from that time as a centre of government and Javanese cultural traditions. The six kilometre north-south axis is positioned to link Mount Merapi and the ",
+    "shared": false
+   }
+  ],
+  "malaysia": [
+   {
+    "id": "1013",
+    "name": "Gunung Mulu National Park",
+    "year": 2000,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1013",
+    "image": "https://whc.unesco.org/uploads/sites/site_1013.jpg",
+    "desc": "Important both for its high biodiversity and for its karst features, Gunung Mulu National Park, on the island of Borneo in the State of Sarawak, is the most studied tropical karst area in the world. The 52,864-ha park contains seventeen vegetation zones, exhib",
+    "shared": false
+   },
+   {
+    "id": "1012",
+    "name": "Kinabalu Park",
+    "year": 2000,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1012",
+    "image": "https://whc.unesco.org/uploads/sites/site_1012.jpg",
+    "desc": "Kinabalu Park, in the State of Sabah on the northern end of the island of Borneo, is dominated by Mount Kinabalu (4,095 m), the highest mountain between the Himalayas and New Guinea. It has a very wide range of habitats, from rich tropical lowland and hill rai",
+    "shared": false
+   },
+   {
+    "id": "1223",
+    "name": "Melaka and George Town, Historic Cities of the Straits of Malacca",
+    "year": 2008,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1223",
+    "image": "https://whc.unesco.org/uploads/sites/site_1223.jpg",
+    "desc": "Melaka and George Town, historic cities of the Straits of Malacca have developed over 500 years of trading and cultural exchanges between East and West in the Straits of Malacca. The influences of Asia and Europe have endowed the towns with a specific multicul",
+    "shared": false
+   },
+   {
+    "id": "1396",
+    "name": "Archaeological Heritage of the Lenggong Valley",
+    "year": 2012,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1396",
+    "image": "https://whc.unesco.org/uploads/sites/site_1396.jpg",
+    "desc": "Situated in the lush Lenggong Valley, the property includes four archaeological sites in two clusters which span close to 2 million years, one of the longest records of early man in a single locality, and the oldest outside the African continent. It features o",
+    "shared": false
+   },
+   {
+    "id": "1014",
+    "name": "The Archaeological Heritage of Niah National Park’s Caves Complex",
+    "year": 2024,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1014",
+    "image": "https://whc.unesco.org/uploads/sites/site_1014.jpg",
+    "desc": "This complex of colossal, interconnected caverns is located near the west coast of Borneo Island at the centre of Niah National Park. It contains the longest known records of human interaction with rainforest, spanning at least 50,000 years, from the Pleistoce",
+    "shared": false
+   },
+   {
+    "id": "1734",
+    "name": "Forest Research Institute Malaysia Forest Park Selangor",
+    "year": 2025,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1734",
+    "image": "https://whc.unesco.org/uploads/sites/site_1734.jpg",
+    "desc": "Located 16 km northwest of Kuala Lumpur, the property is a human-made tropical rainforest established on degraded tin-mining land from the 1920s. It includes scientific, residential, and service buildings, water bodies, and trails. The site represents a pionee",
+    "shared": false
+   }
+  ],
+  "myanmar": [
+   {
+    "id": "1444",
+    "name": "Pyu Ancient Cities",
+    "year": 2014,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1444",
+    "image": "https://whc.unesco.org/uploads/sites/site_1444.jpg",
+    "desc": "Pyu Ancient Cities includes the remains of three brick, walled and moated cities of Halin, Beikthano and Sri Ksetra located in vast irrigated landscapes in the dry zone of the Ayeyarwady (Irrawaddy) River basin. They reflect the Pyu Kingdoms that flourished fo",
+    "shared": false
+   },
+   {
+    "id": "1588",
+    "name": "Bagan",
+    "year": 2019,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1588",
+    "image": "https://whc.unesco.org/uploads/sites/site_1588.jpg",
+    "desc": "Lying on a bend of the Ayeyarwady River in the central plain of Myanmar, Bagan is a sacred landscape, featuring an exceptional range of Buddhist art and architecture. The seven components of the serial property include numerous temples, stupas, monasteries and",
+    "shared": false
+   }
+  ],
+  "filipina": [
+   {
+    "id": "677",
+    "name": "Baroque Churches of the Philippines",
+    "year": 1993,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/677",
+    "image": "https://whc.unesco.org/uploads/sites/site_677.jpg",
+    "desc": "These four churches, the first of which was built by the Spanish in the late 16th century, are located in Manila, Santa Maria, Paoay and Miag-ao. Their unique architectural style is a reinterpretation of European Baroque by Chinese and Philippine craftsmen.",
+    "shared": false
+   },
+   {
+    "id": "653",
+    "name": "Tubbataha Reefs Natural Park",
+    "year": 1993,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/653",
+    "image": "https://whc.unesco.org/uploads/sites/site_653.jpg",
+    "desc": "The Tubbataha Reef Marine Park covers 96,828 ha, including the North and South Atolls and the Jessie Beazley Reef. It is a unique example of an atoll reef with a very high density of marine species; the North Islet serving as a nesting site for birds and marin",
+    "shared": false
+   },
+   {
+    "id": "722",
+    "name": "Rice Terraces of the Philippine Cordilleras",
+    "year": 1995,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/722",
+    "image": "https://whc.unesco.org/uploads/sites/site_722.jpg",
+    "desc": "For 2,000 years, the high rice fields of the Ifugao have followed the contours of the mountains. The fruit of knowledge handed down from one generation to the next, and the expression of sacred traditions and a delicate social balance, they have helped to crea",
+    "shared": false
+   },
+   {
+    "id": "502",
+    "name": "Historic City of Vigan",
+    "year": 1999,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/502",
+    "image": "https://whc.unesco.org/uploads/sites/site_502.jpg",
+    "desc": "Established in the 16th century, Vigan is the best-preserved example of a planned Spanish colonial town in Asia. Its architecture reflects the coming together of cultural elements from elsewhere in the Philippines, from China and from Europe, resulting in a cu",
+    "shared": false
+   },
+   {
+    "id": "652",
+    "name": "Puerto-Princesa Subterranean River National Park",
+    "year": 1999,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/652",
+    "image": "https://whc.unesco.org/uploads/sites/site_652.jpg",
+    "desc": "This park features a spectacular limestone karst landscape with an underground river. One of the river's distinguishing features is that it emerges directly into the sea, and its lower portion is subject to tidal influences. The area also represents a signific",
+    "shared": false
+   },
+   {
+    "id": "1403",
+    "name": "Mount Hamiguitan Range Wildlife Sanctuary",
+    "year": 2014,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1403",
+    "image": "https://whc.unesco.org/uploads/sites/site_1403.jpg",
+    "desc": "Forming a mountain ridge running north-south along the Pujada Peninsula in the south-eastern part of the Eastern Mindanao Biodiversity Corridor, the Mount Hamiguitan Range Wildlife Sanctuary has an elevation range of 75–1,637 m above sea level and provides cri",
+    "shared": false
+   }
+  ],
+  "singapura": [
+   {
+    "id": "1483",
+    "name": "Singapore Botanic Gardens",
+    "year": 2015,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1483",
+    "image": "https://whc.unesco.org/uploads/sites/site_1483.jpg",
+    "desc": "Situated at the heart of the city of Singapore, the site demonstrates the evolution of a British tropical colonial botanic garden that has become a modern world-class scientific institution used for both conservation and education. The cultural landscape inclu",
+    "shared": false
+   }
+  ],
+  "thailand": [
+   {
+    "id": "576",
+    "name": "Historic City of Ayutthaya",
+    "year": 1991,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/576",
+    "image": "https://whc.unesco.org/uploads/sites/site_576.jpg",
+    "desc": "Founded c. 1350, Ayutthaya became the second Siamese capital after Sukhothai. It was destroyed by the Burmese in the 18th century. Its remains, characterized by the prang (reliquary towers) and gigantic monasteries, give an idea of its past splendour.",
+    "shared": false
+   },
+   {
+    "id": "574",
+    "name": "Historic Town of Sukhothai and Associated Historic Towns",
+    "year": 1991,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/574",
+    "image": "https://whc.unesco.org/uploads/sites/site_574.jpg",
+    "desc": "Sukhothai was the capital of the first Kingdom of Siam in the 13th and 14th centuries. It has a number of fine monuments, illustrating the beginnings of Thai architecture. The great civilization which evolved in the Kingdom of Sukhothai absorbed numerous influ",
+    "shared": false
+   },
+   {
+    "id": "591",
+    "name": "Thungyai-Huai Kha Khaeng Wildlife Sanctuaries",
+    "year": 1991,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/591",
+    "image": "https://whc.unesco.org/uploads/sites/site_591.jpg",
+    "desc": "Stretching over more than 600,000 ha along the Myanmar border, the sanctuaries, which are relatively intact, contain examples of almost all the forest types of continental South-East Asia. They are home to a very diverse array of animals, including 77% of the ",
+    "shared": false
+   },
+   {
+    "id": "575",
+    "name": "Ban Chiang Archaeological Site",
+    "year": 1992,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/575",
+    "image": "https://whc.unesco.org/uploads/sites/site_575.jpg",
+    "desc": "Ban Chiang is considered the most important prehistoric settlement so far discovered in South-East Asia. It marks an important stage in human cultural, social and technological evolution. The site presents the earliest evidence of farming in the region and of ",
+    "shared": false
+   },
+   {
+    "id": "590",
+    "name": "Dong Phayayen-Khao Yai Forest Complex",
+    "year": 2005,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/590",
+    "image": "https://whc.unesco.org/uploads/sites/site_590.jpg",
+    "desc": "The Dong Phayayen-Khao Yai Forest Complex spans 230 km between Ta Phraya National Park on the Cambodian border in the east, and Khao Yai National Park in the west. The site is home to more than 800 species of fauna, including 112 mammal species (among them two",
+    "shared": false
+   },
+   {
+    "id": "1461",
+    "name": "Kaeng Krachan Forest Complex",
+    "year": 2021,
+    "category": "Natural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1461",
+    "image": "https://whc.unesco.org/uploads/sites/site_1461.jpg",
+    "desc": "The site is located along the Thailand side of the Tenasserim mountain range, part of a north-south granite and limestone mountain ridge running down the Malay Peninsula. Located at the cross-roads between the Himalayan, Indochina, and Sumatran faunal and flor",
+    "shared": false
+   },
+   {
+    "id": "1662",
+    "name": "The Ancient Town of Si Thep and its Associated Dvaravati Monuments",
+    "year": 2023,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1662",
+    "image": "https://whc.unesco.org/uploads/sites/site_1662.jpg",
+    "desc": "This is a serial property of three component parts: a distinctive twin-town site, featuring an Inner and Outer Town surrounded by moats; the massive Khao Klang Nok ancient monument; and the Khao Thamorrat Cave ancient monument. Together these sites represent t",
+    "shared": false
+   },
+   {
+    "id": "1507",
+    "name": "Phu Phrabat, a testimony to the Sīma stone tradition of the Dvaravati period",
+    "year": 2024,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1507",
+    "image": "https://whc.unesco.org/uploads/sites/site_1507.jpg",
+    "desc": "The property illustrates the Sīma stone tradition of the Dvaravati period (7th-11th centuries CE). While sacred boundary markers for areas of Theravada Buddhist monastic practice vary in materials, extensive use of stones is found only in the Khorat Plateau re",
+    "shared": false
+   },
+   {
+    "id": "1761",
+    "name": "Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat",
+    "year": 2026,
+    "category": "Cultural",
+    "danger": false,
+    "url": "https://whc.unesco.org/en/list/1761",
+    "image": "https://whc.unesco.org/uploads/sites/site_1761.jpg",
+    "desc": "Wat Phra Mahathat Woramahawihan (or Phra Mahathat monastery), located in Nakhon Si Thammarat Province in Peninsular Thailand on a narrow ridge between the Pacific and Indian oceans, has served as a major regional Buddhist centre since its founding in the 8th c",
+    "shared": false
+   }
+  ]
+ },
+ "translations": {
+  "cache": {
+   "id|en|di mana toilet?": {
+    "text": "Where's the restroom?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:28Z"
+   },
+   "id|en|berapa harganya?": {
+    "text": "How much?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:29Z"
+   },
+   "id|en|tolong, saya butuh bantuan": {
+    "text": "Please, I need help.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:31Z"
+   },
+   "id|en|saya mau ke bandara": {
+    "text": "I want to go to the airport.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:33Z"
+   },
+   "id|en|terima kasih banyak": {
+    "text": "I want to leave my luggage here",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:34Z"
+   },
+   "id|en|halo, selamat datang!": {
+    "text": "HELLO, WELCOME.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:35Z"
+   },
+   "id|en|saya tidak mengerti": {
+    "text": "I don't understand",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:36Z"
+   },
+   "id|en|sampai jumpa lagi": {
+    "text": "I'll see you.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:36Z"
+   },
+   "id|th|di mana toilet?": {
+    "text": "ห้องน้ำอยู่ไหน?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:38Z"
+   },
+   "id|th|berapa harganya?": {
+    "text": "ราคาเท่าไร?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:39Z"
+   },
+   "id|th|tolong, saya butuh bantuan": {
+    "text": "ช่วยด้วย ฉันต้องการความช่วยเหลือ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:40Z"
+   },
+   "id|th|saya mau ke bandara": {
+    "text": "ผมจะไปสนามบิน",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:41Z"
+   },
+   "id|th|terima kasih banyak": {
+    "text": "ขอบคุณมากค่ะ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:42Z"
+   },
+   "id|th|halo, selamat datang!": {
+    "text": "สวัสดี ยินดีต้อนรับ!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:44Z"
+   },
+   "id|th|saya tidak mengerti": {
+    "text": "ผมไม่เข้าใจ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:45Z"
+   },
+   "id|th|sampai jumpa lagi": {
+    "text": "แล้วพบกันใหม่",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:46Z"
+   },
+   "id|vi|di mana toilet?": {
+    "text": "Nhà vệ sinh ở đâu?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:47Z"
+   },
+   "id|vi|berapa harganya?": {
+    "text": "Giá bao nhiêu?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:48Z"
+   },
+   "id|vi|tolong, saya butuh bantuan": {
+    "text": "Làm ơn, tôi cần giúp đỡ.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:50Z"
+   },
+   "id|vi|saya mau ke bandara": {
+    "text": "Tôi muốn đến sân bay.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:51Z"
+   },
+   "id|vi|terima kasih banyak": {
+    "text": "Cảm ơn rất nhiều",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:52Z"
+   },
+   "id|vi|halo, selamat datang!": {
+    "text": "Xin chào, chào mừng bạn!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:53Z"
+   },
+   "id|vi|saya tidak mengerti": {
+    "text": "không hiểu",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:54Z"
+   },
+   "id|vi|sampai jumpa lagi": {
+    "text": "Hẹn gặp lại",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:55Z"
+   },
+   "id|ms|di mana toilet?": {
+    "text": "Di mana tandasnya?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:57Z"
+   },
+   "id|ms|berapa harganya?": {
+    "text": "Berapa harganya?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:58Z"
+   },
+   "id|ms|tolong, saya butuh bantuan": {
+    "text": "Tolong, saya perlukan bantuan",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:41:59Z"
+   },
+   "id|ms|saya mau ke bandara": {
+    "text": "Saya mahu pergi ke lapangan terbang",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:00Z"
+   },
+   "id|ms|terima kasih banyak": {
+    "text": "Terima kasih banyak-banyak",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:01Z"
+   },
+   "id|ms|halo, selamat datang!": {
+    "text": "Selamat Datang!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:02Z"
+   },
+   "id|ms|saya tidak mengerti": {
+    "text": "Saya tidak faham",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:04Z"
+   },
+   "id|ms|sampai jumpa lagi": {
+    "text": "Selamat tinggal.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:05Z"
+   },
+   "id|fil|di mana toilet?": {
+    "text": "Nasaan ang banyo?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:06Z"
+   },
+   "id|fil|berapa harganya?": {
+    "text": "Magkano ito?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:07Z"
+   },
+   "id|fil|tolong, saya butuh bantuan": {
+    "text": "Tulungan niyo po ako. Kailangan ko po ng tulong.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:08Z"
+   },
+   "id|fil|saya mau ke bandara": {
+    "text": "Gusto kong pumunta sa airport.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:10Z"
+   },
+   "id|fil|terima kasih banyak": {
+    "text": "maraming salamat kaibigan",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:10Z"
+   },
+   "id|fil|halo, selamat datang!": {
+    "text": "Wikipedia:Maligayang pagdating!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:12Z"
+   },
+   "id|fil|sampai jumpa lagi": {
+    "text": "sa muling pagkikita",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:14Z"
+   },
+   "id|km|di mana toilet?": {
+    "text": "តើបង្គន់នៅឯណា?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:15Z"
+   },
+   "id|km|berapa harganya?": {
+    "text": "តើវាមានតម្លៃប៉ុន្មាន?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:17Z"
+   },
+   "id|km|tolong, saya butuh bantuan": {
+    "text": "សូមជួយខ្ញុំផង ខ្ញុំត្រូវការជំនួយ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:18Z"
+   },
+   "id|km|saya mau ke bandara": {
+    "text": "ខ្ញុំចង់ទៅព្រលានយន្តហោះ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:20Z"
+   },
+   "id|km|terima kasih banyak": {
+    "text": "សូមអរគុណច្រើន",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:21Z"
+   },
+   "id|km|halo, selamat datang!": {
+    "text": "សួស្តី សូមស្វាគមន៍!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:23Z"
+   },
+   "id|km|saya tidak mengerti": {
+    "text": "ខ្ញុំមិនយល់ទេ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:24Z"
+   },
+   "id|km|sampai jumpa lagi": {
+    "text": "ជួបគ្នាម្តងទៀត",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:25Z"
+   },
+   "id|lo|di mana toilet?": {
+    "text": "ຫ້ອງນ້ຳຢູ່ໃສ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:27Z"
+   },
+   "id|lo|berapa harganya?": {
+    "text": "ລາຄາເທົ່າໃດ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:28Z"
+   },
+   "id|lo|tolong, saya butuh bantuan": {
+    "text": "ຊ່ວຍແດ່, ຂ້ອຍຕ້ອງການຄວາມຊ່ວຍເຫຼືອ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:29Z"
+   },
+   "id|lo|saya mau ke bandara": {
+    "text": "ຂ້ອຍຢາກໄປສະໜາມບິນ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:31Z"
+   },
+   "id|lo|terima kasih banyak": {
+    "text": "ຂອບໃຈຫຼາຍໆ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:32Z"
+   },
+   "id|lo|halo, selamat datang!": {
+    "text": "ສະບາຍດີ, ຍິນດີຕ້ອນຮັບ!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:33Z"
+   },
+   "id|lo|saya tidak mengerti": {
+    "text": "ຂ້ອຍບໍ່ເຂົ້າໃຈ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:34Z"
+   },
+   "id|lo|sampai jumpa lagi": {
+    "text": "ໂຊກດີ",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:35Z"
+   },
+   "id|my|di mana toilet?": {
+    "text": "အိမ်သာဘယ်မှာလဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:37Z"
+   },
+   "id|my|berapa harganya?": {
+    "text": "စျေးဘယ်လောက်လဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:38Z"
+   },
+   "id|my|tolong, saya butuh bantuan": {
+    "text": "ကျေးဇူးပြုပြီး ကျွန်ုပ် အကူအညီလိုပါတယ်",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:40Z"
+   },
+   "id|my|saya mau ke bandara": {
+    "text": "ကျွန်ုပ် လေဆိပ်သွားချင်ပါတယ်",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:41Z"
+   },
+   "id|my|terima kasih banyak": {
+    "text": "ကျေးဇူးအများကြီးတင်ပါတယ်",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:42Z"
+   },
+   "id|my|halo, selamat datang!": {
+    "text": "မင်္ဂလာပါ၊ ကြိုဆိုပါတယ်။",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:43Z"
+   },
+   "id|my|saya tidak mengerti": {
+    "text": "ကျွန်တော် မနားလည်ဘူး",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:45Z"
+   },
+   "id|my|sampai jumpa lagi": {
+    "text": "နောက်တစ်ကြိမ် ထပ်တွေ့ကြပါမည်",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:46Z"
+   },
+   "id|pt|di mana toilet?": {
+    "text": "Onde fica o banheiro?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:47Z"
+   },
+   "id|pt|berapa harganya?": {
+    "text": "Quanto custa?",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:48Z"
+   },
+   "id|pt|tolong, saya butuh bantuan": {
+    "text": "Por favor, preciso de ajuda.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:49Z"
+   },
+   "id|pt|saya mau ke bandara": {
+    "text": "Eu quero ir para o aeroporto.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:51Z"
+   },
+   "id|pt|terima kasih banyak": {
+    "text": "Muito obrigado.",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:52Z"
+   },
+   "id|pt|halo, selamat datang!": {
+    "text": "Olá, seja bem-vindo(a)!",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:53Z"
+   },
+   "id|pt|saya tidak mengerti": {
+    "text": "eu não entendo sua li",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:54Z"
+   },
+   "id|pt|sampai jumpa lagi": {
+    "text": "Até logo",
+    "source": "MyMemory",
+    "at": "2026-12-15T14:42:55Z"
+   },
+   "id|en|apakah wifi tersedia?": {
+    "text": "Is Wi-Fi available?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:28Z"
+   },
+   "id|en|bisakah anda memanggil taksi?": {
+    "text": "Could you call a taxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:30Z"
+   },
+   "id|en|kapan sarapan dimulai?": {
+    "text": "When does breakfast start?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:32Z"
+   },
+   "id|en|restoran halal terdekat?": {
+    "text": "Nearest halal restaurant?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:33Z"
+   },
+   "id|th|apakah wifi tersedia?": {
+    "text": "มี Wi-Fi ให้บริการหรือไม่?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:34Z"
+   },
+   "id|th|bisakah anda memanggil taksi?": {
+    "text": "คุณช่วยเรียกแท็กซี่ให้หน่อยได้ไหม?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:35Z"
+   },
+   "id|th|kapan sarapan dimulai?": {
+    "text": "อาหารเช้าเริ่มกี่โมง?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:36Z"
+   },
+   "id|th|restoran halal terdekat?": {
+    "text": "ร้านอาหารฮาลาลที่ใกล้ที่สุด?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:37Z"
+   },
+   "id|vi|apakah wifi tersedia?": {
+    "text": "Có Wi-Fi không?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:38Z"
+   },
+   "id|vi|bisakah anda memanggil taksi?": {
+    "text": "Bạn có thể gọi taxi không?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:39Z"
+   },
+   "id|vi|kapan sarapan dimulai?": {
+    "text": "Bữa sáng bắt đầu lúc mấy giờ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:41Z"
+   },
+   "id|vi|restoran halal terdekat?": {
+    "text": "Nhà hàng halal gần nhất?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:42Z"
+   },
+   "id|ms|apakah wifi tersedia?": {
+    "text": "Adakah wifi tersedia?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:43Z"
+   },
+   "id|ms|bisakah anda memanggil taksi?": {
+    "text": "Bolehkah anda memanggil teksi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:44Z"
+   },
+   "id|ms|kapan sarapan dimulai?": {
+    "text": "Bila sarapan bermula?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:45Z"
+   },
+   "id|ms|restoran halal terdekat?": {
+    "text": "Restoran halal terdekat?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:46Z"
+   },
+   "id|fil|apakah wifi tersedia?": {
+    "text": "Available ba ang wifi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:48Z"
+   },
+   "id|fil|bisakah anda memanggil taksi?": {
+    "text": "Puwede ka bang tumawag ng taxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:49Z"
+   },
+   "id|fil|kapan sarapan dimulai?": {
+    "text": "Kailan nagsisimula ang almusal?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:50Z"
+   },
+   "id|fil|restoran halal terdekat?": {
+    "text": "Ang pinakamalapit na halal na restawran?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:51Z"
+   },
+   "id|km|apakah wifi tersedia?": {
+    "text": "តើមាន Wi-Fi ដែរឬទេ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:53Z"
+   },
+   "id|km|bisakah anda memanggil taksi?": {
+    "text": "តើអ្នកអាចហៅតាក់ស៊ីបានទេ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:54Z"
+   },
+   "id|km|kapan sarapan dimulai?": {
+    "text": "តើអាហារពេលព្រឹកចាប់ផ្តើមនៅពេលណា?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:55Z"
+   },
+   "id|km|restoran halal terdekat?": {
+    "text": "ភោជនីយដ្ឋានហាឡាល់ដែលនៅជិតបំផុត?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:57Z"
+   },
+   "id|lo|apakah wifi tersedia?": {
+    "text": "ມີ Wi-Fi ບໍ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:58Z"
+   },
+   "id|lo|bisakah anda memanggil taksi?": {
+    "text": "ທ່ານສາມາດໂທຫາລົດແທັກຊີໄດ້ບໍ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:59Z"
+   },
+   "id|lo|kapan sarapan dimulai?": {
+    "text": "ອາຫານເຊົ້າເລີ່ມຕົ້ນເວລາໃດ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:00Z"
+   },
+   "id|lo|restoran halal terdekat?": {
+    "text": "ຮ້ານອາຫານຮາລານທີ່ໃກ້ທີ່ສຸດ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:02Z"
+   },
+   "id|my|apakah wifi tersedia?": {
+    "text": "Wifi ရှိပါသလား။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:03Z"
+   },
+   "id|my|bisakah anda memanggil taksi?": {
+    "text": "တက္ကစီတစ်စီး ခေါ်ပေးနိုင်မလား။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:04Z"
+   },
+   "id|my|kapan sarapan dimulai?": {
+    "text": "မနက်စာ ဘယ်အချိန် စစားရမလဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:05Z"
+   },
+   "id|my|restoran halal terdekat?": {
+    "text": "အနီးဆုံး ဟာလာစားသောက်ဆိုင်က ဘယ်မှာလဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:07Z"
+   },
+   "id|pt|apakah wifi tersedia?": {
+    "text": "Há Wi-Fi disponível?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:08Z"
+   },
+   "id|pt|bisakah anda memanggil taksi?": {
+    "text": "Você pode chamar um táxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:09Z"
+   },
+   "id|pt|kapan sarapan dimulai?": {
+    "text": "A que horas começa o café da manhã?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:10Z"
+   },
+   "id|pt|restoran halal terdekat?": {
+    "text": "Qual é o restaurante halal mais próximo?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:11Z"
+   }
+  },
+  "from": "id",
+  "targets": [
+   "en",
+   "th",
+   "vi",
+   "ms",
+   "fil",
+   "km",
+   "lo",
+   "my",
+   "pt"
+  ],
+  "azureActive": false,
+  "updatedAt": "2026-12-15T15:04:11Z"
+ },
+ "flights": {},
+ "weather": {
+  "thailand": {
+   "temp": 29.3,
+   "feels": 37.3,
+   "hum": 88,
+   "wind": 1.3,
+   "code": 3,
+   "rain": 0,
+   "rainToday": 67,
+   "tmax": 33.2,
+   "tmin": 25.1,
+   "sunrise": "2026-12-14T23:33:17+00:00",
+   "sunset": "2026-12-15T10:52:40+00:00",
+   "offset": 7.0,
+   "timezone": "Asia/Bangkok",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "indonesia": {
+   "temp": 26.4,
+   "feels": 31.2,
+   "hum": 87,
+   "wind": 8.5,
+   "code": 51,
+   "rain": 35,
+   "rainToday": 100,
+   "tmax": 31.8,
+   "tmin": 25.0,
+   "sunrise": "2026-12-14T21:55:18+00:00",
+   "sunset": "2026-12-15T10:32:51+00:00",
+   "offset": 8.0,
+   "timezone": "Asia/Makassar",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "malaysia": {
+   "temp": 27.2,
+   "feels": 33.8,
+   "hum": 92,
+   "wind": 4.2,
+   "code": 3,
+   "rain": 18,
+   "rainToday": 100,
+   "tmax": 33.4,
+   "tmin": 24.1,
+   "sunrise": "2026-12-14T23:09:54+00:00",
+   "sunset": "2026-12-15T11:06:32+00:00",
+   "offset": 8.0,
+   "timezone": "Asia/Kuala_Lumpur",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "singapura": {
+   "temp": 25.8,
+   "feels": 30.9,
+   "hum": 94,
+   "wind": 10.2,
+   "code": 3,
+   "rain": 16,
+   "rainToday": 96,
+   "tmax": 34.5,
+   "tmin": 25.8,
+   "sunrise": "2026-12-14T22:58:04+00:00",
+   "sunset": "2026-12-15T11:01:04+00:00",
+   "offset": 8.0,
+   "timezone": "Asia/Singapore",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "filipina": {
+   "temp": 27.4,
+   "feels": 32.1,
+   "hum": 73,
+   "wind": 2.0,
+   "code": 1,
+   "rain": 2,
+   "rainToday": 59,
+   "tmax": 33.0,
+   "tmin": 25.0,
+   "sunrise": "2026-12-14T22:12:53+00:00",
+   "sunset": "2026-12-15T09:29:11+00:00",
+   "offset": 8.0,
+   "timezone": "Asia/Manila",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "vietnam": {
+   "temp": 28.0,
+   "feels": 32.6,
+   "hum": 76,
+   "wind": 6.7,
+   "code": 2,
+   "rain": 0,
+   "rainToday": 18,
+   "tmax": 34.7,
+   "tmin": 25.9,
+   "sunrise": "2026-12-14T23:03:09+00:00",
+   "sunset": "2026-12-15T10:33:11+00:00",
+   "offset": 7.0,
+   "timezone": "Asia/Ho_Chi_Minh",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "kamboja": {
+   "temp": 26.3,
+   "feels": 30.8,
+   "hum": 79,
+   "wind": 4.0,
+   "code": 2,
+   "rain": 0,
+   "rainToday": 2,
+   "tmax": 32.8,
+   "tmin": 25.0,
+   "sunrise": "2026-12-14T23:19:08+00:00",
+   "sunset": "2026-12-15T10:39:56+00:00",
+   "offset": 7.0,
+   "timezone": "Asia/Phnom_Penh",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "laos": {
+   "temp": 23.0,
+   "feels": 27.1,
+   "hum": 87,
+   "wind": 1.0,
+   "code": 0,
+   "rain": 0,
+   "rainToday": 36,
+   "tmax": 29.5,
+   "tmin": 20.4,
+   "sunrise": "2026-12-14T23:38:13+00:00",
+   "sunset": "2026-12-15T10:34:37+00:00",
+   "offset": 7.0,
+   "timezone": "Asia/Vientiane",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "myanmar": {
+   "temp": 25.1,
+   "feels": 27.6,
+   "hum": 73,
+   "wind": 8.6,
+   "code": 0,
+   "rain": 0,
+   "rainToday": 0,
+   "tmax": 32.1,
+   "tmin": 21.5,
+   "sunrise": "2026-12-14T23:56:18+00:00",
+   "sunset": "2026-12-15T11:04:28+00:00",
+   "offset": 6.5,
+   "timezone": "Asia/Yangon",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "brunei": {
+   "temp": 29.1,
+   "feels": 34.9,
+   "hum": 82,
+   "wind": 9.2,
+   "code": 3,
+   "rain": 29,
+   "rainToday": 71,
+   "tmax": 32.5,
+   "tmin": 26.1,
+   "sunrise": "2026-12-14T22:19:54+00:00",
+   "sunset": "2026-12-15T10:10:30+00:00",
+   "offset": 8.0,
+   "timezone": "Asia/Brunei",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "timorleste": {
+   "temp": 27.0,
+   "feels": 34.4,
+   "hum": 96,
+   "wind": 1.5,
+   "code": 2,
+   "rain": 6,
+   "rainToday": 40,
+   "tmax": 31.4,
+   "tmin": 26.0,
+   "sunrise": "2026-12-14T21:14:06+00:00",
+   "sunset": "2026-12-15T09:51:19+00:00",
+   "offset": 9.0,
+   "timezone": "Asia/Dili",
+   "at": "2026-12-15T15:04:12Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  }
+ },
+ "timezones": {
+  "thailand": {
+   "iana": "Asia/Bangkok",
+   "iso2": "TH",
+   "offsetHours": 7.0,
+   "abbr": "+07",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "indonesia": {
+   "iana": "Asia/Makassar",
+   "iso2": "ID",
+   "offsetHours": 8.0,
+   "abbr": "WITA",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "vietnam": {
+   "iana": "Asia/Ho_Chi_Minh",
+   "iso2": "VN",
+   "offsetHours": 7.0,
+   "abbr": "+07",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "malaysia": {
+   "iana": "Asia/Kuala_Lumpur",
+   "iso2": "MY",
+   "offsetHours": 8.0,
+   "abbr": "+08",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "singapura": {
+   "iana": "Asia/Singapore",
+   "iso2": "SG",
+   "offsetHours": 8.0,
+   "abbr": "+08",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "filipina": {
+   "iana": "Asia/Manila",
+   "iso2": "PH",
+   "offsetHours": 8.0,
+   "abbr": "PST",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "kamboja": {
+   "iana": "Asia/Phnom_Penh",
+   "iso2": "KH",
+   "offsetHours": 7.0,
+   "abbr": "+07",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "laos": {
+   "iana": "Asia/Vientiane",
+   "iso2": "LA",
+   "offsetHours": 7.0,
+   "abbr": "+07",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "myanmar": {
+   "iana": "Asia/Yangon",
+   "iso2": "MM",
+   "offsetHours": 6.5,
+   "abbr": "+0630",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "brunei": {
+   "iana": "Asia/Brunei",
+   "iso2": "BN",
+   "offsetHours": 8.0,
+   "abbr": "+08",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  },
+  "timorleste": {
+   "iana": "Asia/Dili",
+   "iso2": "TL",
+   "offsetHours": 9.0,
+   "abbr": "+09",
+   "dst": false,
+   "at": "2026-12-15T15:04:15Z"
+  }
+ },
+ "holidays": {
+  "indonesia": {
+   "code": "ID",
+   "year": 2027,
+   "items": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "localName": "Good Friday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-28",
+     "name": "Easter Sunday",
+     "localName": "Easter Sunday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-01",
+     "name": "Labour Day",
+     "localName": "Labour Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-06",
+     "name": "Ascension Day",
+     "localName": "Ascension Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-06-01",
+     "name": "Pancasila Day",
+     "localName": "Pancasila Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-17",
+     "name": "Independence Day",
+     "localName": "Independence Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "name": "Christmas Day",
+     "localName": "Christmas Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    }
+   ],
+   "count": 8
+  },
+  "vietnam": {
+   "code": "VN",
+   "year": 2027,
+   "items": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-30",
+     "name": "Reunification Day",
+     "localName": "Reunification Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-01",
+     "name": "Labour Day",
+     "localName": "Labour Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-09-02",
+     "name": "National Day",
+     "localName": "National Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  "singapura": {
+   "code": "SG",
+   "year": 2027,
+   "items": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-02-06",
+     "name": "Chinese New Year",
+     "localName": "Chinese New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-02-07",
+     "name": "Chinese New Year",
+     "localName": "Chinese New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-10",
+     "name": "Hari Raya Puasa",
+     "localName": "Hari Raya Puasa",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "localName": "Good Friday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-01",
+     "name": "Labour Day",
+     "localName": "Labour Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-17",
+     "name": "Hari Raya Haji",
+     "localName": "Hari Raya Haji",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-20",
+     "name": "Vesak Day",
+     "localName": "Vesak Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-09",
+     "name": "National Day",
+     "localName": "National Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-28",
+     "name": "Deepavali",
+     "localName": "Deepavali",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "name": "Christmas Day",
+     "localName": "Christmas Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    }
+   ],
+   "count": 11
+  },
+  "filipina": {
+   "code": "PH",
+   "year": 2027,
+   "items": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-02-06",
+     "name": "Chinese New Year",
+     "localName": "Chinese New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-25",
+     "name": "Maundy Thursday",
+     "localName": "Maundy Thursday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-26",
+     "name": "Good Friday",
+     "localName": "Good Friday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-27",
+     "name": "Holy Saturday",
+     "localName": "Holy Saturday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-09",
+     "name": "Day of Valor",
+     "localName": "Day of Valor",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-01",
+     "name": "Labour Day",
+     "localName": "Labour Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-06-12",
+     "name": "Independence Day",
+     "localName": "Independence Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-21",
+     "name": "Ninoy Aquino Day",
+     "localName": "Ninoy Aquino Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-30",
+     "name": "National Heroes Day",
+     "localName": "National Heroes Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-31",
+     "name": "All Saints' Day Eve",
+     "localName": "All Saints' Day Eve",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-01",
+     "name": "All Saints' Day",
+     "localName": "All Saints' Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-30",
+     "name": "Bonifacio Day",
+     "localName": "Bonifacio Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-08",
+     "name": "Feast of the Immaculate Conception of Mary",
+     "localName": "Feast of the Immaculate Conception of Mary",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-24",
+     "name": "Christmas Eve",
+     "localName": "Christmas Eve",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-25",
+     "name": "Christmas Day",
+     "localName": "Christmas Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-30",
+     "name": "Rizal Day",
+     "localName": "Rizal Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-31",
+     "name": "Last Day of The Year",
+     "localName": "Last Day of The Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    }
+   ],
+   "count": 18
+  },
+  "kamboja": {
+   "code": "KH",
+   "year": 2027,
+   "items": [
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day",
+     "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-01-07",
+     "name": "Victory over Genocide Day",
+     "localName": "Victory over Genocide Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "International Women's Day",
+     "localName": "International Women's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-14",
+     "name": "Khmer New Year",
+     "localName": "Khmer New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-15",
+     "name": "Khmer New Year",
+     "localName": "Khmer New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-04-16",
+     "name": "Khmer New Year",
+     "localName": "Khmer New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-01",
+     "name": "Labour Day",
+     "localName": "Labour Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-14",
+     "name": "King Sihamoni's Birthday",
+     "localName": "King Sihamoni's Birthday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-24",
+     "name": "Royal Ploughing Ceremony",
+     "localName": "Royal Ploughing Ceremony",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-06-18",
+     "name": "Queen Mother's Birthday",
+     "localName": "Queen Mother's Birthday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-09-24",
+     "name": "Constitution Day",
+     "localName": "Constitution Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-09-29",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-09-30",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-01",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-15",
+     "name": "Commemoration Day of the King's Father",
+     "localName": "Commemoration Day of the King's Father",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-29",
+     "name": "Coronation Day of King Sihamoni",
+     "localName": "Coronation Day of King Sihamoni",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-09",
+     "name": "National Independence Day",
+     "localName": "National Independence Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-12",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-13",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-11-14",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-12-29",
+     "name": "Cambodia Peace Day",
+     "localName": "Cambodia Peace Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    }
+   ],
+   "count": 21
+  }
+ },
+ "updated": {
+  "hotels": "2026-12-15T15:02:22Z",
+  "culture": "2026-12-15T15:02:22Z",
+  "unesco": "2026-12-15T15:02:22Z",
+  "translate": "2026-12-15T15:02:22Z",
+  "weather": "2026-12-15T15:02:22Z",
+  "timezones": "2026-12-15T15:02:22Z",
+  "holidays": "2026-12-15T15:02:22Z",
+  "worldbank": "2026-12-15T15:02:22Z"
+ },
+ "tzdataVersion": "2026f",
+ "hotelsUpdated": "2026-12-15T15:02:22Z",
+ "cultureUpdated": "2026-12-15T15:02:22Z"
 };
