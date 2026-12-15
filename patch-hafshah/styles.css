@@ -1089,6 +1089,39 @@ img{display:block}
 .gd-group__ic .cvi{width:28px;height:28px}
 .gd-group>header:has(.cvi){align-items:center}
 @media (min-width:768px){ .cvi--main{width:64px} .rg-cat__ic .cvi{width:28px;height:28px} }
+
+/* ===== autentikasi (gerbang Masuk/Daftar) ===== */
+.splash__content{max-width:540px;margin:0 auto}
+.auth-card{
+  background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;
+  padding:18px 18px 20px;text-align:left;box-shadow:var(--shadow-lg);
+  max-height:64dvh;overflow-y:auto;
+}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream-2);border-radius:999px;padding:5px;margin-bottom:16px}
+.auth-tab{height:42px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
+.auth-tab.is-active{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(35,110,104,.25)}
+.auth-form h2{font-size:19px;margin-bottom:5px;color:var(--teal-deep)}
+.auth-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.auth-field input{background:var(--cream)}
+.auth-msg{font-size:12.5px;line-height:1.5;color:#9c3722;background:#fdeeeb;border:1px solid #f3c9be;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.auth-msg[hidden]{display:none}
+.auth-card .btn{margin-top:2px}
+@media (min-width:768px){.auth-card{padding:24px}}
+
+/* ===== nama pengguna + keluar di header ===== */
+.user-chip{
+  display:flex;align-items:center;gap:7px;height:34px;padding:0 6px 0 5px;margin-right:4px;
+  border-radius:999px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 16px rgba(18,33,31,.06);max-width:176px;flex:none;
+}
+.user-chip[hidden]{display:none}
+.user-chip__avatar{width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.user-chip__name{font-size:12px;font-weight:600;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip__out{font-size:11px;font-weight:700;color:var(--orange-2);padding:4px 6px;flex:none}
+.app.dark .user-chip{background:#1a2725;border-color:rgba(255,255,255,.08)}
+.app.dark .user-chip__name{color:#f2ede4}
+@media (max-width:400px){.user-chip__name{max-width:44px}}
+
 /* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
 .fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
 .fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}

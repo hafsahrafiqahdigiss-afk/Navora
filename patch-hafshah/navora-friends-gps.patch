@@ -1,883 +1,816 @@
-From b9a3824c813a2ae5c50d1cbee62a2f3f98f76bc3 Mon Sep 17 00:00:00 2001
-From: Codebuff <noreply@codebuff.com>
-Date: Tue, 15 Dec 2026 03:49:08 +0000
-Subject: [PATCH 1/2] feat: Cari Teman + GPS Supabase, tombol lokasi saya,
- timeout cuaca (friends-patch)
+From 857dde8fb4bf21e3826c727adc24912ed14431f4 Mon Sep 17 00:00:00 2001
+From: navora-bot <bot@example.com>
+Date: Tue, 15 Dec 2026 06:45:54 +0000
+Subject: [PATCH] feat: gerbang Masuk/Daftar + tab dikembalikan, Wilayah jadi
+ Jurnal Traveler (auth1-applied)
 
 ---
- app.js                      | 314 +++++++++++++++++++++++++++++++++++-
- index.html                  |  17 ++
- styles.css                  |  31 ++++
- supabase-update-friends.sql | 259 +++++++++++++++++++++++++++++
- 4 files changed, 617 insertions(+), 4 deletions(-)
- create mode 100644 supabase-update-friends.sql
+ .github/workflows/nav-auth.yml |  24 --
+ app.js                         | 468 +++++++++------------------------
+ index.html                     |  62 +++--
+ styles.css                     |  63 ++---
+ 4 files changed, 190 insertions(+), 427 deletions(-)
+ delete mode 100644 .github/workflows/nav-auth.yml
 
+diff --git a/.github/workflows/nav-auth.yml b/.github/workflows/nav-auth.yml
+deleted file mode 100644
+index b8b316c..0000000
+--- a/.github/workflows/nav-auth.yml
++++ /dev/null
+@@ -1,24 +0,0 @@
+-name: nav-auth1
+-on:
+-  push:
+-    branches: [main]
+-permissions:
+-  contents: write
+-jobs:
+-  apply:
+-    if: ${{ !contains(github.event.head_commit.message, 'auth1-applied') }}
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: actions/checkout@v4
+-      - name: Download auth1 files
+-        run: |
+-          for f in index.html app.js styles.css; do
+-            curl -fsSL "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-auth1/49f7ed14/$f.gz" -o "$f.gz"
+-            gunzip -f "$f.gz"
+-          done
+-          git config user.name "navora-bot"
+-          git config user.email "bot@example.com"
+-          git rm -f .github/workflows/nav-auth.yml
+-          git add index.html app.js styles.css
+-          git commit -m "feat: gerbang Masuk/Daftar + tab dikembalikan, Wilayah jadi Jurnal Traveler (auth1-applied)"
+-          git push
 diff --git a/app.js b/app.js
-index 6db153c..85a9097 100644
+index da2ceaa..b1000d9 100644
 --- a/app.js
 +++ b/app.js
-@@ -465,7 +465,9 @@ async function loadLiveWeather() {
+@@ -12,6 +12,17 @@ const I18N = {
+     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profil',
+     'splash.login': 'Masuk', 'splash.register': 'Daftar',
+     'splash.guest': 'atau lanjut sebagai Tamu <span>→</span>',
++    'auth.signin': 'Masuk', 'auth.signup': 'Daftar',
++    'auth.signinTitle': 'Selamat datang kembali', 'auth.signupTitle': 'Buat akun baru',
++    'auth.signinSub': 'Masuk untuk melanjutkan perjalananmu di NAVORA.',
++    'auth.signupSub': 'Daftar gratis untuk menyimpan destinasi dan catatan perjalananmu.',
++    'auth.name': 'Nama Lengkap', 'auth.email': 'Email / Username', 'auth.pass': 'Kata Sandi',
++    'auth.registerBtn': 'Daftar Sekarang', 'auth.logout': 'Keluar',
++    'auth.errFields': 'Semua kolom wajib diisi. Nama, email/username, dan kata sandi tidak boleh kosong.',
++    'auth.errDup': 'Email/username ini sudah terdaftar. Silakan masuk.',
++    'auth.errBad': 'Akun belum terdaftar atau kata sandi salah. Silakan daftar terlebih dahulu.',
++    'auth.okRegister': 'Akun berhasil dibuat. Kamu sudah masuk.',
++    'auth.welcome': 'Selamat datang, {n}',
+     'search.ph': 'Cari negara atau destinasi...',
+     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
+     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
+@@ -75,13 +86,13 @@ const I18N = {
+     'set.data': 'Data & Penyimpanan', 'set.help': 'Bantuan & Dukungan', 'set.about': 'Tentang NAVORA',
+     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
+     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
+-    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Wilayah & Daerah', 'detail.culture': 'Budaya & Kuliner',
++    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Jurnal Traveler', 'detail.culture': 'Budaya & Kuliner',
+     'detail.localCulture': 'Budaya khas {c}',
+     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
+     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
+     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
+     'detail.plan': 'Rencanakan Perjalanan',
+-    'gd.regions': 'Wilayah & Daerah',
++    'gd.regions': 'Jurnal Traveler',
+     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.culture': 'Kuliner & Budaya',
+     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
+     'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
+@@ -151,6 +162,17 @@ const I18N = {
+     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profile',
+     'splash.login': 'Sign in', 'splash.register': 'Sign up',
+     'splash.guest': 'or continue as a Guest <span>→</span>',
++    'auth.signin': 'Sign in', 'auth.signup': 'Sign up',
++    'auth.signinTitle': 'Welcome back', 'auth.signupTitle': 'Create a new account',
++    'auth.signinSub': 'Sign in to continue your trip in NAVORA.',
++    'auth.signupSub': 'Register free to save destinations and trip notes.',
++    'auth.name': 'Full name', 'auth.email': 'Email / Username', 'auth.pass': 'Password',
++    'auth.registerBtn': 'Sign up now', 'auth.logout': 'Sign out',
++    'auth.errFields': 'All fields are required. Name, email/username and password cannot be empty.',
++    'auth.errDup': 'This email/username is already registered. Please sign in.',
++    'auth.errBad': 'Account not registered or password is wrong. Please register first.',
++    'auth.okRegister': 'Account created. You are signed in.',
++    'auth.welcome': 'Welcome, {n}',
+     'search.ph': 'Search country or destination...',
+     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
+     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
+@@ -214,13 +236,13 @@ const I18N = {
+     'set.data': 'Data & Storage', 'set.help': 'Help & Support', 'set.about': 'About NAVORA',
+     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
+     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
+-    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Regions & Areas', 'detail.culture': 'Culture & Food',
++    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Traveler Journal', 'detail.culture': 'Culture & Food',
+     'detail.localCulture': 'Local culture of {c}',
+     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
+     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
+     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
+     'detail.plan': 'Plan a Trip',
+-    'gd.regions': 'Regions & Areas',
++    'gd.regions': 'Traveler Journal',
+     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.culture': 'Food & Culture',
+     'rg.searchPh': 'Search region, food, tradition...',
+     'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
+@@ -465,9 +487,7 @@ async function loadLiveWeather() {
      '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
      '&timezone=auto&forecast_days=7';
    try {
--    const res = await fetch(url, { cache: 'no-store' });
-+    const ctrl = new AbortController();
-+    const timer = setTimeout(() => ctrl.abort(), 12000);
-+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(timer));
+-    const ctrl = new AbortController();
+-    const timer = setTimeout(() => ctrl.abort(), 12000);
+-    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(timer));
++    const res = await fetch(url, { cache: 'no-store' });
      if (!res.ok) throw new Error('HTTP ' + res.status);
      const json = await res.json();
      const list = Array.isArray(json) ? json : [json];
-@@ -952,6 +954,9 @@ function initMap() {
+@@ -874,11 +894,99 @@ function closeSheet() {
+ /* ============================================================
+    SPLASH & TAB
+    ============================================================ */
+-$$('[data-enter]').forEach(b => b.addEventListener('click', () => {
++/* ============================================================
++   AUTENTIKASI (Daftar / Masuk) — gerbang utama, data di perangkat ini
++   Akun: localStorage 'navora:users' (kata sandi disimpan sebagai sidik jari singkat)
++   Sesi: localStorage 'navora:session' = email pengguna yang sedang masuk
++   ============================================================ */
++const AUTH_USERS_KEY = 'navora:users';
++const AUTH_SESSION_KEY = 'navora:session';
++function authUsers() { const u = loadJSON(AUTH_USERS_KEY, []); return Array.isArray(u) ? u : []; }
++function authHash(s) {
++  let h = 5381; const str = String(s);
++  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
++  return 'h' + h.toString(36);
++}
++function authFind(email) {
++  const e = String(email || '').trim().toLowerCase();
++  return authUsers().find(u => u.email === e) || null;
++}
++function currentUser() {
++  try { const e = localStorage.getItem(AUTH_SESSION_KEY); return e ? authFind(e) : null; } catch { return null; }
++}
++function setSession(email) {
++  try { email ? localStorage.setItem(AUTH_SESSION_KEY, email) : localStorage.removeItem(AUTH_SESSION_KEY); } catch {}
++}
++function authMsg(which, text) {
++  const el = which === 'up' ? $('#suMsg') : $('#siMsg');
++  if (!el) return;
++  el.hidden = !text;
++  el.textContent = text || '';
++}
++function showAuthMode(mode) {
++  const up = mode === 'signup';
++  const si = $('#signinForm'), su = $('#signupForm');
++  if (!si || !su) return;
++  si.hidden = up; su.hidden = !up;
++  $('#authTabIn').classList.toggle('is-active', !up);
++  $('#authTabUp').classList.toggle('is-active', up);
++  authMsg('in'); authMsg('up');
++}
++function syncUserUI(user) {
++  const chip = $('#userChip');
++  if (chip) chip.hidden = !user;
++  if (!user) return;
++  const name = user.name || user.email;
++  const cn = $('#userChipName'); if (cn) cn.textContent = name;
++  const av = $('#userChipAvatar'); if (av) av.textContent = name.trim().charAt(0).toUpperCase() || '?';
++  const pn = $('#profileName'); if (pn) pn.textContent = name;
++  const pe = $('#profileEmail'); if (pe) pe.textContent = user.email;
++  if (!loadJSON('navora:name', '')) saveJSON('navora:name', name);
++}
++function enterApp(user) {
++  if (!user) return;
++  setSession(user.email);
++  syncUserUI(user);
+   $('#splash').classList.add('is-hidden');
+   $('#main').hidden = false;
+   setTimeout(() => { if (map) map.invalidateSize(); }, 120);
+-}));
++}
++function exitApp(notify) {
++  if (notify) toast(t('toast.signedOut'));
++  setSession(null);
++  syncUserUI(null);
++  $('#main').hidden = true;
++  $('#splash').classList.remove('is-hidden');
++  showAuthMode('signin');
++  showTab('peta');
++}
++$$('.auth-tab').forEach(b => b.addEventListener('click', () => showAuthMode(b.dataset.authmode)));
++$('#signupForm').addEventListener('submit', e => {
++  e.preventDefault();
++  const name = $('#suName').value.trim();
++  const email = $('#suEmail').value.trim().toLowerCase();
++  const pass = $('#suPass').value;
++  if (!name || !email || !pass) return authMsg('up', t('auth.errFields'));
++  if (authFind(email)) { authMsg('up', t('auth.errDup')); return; }
++  const users = authUsers();
++  users.push({ name, email, pass: authHash(pass), at: Date.now() });
++  saveJSON(AUTH_USERS_KEY, users);
++  const user = authFind(email);
++  enterApp(user);
++  toast(fill(t('auth.welcome'), { n: name }));
++});
++$('#signinForm').addEventListener('submit', e => {
++  e.preventDefault();
++  const email = $('#siEmail').value.trim().toLowerCase();
++  const pass = $('#siPass').value;
++  if (!email || !pass) return authMsg('in', t('auth.errFields'));
++  const user = authFind(email);
++  if (!user || user.pass !== authHash(pass)) { authMsg('in', t('auth.errBad')); return; }
++  enterApp(user);
++  toast(fill(t('auth.welcome'), { n: user.name || user.email }));
++});
++const logoutTopBtn = $('#logoutBtnTop');
++if (logoutTopBtn) logoutTopBtn.addEventListener('click', () => exitApp(true));
+ 
+ $$('.tab').forEach(tb => tb.addEventListener('click', () => showTab(tb.dataset.view)));
+ $('#bellBtn').addEventListener('click', () => toast(t('toast.noNotif')));
+@@ -954,9 +1062,6 @@ function initMap() {
      markers[p.key] = m;
    });
  
-+  if (typeof frFriendLayer !== 'undefined' && frFriendLayer) frFriendLayer.addTo(map);
-+  if (typeof onMapReady === 'function') onMapReady(map);
-+
+-  if (typeof frFriendLayer !== 'undefined' && frFriendLayer) frFriendLayer.addTo(map);
+-  if (typeof onMapReady === 'function') onMapReady(map);
+-
    setTimeout(() => {
      if (map) map.invalidateSize();
      const active = MAP_POINTS.find(p => p.key === state.map);
-@@ -986,8 +991,13 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
+@@ -991,13 +1096,8 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key
  $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
  $('#zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
  $('#locateBtn').addEventListener('click', () => {
--  const p = MAP_POINTS.find(x => x.key === state.map) || MAP_POINTS[0];
-   if (!map) return;
-+  if (typeof frMyPos !== 'undefined' && frMyPos) {
-+    map.flyTo([frMyPos.lat, frMyPos.lng], 13, { duration: .8 });
-+    toast('Ini lokasi GPS Anda.');
-+    return;
-+  }
-+  const p = MAP_POINTS.find(x => x.key === state.map) || MAP_POINTS[0];
+-  if (!map) return;
+-  if (typeof frMyPos !== 'undefined' && frMyPos) {
+-    map.flyTo([frMyPos.lat, frMyPos.lng], 13, { duration: .8 });
+-    toast('Ini lokasi GPS Anda.');
+-    return;
+-  }
+   const p = MAP_POINTS.find(x => x.key === state.map) || MAP_POINTS[0];
++  if (!map) return;
    map.flyTo([p.lat, p.lng], 5, { duration: .8 });
    toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
  });
-@@ -2778,8 +2788,8 @@ async function admOpenPanel() {
+@@ -2518,12 +2618,7 @@ $$('.setting[data-soon-key]').forEach(b => b.addEventListener('click', () => {
+ }));
+ 
+ $$('[data-back-to-map]').forEach(b => b.addEventListener('click', () => showTab('peta')));
+-$('#logoutBtn').addEventListener('click', () => {
+-  $('#main').hidden = true;
+-  $('#splash').classList.remove('is-hidden');
+-  showTab('peta');
+-  toast(t('toast.signedOut'));
+-});
++$('#logoutBtn').addEventListener('click', () => exitApp(true));
+ 
+ /* ============================================================
+    PENERJEMAH
+@@ -2788,8 +2883,8 @@ async function admOpenPanel() {
    if (!sb) return admShowLogin();
    const { data: { user } } = await sb.auth.getUser();
    if (!user) return admShowLogin();
--  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
--  if (error || !prof || !prof.is_admin) {
-+  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
-+  if (error || !isAdmin) {
+-  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
+-  if (error || !isAdmin) {
++  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
++  if (error || !prof || !prof.is_admin) {
      await sb.auth.signOut();
      return admShowLogin('Akun ini bukan admin.');
    }
-@@ -2948,6 +2958,300 @@ function admClose() {
+@@ -2958,323 +3053,6 @@ function admClose() {
    star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
  })();
  
-+
-+/* ============================================================
-+   CARI TEMAN + GPS (patch dari Navora Next.js → Supabase)
-+   - Cari akun lewat RPC search_profiles (email orang lain tidak pernah terbaca)
-+   - friendships: pending → accepted; hanya accepted yang berbagi GPS
-+   - locations: sharing=false membuat lat/lng NULL (tidak terlihat teman)
-+   - Polling 30 dtk, berhenti saat tab disembunyikan. GPS kirim maks.
-+     tiap 12 dtk bila posisi berubah.
-+   ============================================================ */
-+let frUser = null;
-+let frRows = [];
-+let frSharing = false;
-+let frMyPos = null;
-+let frWatchId = null;
-+let frLastSent = 0;
-+let frLastPos = null;
-+let frSending = false;
-+let frTimer = null;
-+let frSearchTimer = null;
-+let frSeq = 0;
-+let frMapRef = null;
-+let frFriendLayer = null;
-+let frMeMarker = null;
-+let frMarkers = {};
-+
-+function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
-+function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
-+function frInitials(name) {
-+  const s = String(name || '?').trim();
-+  const parts = s.split(/[\s@.]+/).filter(Boolean);
-+  return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
-+}
-+function frName(p) { return (p && p.display_name) || 'Teman'; }
-+function frSetSwitch(on, disabled) {
-+  const sw = $('#gpsToggle');
-+  if (!sw) return;
-+  sw.setAttribute('aria-checked', on ? 'true' : 'false');
-+  sw.disabled = !!disabled;
-+}
-+function frStatusOf(otherId) {
-+  const r = frRows.find(x => x.requester_id === otherId || x.addressee_id === otherId);
-+  if (!r) return 'none';
-+  if (r.status === 'accepted') return 'accepted';
-+  return r.requester_id === frUser.id ? 'pending_out' : 'pending_in';
-+}
-+
-+function frRenderPins(friends) {
-+  if (!frMapRef || typeof L === 'undefined' || !frFriendLayer) return;
-+  frFriendLayer.clearLayers();
-+  frMarkers = {};
-+  (friends || []).forEach(f => {
-+    if (f.lat == null || f.lng == null) return;
-+    const icon = L.divIcon({
-+      className: 'navora-friend-pin',
-+      html: '<div class="friend-pin">' + esc(frInitials(f.name)) + '</div>',
-+      iconSize: [34, 34], iconAnchor: [17, 17],
-+    });
-+    const m = L.marker([f.lat, f.lng], { icon }).addTo(frFriendLayer)
-+      .bindPopup('<b>' + esc(f.name) + '</b>' + (f.updated_at ? '<br><small>Terakhir ' + esc(String(f.updated_at).replace('T', ' ').slice(0, 16)) + '</small>' : ''));
-+    frMarkers[f.id] = m;
-+  });
-+}
-+function frRenderMe() {
-+  if (!frMapRef || typeof L === 'undefined') return;
-+  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
-+  if (frMyPos) {
-+    const icon = L.divIcon({ className: 'navora-me-pin', html: '<div class="me-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
-+    frMeMarker = L.marker([frMyPos.lat, frMyPos.lng], { icon }).addTo(frMapRef).bindPopup('Lokasi saya (GPS menyala)');
-+  }
-+}
-+function onMapReady(mapInst) {
-+  frMapRef = mapInst;
-+  if (typeof L !== 'undefined' && mapInst) {
-+    if (frFriendLayer) { try { frFriendLayer.remove(); } catch {} }
-+    frFriendLayer = L.layerGroup().addTo(mapInst);
-+  }
-+  if (frFriendLayer && frLastFriends.length) frRenderPins(frLastFriends);
-+  frRenderMe();
-+}
-+let frLastFriends = [];
-+
-+async function frLoadFriends() {
-+  if (!sb || !frUser) return [];
-+  const me = frUser.id;
-+  const seq = ++frSeq;
-+  const [fr, loc] = await Promise.all([
-+    sb.from('friendships').select('requester_id,addressee_id,status').or('requester_id.eq.' + me + ',addressee_id.eq.' + me),
-+    sb.from('locations').select('user_id,lat,lng,sharing,updated_at').eq('sharing', true),
-+  ]);
-+  if (seq !== frSeq) return frLastFriends;
-+  frRows = fr.data || [];
-+  const acceptedIds = [];
-+  frRows.forEach(r => { if (r.status === 'accepted') acceptedIds.push(r.requester_id === me ? r.addressee_id : r.requester_id); });
-+  let profs = [];
-+  if (acceptedIds.length) {
-+    const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
-+    profs = pr.data || [];
-+  }
-+  const locBy = {};
-+  (loc.data || []).forEach(l => { locBy[l.user_id] = l; });
-+  const freshAfter = Date.now() - 10 * 60 * 1000;
-+  const friends = acceptedIds.map(id => {
-+    const p = profs.find(x => x.id === id) || {};
-+    const l = locBy[id] || {};
-+    const fresh = l.updated_at && Date.parse(l.updated_at) > freshAfter;
-+    return { id, name: frName(p), lat: fresh ? (l.lat ?? null) : null, lng: fresh ? (l.lng ?? null) : null, updated_at: l.updated_at || null };
-+  });
-+  frLastFriends = friends;
-+  frRenderPins(friends);
-+  frRenderFriendList(friends);
-+  await frRenderIncoming();
-+  return friends;
-+}
-+
-+function frRowHtml(p, btns) {
-+  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p))) + '</span>' +
-+    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
-+}
-+function frRenderFriendList(friends) {
-+  const box = $('#friendList'); if (!box) return;
-+  if (!friends.length) { box.innerHTML = ''; return; }
-+  box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
-+    const hasPos = f.lat != null && f.lng != null;
-+    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name)) + '</span>' +
-+      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
-+      (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
-+      '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
-+  }).join('');
-+}
-+async function frRenderIncoming() {
-+  const box = $('#friendIncoming'); if (!box || !frUser) return;
-+  const pending = frRows.filter(r => r.status === 'pending' && r.addressee_id === frUser.id);
-+  if (!pending.length) { box.innerHTML = ''; return; }
-+  const ids = pending.map(r => r.requester_id);
-+  const pr = await sb.rpc('friend_profiles', { ids });
-+  const profs = pr.data || [];
-+  box.innerHTML = '<p class="fr-label">Permintaan masuk</p>' + pending.map(r => {
-+    const p = profs.find(x => x.id === r.requester_id) || { id: r.requester_id };
-+    return frRowHtml(p,
-+      '<button type="button" class="fr-btn fr-btn--primary" data-fracc="' + p.id + '">Terima</button>' +
-+      '<button type="button" class="fr-btn" data-frdec="' + p.id + '">Tolak</button>');
-+  }).join('');
-+}
-+
-+async function frSearch(q) {
-+  const box = $('#friendResults'); if (!box) return;
-+  const query = String(q || '').trim();
-+  if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
-+  const { data, error } = await sb.rpc('search_profiles', { q: query });
-+  if (error || !data) { box.innerHTML = ''; return; }
-+  box.innerHTML = data.map(p => {
-+    const st = frStatusOf(p.id);
-+    let btns = '<button type="button" class="fr-btn fr-btn--primary" data-fradd="' + p.id + '">Tambah</button>';
-+    if (st === 'pending_out') btns = '<span class="fr-btn" aria-disabled="true">Menunggu</span>';
-+    else if (st === 'pending_in') btns = '<button type="button" class="fr-btn fr-btn--primary" data-fracc="' + p.id + '">Terima</button><button type="button" class="fr-btn" data-frdec="' + p.id + '">Tolak</button>';
-+    else if (st === 'accepted') btns = '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + p.id + '">Hapus</button>';
-+    return frRowHtml(p, btns);
-+  }).join('') || '<p class="fr-note">Tidak ada akun yang cocok.</p>';
-+}
-+
-+async function frAct(kind, otherId) {
-+  if (!sb || !frUser) return;
-+  frMsg('');
-+  try {
-+    if (kind === 'add') {
-+      const { error } = await sb.from('friendships').insert({ requester_id: frUser.id, addressee_id: otherId, status: 'pending' });
-+      if (error) throw error;
-+      frMsg('Permintaan teman dikirim.');
-+    } else if (kind === 'accept') {
-+      const { error } = await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', otherId).eq('addressee_id', frUser.id).eq('status', 'pending');
-+      if (error) throw error;
-+      frMsg('Sekarang teman. GPS hanya terlihat bila dia menyalakan GPS.');
-+    } else if (kind === 'decline') {
-+      const { error } = await sb.from('friendships').delete().eq('requester_id', otherId).eq('addressee_id', frUser.id).eq('status', 'pending');
-+      if (error) throw error;
-+    } else if (kind === 'remove') {
-+      const { error } = await sb.from('friendships').delete().or('and(requester_id.eq.' + frUser.id + ',addressee_id.eq.' + otherId + '),and(requester_id.eq.' + otherId + ',addressee_id.eq.' + frUser.id + ')');
-+      if (error) throw error;
-+      frMsg('Teman dihapus.');
-+    }
-+  } catch (e) {
-+    frMsg('Gagal. Coba lagi.');
-+    return;
-+  }
-+  await frLoadFriends();
-+  const q = $('#friendSearch'); if (q) frSearch(q.value);
-+}
-+
-+async function frSendPos(lat, lng) {
-+  if (!sb || !frUser || frSending) return;
-+  frSending = true;
-+  const now = new Date().toISOString();
-+  const { error } = await sb.from('locations').upsert({ user_id: frUser.id, lat, lng, sharing: true, updated_at: now }, { onConflict: 'user_id' });
-+  frSending = false;
-+  if (!error) { frLastSent = Date.now(); frLastPos = { lat, lng }; }
-+}
-+
-+function frWatchErr(err) {
-+  if (err && err.code === 1 && frSharing) frSetSharing(false);
-+}
-+function frOnPos(pos) {
-+  const lat = pos.coords.latitude, lng = pos.coords.longitude;
-+  frMyPos = { lat, lng };
-+  frRenderMe();
-+  const now = Date.now();
-+  const moved = frLastPos ? Math.abs(frLastPos.lat - lat) + Math.abs(frLastPos.lng - lng) : 1;
-+  if (moved >= 0.0005 || now - frLastSent >= 12000) frSendPos(lat, lng);
-+}
-+
-+async function frSetSharing(on) {
-+  if (!sb || !frUser) return;
-+  if (!on) {
-+    if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
-+    frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
-+    frSetSwitch(false, false);
-+    const { error } = await sb.from('locations').upsert({ user_id: frUser.id, lat: null, lng: null, sharing: false, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
-+    frRenderMe();
-+    frStatus(error ? 'Gagal mematikan GPS.' : 'GPS mati. Teman tidak bisa melihat lokasi Anda.');
-+    return;
-+  }
-+  if (!navigator.geolocation) { frMsg('Perangkat ini tidak mendukung GPS.'); return; }
-+  frMsg('Mencari lokasi GPS...');
-+  navigator.geolocation.getCurrentPosition(async pos => {
-+    frSharing = true;
-+    frSetSwitch(true, false);
-+    frOnPos(pos);
-+    await frSendPos(pos.coords.latitude, pos.coords.longitude);
-+    frStatus('GPS menyala. Teman accepted bisa melihat lokasi Anda.');
-+    frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
-+  }, () => {
-+    frSetSwitch(false, false);
-+    frMsg('Izin lokasi ditolak. GPS tetap mati.');
-+  }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
-+}
-+
-+async function frInit() {
-+  const card = $('#friendsCard');
-+  if (!card) return;
-+  if (!sb) { frSetSwitch(false, true); frStatus('Supabase belum diatur.'); return; }
-+  const { data } = await sb.auth.getUser();
-+  frUser = data.user || null;
-+  if (!frUser) { frSetSwitch(false, true); frStatus('Masuk dulu untuk GPS teman.'); return; }
-+  frSetSwitch(false, false);
-+  frStatus('GPS mati.');
-+  /* siapkan layer peta bila peta sudah ada */
-+  if (typeof map !== 'undefined' && map && typeof L !== 'undefined' && !frFriendLayer) onMapReady(map);
-+  const mine = await sb.from('locations').select('lat,lng,sharing').eq('user_id', frUser.id).maybeSingle();
-+  if (mine.data && mine.data.sharing) {
-+    frSharing = true;
-+    frSetSwitch(true, false);
-+    if (mine.data.lat != null) { frMyPos = { lat: mine.data.lat, lng: mine.data.lng }; frRenderMe(); }
-+    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
-+  }
-+  await frLoadFriends();
-+  if (frTimer) clearInterval(frTimer);
-+  frTimer = setInterval(() => { if (!document.hidden) frLoadFriends(); }, 30000);
-+  document.addEventListener('visibilitychange', () => { if (!document.hidden) frLoadFriends(); });
-+}
-+
-+function frBind() {
-+  const card = $('#friendsCard'); if (!card) return;
-+  const sw = $('#gpsToggle');
-+  if (sw) sw.addEventListener('click', () => {
-+    if (!frUser) { frMsg('Masuk dulu, lalu nyalakan GPS.'); return; }
-+    const on = sw.getAttribute('aria-checked') === 'true';
-+    frSetSwitch(!on, false);
-+    frSetSharing(!on);
-+  });
-+  const input = $('#friendSearch');
-+  if (input) input.addEventListener('input', () => {
-+    clearTimeout(frSearchTimer);
-+    frSearchTimer = setTimeout(() => frSearch(input.value), 450);
-+  });
-+  card.addEventListener('click', async e => {
-+    const add = e.target.closest('[data-fradd]');
-+    const acc = e.target.closest('[data-fracc]');
-+    const dec = e.target.closest('[data-frdec]');
-+    const del = e.target.closest('[data-frdel]');
-+    const loc = e.target.closest('[data-frlocate]');
-+    if (add) return frAct('add', add.dataset.fradd);
-+    if (acc) return frAct('accept', acc.dataset.fracc);
-+    if (dec) return frAct('decline', dec.dataset.frdec);
-+    if (del) { if (confirm('Hapus teman ini?')) return frAct('remove', del.dataset.frdel); return; }
-+    if (loc) {
-+      const f = frLastFriends.find(x => x.id === loc.dataset.frlocate);
-+      if (f && f.lat != null && frMapRef) {
-+        if (typeof showTab === 'function') showTab('peta');
-+        frMapRef.flyTo([f.lat, f.lng], 13, { duration: .8 });
-+        setTimeout(() => { if (frMarkers[f.id]) frMarkers[f.id].openPopup(); }, 900);
-+      }
-+    }
-+  });
-+}
-+
+-
+-/* ============================================================
+-   CARI TEMAN + GPS (patch dari Navora Next.js → Supabase)
+-   - Cari akun lewat RPC search_profiles (email orang lain tidak pernah terbaca)
+-   - friendships: pending → accepted; hanya accepted yang berbagi GPS
+-   - locations: sharing=false membuat lat/lng NULL (tidak terlihat teman)
+-   - Polling 30 dtk, berhenti saat tab disembunyikan. GPS kirim maks.
+-     tiap 12 dtk bila posisi berubah.
+-   ============================================================ */
+-let frUser = null;
+-let frRows = [];
+-let frSharing = false;
+-let frMyPos = null;
+-let frWatchId = null;
+-let frLastSent = 0;
+-let frLastPos = null;
+-let frSending = false;
+-let frTimer = null;
+-let frSearchTimer = null;
+-let frSeq = 0;
+-let frSearchSeq = 0;
+-let frMapRef = null;
+-let frFriendLayer = null;
+-let frMeMarker = null;
+-let frMarkers = {};
+-
+-function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
+-function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
+-function frInitials(name) {
+-  const s = String(name || '?').trim();
+-  const parts = s.split(/[\s@._-]+/).filter(Boolean);
+-  return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+-}
+-function frName(p) { return (p && p.display_name) || 'Teman'; }
+-function frSetSwitch(on, disabled) {
+-  const sw = $('#gpsToggle');
+-  if (!sw) return;
+-  sw.setAttribute('aria-checked', on ? 'true' : 'false');
+-  sw.disabled = !!disabled;
+-}
+-function frStatusOf(otherId) {
+-  const r = frRows.find(x => x.requester_id === otherId || x.addressee_id === otherId);
+-  if (!r) return 'none';
+-  if (r.status === 'accepted') return 'accepted';
+-  return r.requester_id === frUser.id ? 'pending_out' : 'pending_in';
+-}
+-
+-function frRenderPins(friends) {
+-  if (!frMapRef || typeof L === 'undefined' || !frFriendLayer) return;
+-  frFriendLayer.clearLayers();
+-  frMarkers = {};
+-  (friends || []).forEach(f => {
+-    if (f.lat == null || f.lng == null) return;
+-    const icon = L.divIcon({
+-      className: 'navora-friend-pin',
+-      html: '<div class="friend-pin">' + esc(frInitials(f.name)) + '</div>',
+-      iconSize: [34, 34], iconAnchor: [17, 17],
+-    });
+-    const m = L.marker([f.lat, f.lng], { icon }).addTo(frFriendLayer)
+-      .bindPopup('<b>' + esc(f.name) + '</b>' + (f.updated_at ? '<br><small>Terakhir ' + esc(String(f.updated_at).replace('T', ' ').slice(0, 16)) + '</small>' : ''));
+-    frMarkers[f.id] = m;
+-  });
+-}
+-function frRenderMe() {
+-  if (!frMapRef || typeof L === 'undefined') return;
+-  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
+-  if (frMyPos) {
+-    const icon = L.divIcon({ className: 'navora-me-pin', html: '<div class="me-pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
+-    frMeMarker = L.marker([frMyPos.lat, frMyPos.lng], { icon }).addTo(frMapRef).bindPopup('Lokasi saya (GPS menyala)');
+-  }
+-}
+-function onMapReady(mapInst) {
+-  frMapRef = mapInst;
+-  if (typeof L !== 'undefined' && mapInst) {
+-    if (frFriendLayer) { try { frFriendLayer.remove(); } catch {} }
+-    frFriendLayer = L.layerGroup().addTo(mapInst);
+-  }
+-  if (frFriendLayer && frLastFriends.length) frRenderPins(frLastFriends);
+-  frRenderMe();
+-}
+-let frLastFriends = [];
+-
+-async function frLoadFriends() {
+-  if (!sb || !frUser) return [];
+-  const me = frUser.id;
+-  const seq = ++frSeq;
+-  const [fr, loc] = await Promise.all([
+-    sb.from('friendships').select('requester_id,addressee_id,status').or('requester_id.eq.' + me + ',addressee_id.eq.' + me),
+-    sb.from('locations').select('user_id,lat,lng,sharing,updated_at').eq('sharing', true),
+-  ]);
+-  if (seq !== frSeq) return frLastFriends;
+-  frRows = fr.data || [];
+-  const acceptedIds = [];
+-  frRows.forEach(r => { if (r.status === 'accepted') acceptedIds.push(r.requester_id === me ? r.addressee_id : r.requester_id); });
+-  let profs = [];
+-  if (acceptedIds.length) {
+-    const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
+-    if (seq !== frSeq) return frLastFriends;
+-    profs = pr.data || [];
+-  }
+-  const locBy = {};
+-  (loc.data || []).forEach(l => { locBy[l.user_id] = l; });
+-  const freshAfter = Date.now() - 10 * 60 * 1000;
+-  const friends = acceptedIds.map(id => {
+-    const p = profs.find(x => x.id === id) || {};
+-    const l = locBy[id] || {};
+-    const fresh = l.updated_at && Date.parse(l.updated_at) > freshAfter;
+-    return { id, name: frName(p), lat: fresh ? (l.lat ?? null) : null, lng: fresh ? (l.lng ?? null) : null, updated_at: l.updated_at || null };
+-  });
+-  frLastFriends = friends;
+-  frRenderPins(friends);
+-  frRenderFriendList(friends);
+-  await frRenderIncoming();
+-  return friends;
+-}
+-
+-function frRowHtml(p, btns) {
+-  return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(frName(p))) + '</span>' +
+-    '<span class="fr-row__txt"><b>' + esc(frName(p)) + '</b><small>Akun NAVORA</small></span>' + btns + '</div>';
+-}
+-function frRenderFriendList(friends) {
+-  const box = $('#friendList'); if (!box) return;
+-  if (!friends.length) { box.innerHTML = ''; return; }
+-  box.innerHTML = '<p class="fr-label">Teman saya</p>' + friends.map(f => {
+-    const hasPos = f.lat != null && f.lng != null;
+-    return '<div class="fr-row"><span class="fr-ava">' + esc(frInitials(f.name)) + '</span>' +
+-      '<span class="fr-row__txt"><b>' + esc(f.name) + '</b><small>' + (hasPos ? 'GPS menyala' : 'GPS mati') + '</small></span>' +
+-      (hasPos ? '<button type="button" class="fr-btn fr-btn--primary" data-frlocate="' + f.id + '">Lihat peta</button>' : '') +
+-      '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + f.id + '">Hapus</button></div>';
+-  }).join('');
+-}
+-async function frRenderIncoming() {
+-  const box = $('#friendIncoming'); if (!box || !frUser) return;
+-  const pending = frRows.filter(r => r.status === 'pending' && r.addressee_id === frUser.id);
+-  if (!pending.length) { box.innerHTML = ''; return; }
+-  const ids = pending.map(r => r.requester_id);
+-  const pr = await sb.rpc('friend_profiles', { ids });
+-  const profs = pr.data || [];
+-  box.innerHTML = '<p class="fr-label">Permintaan masuk</p>' + pending.map(r => {
+-    const p = profs.find(x => x.id === r.requester_id) || { id: r.requester_id };
+-    return frRowHtml(p,
+-      '<button type="button" class="fr-btn fr-btn--primary" data-fracc="' + p.id + '">Terima</button>' +
+-      '<button type="button" class="fr-btn" data-frdec="' + p.id + '">Tolak</button>');
+-  }).join('');
+-}
+-
+-async function frSearch(q) {
+-  const box = $('#friendResults'); if (!box) return;
+-  const query = String(q || '').trim();
+-  frSearchSeq += 1;
+-  const mySeq = frSearchSeq;
+-  if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
+-  const { data, error } = await sb.rpc('search_profiles', { q: query });
+-  if (mySeq !== frSearchSeq) return;
+-  if (error || !data) { box.innerHTML = ''; return; }
+-  box.innerHTML = data.map(p => {
+-    const st = frStatusOf(p.id);
+-    let btns = '<button type="button" class="fr-btn fr-btn--primary" data-fradd="' + p.id + '">Tambah</button>';
+-    if (st === 'pending_out') btns = '<span class="fr-btn" aria-disabled="true">Menunggu</span>';
+-    else if (st === 'pending_in') btns = '<button type="button" class="fr-btn fr-btn--primary" data-fracc="' + p.id + '">Terima</button><button type="button" class="fr-btn" data-frdec="' + p.id + '">Tolak</button>';
+-    else if (st === 'accepted') btns = '<button type="button" class="fr-btn fr-btn--danger" data-frdel="' + p.id + '">Hapus</button>';
+-    return frRowHtml(p, btns);
+-  }).join('') || '<p class="fr-note">Tidak ada akun yang cocok.</p>';
+-}
+-
+-async function frAct(kind, otherId) {
+-  if (!sb || !frUser) return;
+-  frMsg('');
+-  try {
+-    if (kind === 'add') {
+-      const { error } = await sb.from('friendships').insert({ requester_id: frUser.id, addressee_id: otherId, status: 'pending' });
+-      if (error) throw error;
+-      frMsg('Permintaan teman dikirim.');
+-    } else if (kind === 'accept') {
+-      const { error } = await sb.from('friendships').update({ status: 'accepted' }).eq('requester_id', otherId).eq('addressee_id', frUser.id).eq('status', 'pending');
+-      if (error) throw error;
+-      frMsg('Sekarang teman. GPS hanya terlihat bila dia menyalakan GPS.');
+-    } else if (kind === 'decline') {
+-      const { error } = await sb.from('friendships').delete().eq('requester_id', otherId).eq('addressee_id', frUser.id).eq('status', 'pending');
+-      if (error) throw error;
+-    } else if (kind === 'remove') {
+-      const { error } = await sb.from('friendships').delete().or('and(requester_id.eq.' + frUser.id + ',addressee_id.eq.' + otherId + '),and(requester_id.eq.' + otherId + ',addressee_id.eq.' + frUser.id + ')');
+-      if (error) throw error;
+-      frMsg('Teman dihapus.');
+-    }
+-  } catch (e) {
+-    frMsg('Gagal. Coba lagi.');
+-    return;
+-  }
+-  await frLoadFriends();
+-  const q = $('#friendSearch'); if (q) frSearch(q.value);
+-}
+-
+-async function frSendPos(lat, lng) {
+-  if (!sb || !frUser || frSending) return;
+-  frSending = true;
+-  const now = new Date().toISOString();
+-  const { error } = await sb.from('locations').upsert({ user_id: frUser.id, lat, lng, sharing: true, updated_at: now }, { onConflict: 'user_id' });
+-  frSending = false;
+-  if (!error) { frLastSent = Date.now(); frLastPos = { lat, lng }; }
+-}
+-
+-function frWatchErr(err) {
+-  if (err && err.code === 1 && frSharing) frSetSharing(false);
+-}
+-function frOnPos(pos) {
+-  const lat = pos.coords.latitude, lng = pos.coords.longitude;
+-  frMyPos = { lat, lng };
+-  frRenderMe();
+-  const now = Date.now();
+-  const moved = frLastPos ? Math.abs(frLastPos.lat - lat) + Math.abs(frLastPos.lng - lng) : 1;
+-  if (moved >= 0.0005 || now - frLastSent >= 12000) frSendPos(lat, lng);
+-}
+-
+-async function frSetSharing(on) {
+-  if (!sb || !frUser) return;
+-  if (!on) {
+-    if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
+-    frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
+-    frSetSwitch(false, false);
+-    const { error } = await sb.from('locations').upsert({ user_id: frUser.id, lat: null, lng: null, sharing: false, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+-    frRenderMe();
+-    frStatus(error ? 'Gagal mematikan GPS.' : 'GPS mati. Teman tidak bisa melihat lokasi Anda.');
+-    return;
+-  }
+-  if (!navigator.geolocation) { frMsg('Perangkat ini tidak mendukung GPS.'); return; }
+-  frMsg('Mencari lokasi GPS...');
+-  navigator.geolocation.getCurrentPosition(async pos => {
+-    frSharing = true;
+-    frSetSwitch(true, false);
+-    frOnPos(pos);
+-    await frSendPos(pos.coords.latitude, pos.coords.longitude);
+-    frStatus('GPS menyala. Teman accepted bisa melihat lokasi Anda.');
+-    frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
+-  }, () => {
+-    frSetSwitch(false, false);
+-    frMsg('Izin lokasi ditolak. GPS tetap mati.');
+-  }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
+-}
+-
+-function frStopAll() {
+-  if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
+-  frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
+-  if (frTimer) { clearInterval(frTimer); frTimer = null; }
+-  frUser = null; frRows = []; frLastFriends = []; frFriendLayer && frFriendLayer.clearLayers();
+-  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
+-  frRenderFriendList([]);
+-  const inc = $('#friendIncoming'); if (inc) inc.innerHTML = '';
+-  const res = $('#friendResults'); if (res) res.innerHTML = '';
+-  frSetSwitch(false, true);
+-  frStatus('Masuk dulu untuk GPS teman.');
+-}
+-
+-async function frInit() {
+-  const card = $('#friendsCard');
+-  if (!card) return;
+-  if (!sb) { frSetSwitch(false, true); frStatus('Supabase belum diatur.'); return; }
+-  if (sb.auth && sb.auth.onAuthStateChange) {
+-    sb.auth.onAuthStateChange((_event, session) => {
+-      if (!session) frStopAll();
+-    });
+-  }
+-  const { data } = await sb.auth.getUser();
+-  frUser = data.user || null;
+-  if (!frUser) { frSetSwitch(false, true); frStatus('Masuk dulu untuk GPS teman.'); return; }
+-  frSetSwitch(false, false);
+-  frStatus('GPS mati.');
+-  /* siapkan layer peta bila peta sudah ada */
+-  if (typeof map !== 'undefined' && map && typeof L !== 'undefined' && !frFriendLayer) onMapReady(map);
+-  const mine = await sb.from('locations').select('lat,lng,sharing').eq('user_id', frUser.id).maybeSingle();
+-  if (mine.data && mine.data.sharing) {
+-    frSharing = true;
+-    frSetSwitch(true, false);
+-    if (mine.data.lat != null) { frMyPos = { lat: mine.data.lat, lng: mine.data.lng }; frRenderMe(); }
+-    if (navigator.geolocation) frWatchId = navigator.geolocation.watchPosition(frOnPos, frWatchErr, { enableHighAccuracy: true, maximumAge: 8000, timeout: 20000 });
+-  }
+-  await frLoadFriends();
+-  if (frTimer) clearInterval(frTimer);
+-  frTimer = setInterval(() => { if (!document.hidden) frLoadFriends(); }, 30000);
+-  document.addEventListener('visibilitychange', () => { if (!document.hidden) frLoadFriends(); });
+-}
+-
+-function frBind() {
+-  const card = $('#friendsCard'); if (!card) return;
+-  const sw = $('#gpsToggle');
+-  if (sw) sw.addEventListener('click', () => {
+-    if (!frUser) { frMsg('Masuk dulu, lalu nyalakan GPS.'); return; }
+-    const on = sw.getAttribute('aria-checked') === 'true';
+-    frSetSwitch(!on, false);
+-    frSetSharing(!on);
+-  });
+-  const input = $('#friendSearch');
+-  if (input) input.addEventListener('input', () => {
+-    clearTimeout(frSearchTimer);
+-    frSearchTimer = setTimeout(() => frSearch(input.value), 450);
+-  });
+-  card.addEventListener('click', async e => {
+-    const add = e.target.closest('[data-fradd]');
+-    const acc = e.target.closest('[data-fracc]');
+-    const dec = e.target.closest('[data-frdec]');
+-    const del = e.target.closest('[data-frdel]');
+-    const loc = e.target.closest('[data-frlocate]');
+-    if (add) return frAct('add', add.dataset.fradd);
+-    if (acc) return frAct('accept', acc.dataset.fracc);
+-    if (dec) return frAct('decline', dec.dataset.frdec);
+-    if (del) { if (confirm('Hapus teman ini?')) return frAct('remove', del.dataset.frdel); return; }
+-    if (loc) {
+-      const f = frLastFriends.find(x => x.id === loc.dataset.frlocate);
+-      if (f && f.lat != null && frMapRef) {
+-        if (typeof showTab === 'function') showTab('peta');
+-        frMapRef.flyTo([f.lat, f.lng], 13, { duration: .8 });
+-        setTimeout(() => { if (frMarkers[f.id]) frMarkers[f.id].openPopup(); }, 900);
+-      }
+-    }
+-  });
+-}
+-
  /* ============================================================
     INIT
     ============================================================ */
-@@ -2973,4 +3277,6 @@ function admClose() {
+@@ -3290,6 +3068,8 @@ function frBind() {
+   renderChecklist();
+   renderNotes();
+   renderSavedPanel();
++  const savedUser = currentUser();
++  if (savedUser) enterApp(savedUser); else showAuthMode('signin');
+   renderWorldClock();
+   renderWeather();
+   loadJournal();
+@@ -3300,6 +3080,4 @@ function frBind() {
    setInterval(clockTick, 1000);
    loadLiveWeather();
    setInterval(loadLiveWeather, 600000);
-+  frBind();
-+  frInit();
+-  frBind();
+-  frInit();
  })();
 diff --git a/index.html b/index.html
-index 2f7e130..8922af8 100644
+index 8922af8..26fa9e0 100644
 --- a/index.html
 +++ b/index.html
-@@ -139,6 +139,23 @@
+@@ -9,7 +9,7 @@
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+-<link rel="stylesheet" href="styles.css?v=icons1">
++<link rel="stylesheet" href="styles.css?v=auth1">
+ </head>
+ <body>
+ 
+@@ -82,10 +82,30 @@
+         <h1>NAVORA</h1>
+         <p>Discover ASEAN,<br>Travel with Confidence.</p>
+       </div>
+-      <div class="splash__actions">
+-        <button class="btn btn--orange" data-enter data-i18n="splash.login">Masuk</button>
+-        <button class="btn btn--ghost" data-enter data-i18n="splash.register">Daftar</button>
+-        <button class="splash__guest" data-enter><span data-i18n-html="splash.guest">atau lanjut sebagai Tamu <span>→</span></span></button>
++      <div class="auth-card" id="authCard">
++        <div class="auth-tabs" role="tablist" aria-label="Autentikasi">
++          <button type="button" class="auth-tab is-active" id="authTabIn" data-authmode="signin" data-i18n="auth.signin">Masuk</button>
++          <button type="button" class="auth-tab" id="authTabUp" data-authmode="signup" data-i18n="auth.signup">Daftar</button>
++        </div>
++
++        <form id="signinForm" class="auth-form" novalidate>
++          <h2 data-i18n="auth.signinTitle">Selamat datang kembali</h2>
++          <p class="auth-sub" data-i18n="auth.signinSub">Masuk untuk melanjutkan perjalananmu di NAVORA.</p>
++          <label class="field auth-field"><small data-i18n="auth.email">Email / Username</small><input id="siEmail" type="text" autocomplete="username" placeholder="nama@email.com atau username"></label>
++          <label class="field auth-field"><small data-i18n="auth.pass">Kata Sandi</small><input id="siPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
++          <p class="auth-msg" id="siMsg" role="alert" hidden></p>
++          <button class="btn btn--orange" type="submit" data-i18n="auth.signin">Masuk</button>
++        </form>
++
++        <form id="signupForm" class="auth-form" hidden novalidate>
++          <h2 data-i18n="auth.signupTitle">Buat akun baru</h2>
++          <p class="auth-sub" data-i18n="auth.signupSub">Daftar gratis untuk menyimpan destinasi dan catatan perjalananmu.</p>
++          <label class="field auth-field"><small data-i18n="auth.name">Nama Lengkap</small><input id="suName" type="text" autocomplete="name" maxlength="60" placeholder="Nama lengkapmu"></label>
++          <label class="field auth-field"><small data-i18n="auth.email">Email / Username</small><input id="suEmail" type="text" autocomplete="username" placeholder="nama@email.com atau username"></label>
++          <label class="field auth-field"><small data-i18n="auth.pass">Kata Sandi</small><input id="suPass" type="password" autocomplete="new-password" placeholder="••••••"></label>
++          <p class="auth-msg" id="suMsg" role="alert" hidden></p>
++          <button class="btn btn--teal" type="submit" data-i18n="auth.registerBtn">Daftar Sekarang</button>
++        </form>
+       </div>
+     </div>
+   </section>
+@@ -101,6 +121,11 @@
+           <span>NAVORA</span>
+         </div>
+         <div class="topbar__right">
++          <div class="user-chip" id="userChip" hidden>
++            <span class="user-chip__avatar" id="userChipAvatar">U</span>
++            <span class="user-chip__name" id="userChipName">Pengguna</span>
++            <button class="user-chip__out" id="logoutBtnTop" data-i18n="auth.logout">Keluar</button>
++          </div>
+           <div class="clock" id="clock" title="Waktu lokal">
+             <svg><use href="#ic-clock"/></svg>
+             <b id="clockTime">--:--</b>
+@@ -139,23 +164,6 @@
          </div>
        </div>
  
-+      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
-+      <div class="fr-card" id="friendsCard">
-+        <div class="fr-head">
-+          <b>Cari Teman</b>
-+          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
-+        </div>
-+        <label class="fr-toggle">
-+          <span>Lokasi GPS saya</span>
-+          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
-+        </label>
-+        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
-+        <div id="friendResults" class="fr-list"></div>
-+        <div id="friendIncoming" class="fr-list"></div>
-+        <div id="friendList" class="fr-list"></div>
-+        <p class="fr-note" id="frMsg" role="status"></p>
-+      </div>
-+
+-      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
+-      <div class="fr-card" id="friendsCard">
+-        <div class="fr-head">
+-          <b>Cari Teman</b>
+-          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
+-        </div>
+-        <label class="fr-toggle">
+-          <span>Lokasi GPS saya</span>
+-          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
+-        </label>
+-        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
+-        <div id="friendResults" class="fr-list"></div>
+-        <div id="friendIncoming" class="fr-list"></div>
+-        <div id="friendList" class="fr-list"></div>
+-        <p class="fr-note" id="frMsg" role="status"></p>
+-      </div>
+-
        <div class="map-card" id="mapCard" role="button" tabindex="0">
          <img src="img/watarun.jpg" alt="Thailand">
          <div class="map-card__text">
+@@ -321,8 +329,8 @@
+       <div class="profile-head">
+         <img class="avatar avatar--lg" src="img/hero.jpg" alt="Foto Nabila Putri">
+         <div>
+-          <h3>Nabila Putri</h3>
+-          <p>nabila@email.com</p>
++          <h3 id="profileName">Nabila Putri</h3>
++          <p id="profileEmail">nabila@email.com</p>
+         </div>
+         <svg class="chev"><use href="#ic-right"/></svg>
+       </div>
+@@ -382,8 +390,8 @@
+         <div class="tabs-line" id="detailTabs">
+           <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
+           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
+-          <button data-dtab="regions" data-i18n="detail.regions">Wilayah &amp; Daerah</button>
+           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
++          <button data-dtab="regions" data-i18n="detail.regions">Jurnal Traveler</button>
+         </div>
+ 
+         <div class="stats" id="detailStats">
+@@ -409,8 +417,8 @@
+         <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
+         <div class="detail-facts" id="detailFacts"></div>
+         <div class="detail-info" id="detailInfo"></div>
+-        <div class="detail-regions" id="detailRegions"></div>
+         <div class="detail-culture" id="detailCulture" hidden></div>
++        <div class="detail-regions" id="detailRegions"></div>
+ 
+         <button class="weather-card" id="weatherCard">
+           <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
+@@ -687,6 +695,6 @@
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="config.js"></script>
+ <script src="data.js"></script>
+-<script src="app.js?v=icons1"></script>
++<script src="app.js?v=auth1"></script>
+ </body>
+ </html>
 diff --git a/styles.css b/styles.css
-index 4e65386..2b32155 100644
+index 2b32155..022b715 100644
 --- a/styles.css
 +++ b/styles.css
-@@ -1089,3 +1089,34 @@ img{display:block}
+@@ -1089,34 +1089,35 @@ img{display:block}
  .gd-group__ic .cvi{width:28px;height:28px}
  .gd-group>header:has(.cvi){align-items:center}
  @media (min-width:768px){ .cvi--main{width:64px} .rg-cat__ic .cvi{width:28px;height:28px} }
-+/* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
-+.fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
-+.fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-+.fr-head b{font-size:15px;color:var(--teal-deep)}
-+.fr-status{font-size:11px;color:var(--muted);text-align:right}
-+.fr-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
-+.fr-switch{width:48px;height:28px;border-radius:999px;background:#cbd8d5;border:0;position:relative;cursor:pointer;flex:none;transition:.2s}
-+.fr-switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
-+.fr-switch[aria-checked="true"]{background:var(--teal)}
-+.fr-switch[aria-checked="true"] i{left:23px}
-+.fr-switch:disabled{opacity:.45;cursor:not-allowed}
-+.fr-input{width:100%;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--cream);padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none}
-+.fr-input:focus{border-color:var(--teal-2)}
-+.fr-list{display:grid;gap:8px;margin-top:10px}
-+.fr-list:empty{margin-top:0}
-+.fr-row{display:flex;align-items:center;gap:10px}
-+.fr-ava{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-+.fr-row__txt{flex:1;min-width:0}
-+.fr-row__txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-+.fr-row__txt small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-+.fr-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--teal-deep);cursor:pointer;flex:none}
-+.fr-btn--primary{background:var(--teal);border-color:var(--teal);color:#fff}
-+.fr-btn--danger{background:#fdf0ec;border-color:#f3c6b8;color:#b64a2e}
-+.fr-btn:disabled{opacity:.5;cursor:not-allowed}
-+.fr-note{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:16px}
-+.fr-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);margin:4px 0 0}
-+.friend-pin{width:34px;height:34px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 6px 14px rgba(10,45,42,.35);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
-+.me-pin{width:22px;height:22px;border-radius:50%;background:var(--teal-2);border:3px solid #fff;box-shadow:0 4px 10px rgba(10,45,42,.4)}
-+.app.dark .fr-card{background:#16221f}
-+.app.dark .fr-input{background:#1c2b29;color:#eae5db}
-+.app.dark .fr-btn{background:#1c2b29;color:#eae5db}
-diff --git a/supabase-update-friends.sql b/supabase-update-friends.sql
-new file mode 100644
-index 0000000..7d406c4
---- /dev/null
-+++ b/supabase-update-friends.sql
-@@ -0,0 +1,259 @@
-+-- ============================================================
-+-- NAVORA — Cari Teman + GPS teman (Supabase)
-+-- Jalankan SEKALI di SQL Editor, lalu Run. Aman dijalankan ulang.
-+-- SQL ini tidak menghapus data lama.
-+--
-+-- Privasi:
-+-- - Email di public.profiles TIDAK bisa dibaca pengguna lain.
-+--   Kebijakan lama "profil cari teman" dan "profil sendiri" untuk
-+--   SELECT pada profiles dihapus di bawah agar tidak ada jalan baca email.
-+-- - Pencarian teman hanya lewat fungsi search_profiles di bawah.
-+--   Email hanya cocok bila ditulis persis. Hasilnya hanya id + nama.
-+-- - GPS teman hanya terbaca bila: pertemanan accepted, sharing=true,
-+--   dan posisi baru saja diperbarui (kurang dari 10 menit).
-+-- ============================================================
+-/* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
+-.fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+-.fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+-.fr-head b{font-size:15px;color:var(--teal-deep)}
+-.fr-status{font-size:11px;color:var(--muted);text-align:right}
+-.fr-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+-.fr-switch{width:48px;height:28px;border-radius:999px;background:#cbd8d5;border:0;position:relative;cursor:pointer;flex:none;transition:.2s}
+-.fr-switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+-.fr-switch[aria-checked="true"]{background:var(--teal)}
+-.fr-switch[aria-checked="true"] i{left:23px}
+-.fr-switch:disabled{opacity:.45;cursor:not-allowed}
+-.fr-input{width:100%;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--cream);padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+-.fr-input:focus{border-color:var(--teal-2)}
+-.fr-list{display:grid;gap:8px;margin-top:10px}
+-.fr-list:empty{margin-top:0}
+-.fr-row{display:flex;align-items:center;gap:10px}
+-.fr-ava{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+-.fr-row__txt{flex:1;min-width:0}
+-.fr-row__txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+-.fr-row__txt small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+-.fr-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--teal-deep);cursor:pointer;flex:none}
+-.fr-btn--primary{background:var(--teal);border-color:var(--teal);color:#fff}
+-.fr-btn--danger{background:#fdf0ec;border-color:#f3c6b8;color:#b64a2e}
+-.fr-btn:disabled{opacity:.5;cursor:not-allowed}
+-.fr-note{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:16px}
+-.fr-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);margin:4px 0 0}
+-.friend-pin{width:34px;height:34px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 6px 14px rgba(10,45,42,.35);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+-.me-pin{width:22px;height:22px;border-radius:50%;background:var(--teal-2);border:3px solid #fff;box-shadow:0 4px 10px rgba(10,45,42,.4)}
+-.app.dark .fr-card{background:#16221f}
+-.app.dark .fr-input{background:#1c2b29;color:#eae5db}
+-.app.dark .fr-btn{background:#1c2b29;color:#eae5db}
 +
-+-- ---------- 0. Nama tampilan ----------
-+alter table public.profiles add column if not exists display_name text;
-+
-+create or replace function public.handle_new_user() returns trigger
-+language plpgsql security definer set search_path = public as $$
-+begin
-+  insert into public.profiles (id, email, display_name, is_admin)
-+  values (
-+    new.id,
-+    new.email,
-+    coalesce(
-+      nullif(new.raw_user_meta_data ->> 'name', ''),
-+      nullif(new.raw_user_meta_data ->> 'display_name', ''),
-+      'Teman'
-+    ),
-+    not exists (select 1 from public.profiles where is_admin)
-+  )
-+  on conflict (id) do update
-+    set email = excluded.email,
-+        display_name = case
-+          when public.profiles.display_name = 'Teman' then excluded.display_name
-+          else public.profiles.display_name
-+        end;
-+  return new;
-+end $$;
-+
-+-- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
-+update public.profiles
-+set display_name = 'Teman'
-+where display_name is null or btrim(display_name) = '';
-+
-+-- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
-+alter table public.profiles enable row level security;
-+
-+drop policy if exists "profil sendiri" on public.profiles;
-+drop policy if exists "profil cari teman" on public.profiles;
-+-- Tidak ada kebijakan SELECT untuk pengguna biasa di profiles.
-+-- Panel admin cek status admin lewat my_is_admin() di bawah.
-+-- Kebijakan is_admin pada tabel lain (guide_entries, posts) tetap jalan:
-+-- pengecekan di dalam kebijakan tabel lain membaca profiles sebagai
-+-- pemilik tabel, jadi tidak butuh kebijakan baca untuk pengguna.
-+
-+-- Pencarian teman. Keamanan:
-+-- - Harus sudah masuk (auth.uid() tidak boleh null).
-+-- - Nama: cocok sebagian, minimal 2 huruf.
-+-- - Email: hanya cocok persis (lower), bukan sebagian.
-+-- - Hasil hanya id + display_name. Email tidak pernah keluar.
-+create or replace function public.search_profiles(q text)
-+returns table (id uuid, display_name text)
-+language plpgsql security definer set search_path = public as $$
-+declare
-+  term text := btrim(coalesce(q, ''));
-+begin
-+  if auth.uid() is null then
-+    return;
-+  end if;
-+  if length(term) < 2 then
-+    return;
-+  end if;
-+  return query
-+  select p.id, coalesce(p.display_name, 'Teman')
-+  from public.profiles p
-+  where p.id <> auth.uid()
-+    and (
-+      p.display_name ilike '%' || replace(replace(replace(term, '\', '\\'), '%', '\%'), '_', '\_') || '%'
-+      or lower(p.email) = lower(term)
-+    )
-+  order by p.display_name nulls last, p.id
-+  limit 10;
-+end $$;
-+
-+revoke all on function public.search_profiles(text) from public;
-+grant execute on function public.search_profiles(text) to authenticated;
-+
-+-- Detail nama teman (accepted, atau pengirim permintaan pending ke saya).
-+-- Hasil hanya id + nama. Email tidak ikut.
-+create or replace function public.friend_profiles(ids uuid[])
-+returns table (id uuid, display_name text)
-+language plpgsql security definer set search_path = public as $$
-+begin
-+  if auth.uid() is null or ids is null or cardinality(ids) = 0 then
-+    return;
-+  end if;
-+  return query
-+  select p.id, coalesce(p.display_name, 'Teman')
-+  from public.profiles p
-+  where p.id = any(ids)
-+    and exists (
-+      select 1 from public.friendships f
-+      where (
-+        f.status = 'accepted'
-+        and (
-+          (f.requester_id = auth.uid() and f.addressee_id = p.id)
-+          or
-+          (f.addressee_id = auth.uid() and f.requester_id = p.id)
-+        )
-+      ) or (
-+        f.status = 'pending'
-+        and f.requester_id = p.id
-+        and f.addressee_id = auth.uid()
-+      )
-+    );
-+end $$;
-+
-+revoke all on function public.friend_profiles(uuid[]) from public;
-+grant execute on function public.friend_profiles(uuid[]) to authenticated;
-+
-+-- Status admin milik sendiri, untuk panel admin.
-+create or replace function public.my_is_admin()
-+returns boolean
-+language sql security definer set search_path = public as $$
-+  select coalesce((select p.is_admin from public.profiles p where p.id = auth.uid()), false);
-+$$;
-+
-+revoke all on function public.my_is_admin() from public;
-+grant execute on function public.my_is_admin() to authenticated;
-+
-+-- ---------- 1. Pertemanan ----------
-+create table if not exists public.friendships (
-+  requester_id uuid not null references auth.users(id) on delete cascade,
-+  addressee_id uuid not null references auth.users(id) on delete cascade,
-+  status text not null default 'pending' check (status in ('pending', 'accepted')),
-+  created_at timestamptz not null default now(),
-+  primary key (requester_id, addressee_id),
-+  check (requester_id <> addressee_id)
-+);
-+create index if not exists idx_friendships_requester on public.friendships (requester_id, status);
-+create index if not exists idx_friendships_addressee on public.friendships (addressee_id, status);
-+alter table public.friendships enable row level security;
-+
-+drop policy if exists "teman lihat milik sendiri" on public.friendships;
-+create policy "teman lihat milik sendiri" on public.friendships
-+  for select using (auth.uid() = requester_id or auth.uid() = addressee_id);
-+
-+-- Kirim permintaan: harus dari diri sendiri, status harus standar,
-+-- dan belum ada baris berlawanan arah untuk pasangan yang sama.
-+drop policy if exists "teman kirim permintaan" on public.friendships;
-+create policy "teman kirim permintaan" on public.friendships
-+  for insert with check (
-+    auth.uid() = requester_id
-+    and status = 'pending'
-+    and not exists (
-+      select 1 from public.friendships f
-+      where f.requester_id = addressee_id
-+        and f.addressee_id = requester_id
-+    )
-+  );
-+
-+-- Terima permintaan: hanya penerima, dan hanya dari pending ke accepted.
-+-- Kolom lain tidak bisa diubah pengguna lewat API karena trigger di bawah.
-+drop policy if exists "teman jawab permintaan" on public.friendships;
-+create policy "teman jawab permintaan" on public.friendships
-+  for update using (auth.uid() = addressee_id and status = 'pending')
-+  with check (auth.uid() = addressee_id and status = 'accepted');
-+
-+drop policy if exists "teman hapus milik sendiri" on public.friendships;
-+create policy "teman hapus milik sendiri" on public.friendships
-+  for delete using (auth.uid() = requester_id or auth.uid() = addressee_id);
-+
-+-- Trigger: kunci kolom saat update. Hanya status boleh berubah,
-+-- dan hanya pending -> accepted oleh penerima.
-+create or replace function public.lock_friendship_update() returns trigger
-+language plpgsql security definer set search_path = public as $$
-+begin
-+  if new.requester_id is distinct from old.requester_id
-+     or new.addressee_id is distinct from old.addressee_id
-+     or new.created_at is distinct from old.created_at then
-+    raise exception 'Kolom pertemanan tidak bisa diubah.';
-+  end if;
-+  if not (old.status = 'pending' and new.status = 'accepted') then
-+    raise exception 'Status hanya bisa berubah dari pending ke accepted.';
-+  end if;
-+  return new;
-+end $$;
-+
-+drop trigger if exists trg_lock_friendship_update on public.friendships;
-+create trigger trg_lock_friendship_update
-+  before update on public.friendships
-+  for each row execute function public.lock_friendship_update();
-+
-+-- ---------- 2. Lokasi GPS ----------
-+create table if not exists public.locations (
-+  user_id uuid primary key references auth.users(id) on delete cascade,
-+  lat double precision check (lat is null or (lat >= -90 and lat <= 90)),
-+  lng double precision check (lng is null or (lng >= -180 and lng <= 180)),
-+  sharing boolean not null default false,
-+  updated_at timestamptz,
-+  -- Bila GPS mati, koordinat wajib kosong di database.
-+  check (sharing = true or (lat is null and lng is null)),
-+  -- Bila GPS menyala, koordinat wajib ada.
-+  check (sharing = false or (lat is not null and lng is not null))
-+);
-+alter table public.locations enable row level security;
-+
-+drop policy if exists "gps lihat milik sendiri" on public.locations;
-+create policy "gps lihat milik sendiri" on public.locations
-+  for select using (auth.uid() = user_id);
-+
-+drop policy if exists "gps tulis milik sendiri" on public.locations;
-+create policy "gps tulis milik sendiri" on public.locations
-+  for insert with check (
-+    auth.uid() = user_id
-+    and (sharing = false or (lat is not null and lng is not null))
-+  );
-+
-+drop policy if exists "gps ubah milik sendiri" on public.locations;
-+create policy "gps ubah milik sendiri" on public.locations
-+  for update using (auth.uid() = user_id)
-+  with check (
-+    auth.uid() = user_id
-+    and (sharing = false or (lat is not null and lng is not null))
-+  );
-+
-+drop policy if exists "gps hapus milik sendiri" on public.locations;
-+create policy "gps hapus milik sendiri" on public.locations
-+  for delete using (auth.uid() = user_id);
-+
-+-- Teman accepted DAN sharing=true saja yang bisa membaca.
-+drop policy if exists "gps teman accepted" on public.locations;
-+create policy "gps teman accepted" on public.locations
-+  for select using (
-+    sharing = true
-+    and updated_at is not null
-+    and updated_at > now() - interval '10 minutes'
-+    and exists (
-+      select 1 from public.friendships f
-+      where f.status = 'accepted'
-+        and (
-+          (f.requester_id = auth.uid() and f.addressee_id = locations.user_id)
-+          or
-+          (f.addressee_id = auth.uid() and f.requester_id = locations.user_id)
-+        )
-+    )
-+  );
-+
-+-- Database lama yang sudah punya baris sharing=false dengan koordinat:
-+-- kosongkan koordinatnya sekarang.
-+update public.locations set lat = null, lng = null
-+where sharing = false and (lat is not null or lng is not null);
-+
-+-- ---------- 3. Catatan migrasi ----------
-+-- File ini hanya menghapus kebijakan baca profil untuk pengguna biasa.
-+-- Kebijakan is_admin di tabel lain (guide_entries, posts) tidak diubah.
-+-- Panel admin di app.js sekarang memakai my_is_admin().
--- 
-2.43.0
-
-From bfe8333cdd08ac8bc45cdd5b3fa0735f3fc6d32a Mon Sep 17 00:00:00 2001
-From: Codebuff <noreply@codebuff.com>
-Date: Tue, 15 Dec 2026 05:04:15 +0000
-Subject: [PATCH 2/2] feat: Cari Teman + GPS Supabase, panel admin aman,
- timeout cuaca (friends-patch final)
-
----
- admin.js                    |  4 ++--
- app.js                      | 25 ++++++++++++++++++++++++-
- supabase-update-friends.sql | 27 +++++++++++++++++++++------
- 3 files changed, 47 insertions(+), 9 deletions(-)
-
-diff --git a/admin.js b/admin.js
-index a0232f9..1466b0c 100644
---- a/admin.js
-+++ b/admin.js
-@@ -70,8 +70,8 @@ async function openPanel() {
-   if (!sb) return showLogin();
-   const { data: { user } } = await sb.auth.getUser();
-   if (!user) return showLogin();
--  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
--  if (error || !prof || !prof.is_admin) {
-+  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
-+  if (error || !isAdmin) {
-     await sb.auth.signOut();
-     return showLogin('Akun ini bukan admin.');
-   }
-diff --git a/app.js b/app.js
-index 85a9097..da2ceaa 100644
---- a/app.js
-+++ b/app.js
-@@ -2978,6 +2978,7 @@ let frSending = false;
- let frTimer = null;
- let frSearchTimer = null;
- let frSeq = 0;
-+let frSearchSeq = 0;
- let frMapRef = null;
- let frFriendLayer = null;
- let frMeMarker = null;
-@@ -2987,7 +2988,7 @@ function frMsg(m) { const el = $('#frMsg'); if (el) el.textContent = m || ''; }
- function frStatus(m) { const el = $('#frStatus'); if (el) el.textContent = m; }
- function frInitials(name) {
-   const s = String(name || '?').trim();
--  const parts = s.split(/[\s@.]+/).filter(Boolean);
-+  const parts = s.split(/[\s@._-]+/).filter(Boolean);
-   return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
- }
- function frName(p) { return (p && p.display_name) || 'Teman'; }
-@@ -3054,6 +3055,7 @@ async function frLoadFriends() {
-   let profs = [];
-   if (acceptedIds.length) {
-     const pr = await sb.rpc('friend_profiles', { ids: acceptedIds });
-+    if (seq !== frSeq) return frLastFriends;
-     profs = pr.data || [];
-   }
-   const locBy = {};
-@@ -3105,8 +3107,11 @@ async function frRenderIncoming() {
- async function frSearch(q) {
-   const box = $('#friendResults'); if (!box) return;
-   const query = String(q || '').trim();
-+  frSearchSeq += 1;
-+  const mySeq = frSearchSeq;
-   if (!frUser || query.length < 2) { box.innerHTML = ''; return; }
-   const { data, error } = await sb.rpc('search_profiles', { q: query });
-+  if (mySeq !== frSearchSeq) return;
-   if (error || !data) { box.innerHTML = ''; return; }
-   box.innerHTML = data.map(p => {
-     const st = frStatusOf(p.id);
-@@ -3193,10 +3198,28 @@ async function frSetSharing(on) {
-   }, { enableHighAccuracy: true, maximumAge: 8000, timeout: 10000 });
- }
- 
-+function frStopAll() {
-+  if (frWatchId != null && navigator.geolocation) navigator.geolocation.clearWatch(frWatchId);
-+  frWatchId = null; frSharing = false; frMyPos = null; frLastPos = null; frLastSent = 0;
-+  if (frTimer) { clearInterval(frTimer); frTimer = null; }
-+  frUser = null; frRows = []; frLastFriends = []; frFriendLayer && frFriendLayer.clearLayers();
-+  if (frMeMarker) { frMeMarker.remove(); frMeMarker = null; }
-+  frRenderFriendList([]);
-+  const inc = $('#friendIncoming'); if (inc) inc.innerHTML = '';
-+  const res = $('#friendResults'); if (res) res.innerHTML = '';
-+  frSetSwitch(false, true);
-+  frStatus('Masuk dulu untuk GPS teman.');
++/* ===== autentikasi (gerbang Masuk/Daftar) ===== */
++.splash__content{max-width:540px;margin:0 auto}
++.auth-card{
++  background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;
++  padding:18px 18px 20px;text-align:left;box-shadow:var(--shadow-lg);
++  max-height:64dvh;overflow-y:auto;
 +}
++.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream-2);border-radius:999px;padding:5px;margin-bottom:16px}
++.auth-tab{height:42px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
++.auth-tab.is-active{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(35,110,104,.25)}
++.auth-form h2{font-size:19px;margin-bottom:5px;color:var(--teal-deep)}
++.auth-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:14px}
++.auth-field input{background:var(--cream)}
++.auth-msg{font-size:12.5px;line-height:1.5;color:#9c3722;background:#fdeeeb;border:1px solid #f3c9be;border-radius:12px;padding:10px 12px;margin:0 0 12px}
++.auth-msg[hidden]{display:none}
++.auth-card .btn{margin-top:2px}
++@media (min-width:768px){.auth-card{padding:24px}}
 +
- async function frInit() {
-   const card = $('#friendsCard');
-   if (!card) return;
-   if (!sb) { frSetSwitch(false, true); frStatus('Supabase belum diatur.'); return; }
-+  if (sb.auth && sb.auth.onAuthStateChange) {
-+    sb.auth.onAuthStateChange((_event, session) => {
-+      if (!session) frStopAll();
-+    });
-+  }
-   const { data } = await sb.auth.getUser();
-   frUser = data.user || null;
-   if (!frUser) { frSetSwitch(false, true); frStatus('Masuk dulu untuk GPS teman.'); return; }
-diff --git a/supabase-update-friends.sql b/supabase-update-friends.sql
-index 7d406c4..a482b8e 100644
---- a/supabase-update-friends.sql
-+++ b/supabase-update-friends.sql
-@@ -18,16 +18,22 @@ alter table public.profiles add column if not exists display_name text;
- 
- create or replace function public.handle_new_user() returns trigger
- language plpgsql security definer set search_path = public as $$
-+declare
-+  v_name text;
- begin
-+  v_name := coalesce(
-+    nullif(new.raw_user_meta_data ->> 'name', ''),
-+    nullif(new.raw_user_meta_data ->> 'display_name', ''),
-+    'Teman'
-+  );
-+  -- Bersihkan markup HTML dan batasi panjang nama tampilan.
-+  v_name := left(regexp_replace(v_name, '<[^>]*>', '', 'g'), 50);
-+  if btrim(v_name) = '' then v_name := 'Teman'; end if;
-   insert into public.profiles (id, email, display_name, is_admin)
-   values (
-     new.id,
-     new.email,
--    coalesce(
--      nullif(new.raw_user_meta_data ->> 'name', ''),
--      nullif(new.raw_user_meta_data ->> 'display_name', ''),
--      'Teman'
--    ),
-+    v_name,
-     not exists (select 1 from public.profiles where is_admin)
-   )
-   on conflict (id) do update
-@@ -40,10 +46,15 @@ begin
- end $$;
- 
- -- Profil lama: beri nama umum bila kosong. Jangan pakai bagian depan email.
-+-- Markup HTML dan nama terlalu panjang juga dibersihkan.
- update public.profiles
- set display_name = 'Teman'
- where display_name is null or btrim(display_name) = '';
- 
-+update public.profiles
-+set display_name = left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50)
-+where display_name is not null and display_name <> left(regexp_replace(display_name, '<[^>]*>', '', 'g'), 50);
-+
- -- Hapus semua kebijakan baca profil lama. RLS tetap menyala.
- alter table public.profiles enable row level security;
- 
-@@ -153,6 +164,7 @@ drop policy if exists "teman kirim permintaan" on public.friendships;
- create policy "teman kirim permintaan" on public.friendships
-   for insert with check (
-     auth.uid() = requester_id
-+    and requester_id <> addressee_id
-     and status = 'pending'
-     and not exists (
-       select 1 from public.friendships f
-@@ -203,7 +215,9 @@ create table if not exists public.locations (
-   -- Bila GPS mati, koordinat wajib kosong di database.
-   check (sharing = true or (lat is null and lng is null)),
-   -- Bila GPS menyala, koordinat wajib ada.
--  check (sharing = false or (lat is not null and lng is not null))
-+  check (sharing = false or (lat is not null and lng is not null)),
-+  -- updated_at tidak boleh jauh di masa depan (maks. 1 menit toleransi jam).
-+  check (updated_at is null or updated_at <= now() + interval '1 minute')
- );
- alter table public.locations enable row level security;
- 
-@@ -237,6 +251,7 @@ create policy "gps teman accepted" on public.locations
-     sharing = true
-     and updated_at is not null
-     and updated_at > now() - interval '10 minutes'
-+    and updated_at <= now() + interval '1 minute'
-     and exists (
-       select 1 from public.friendships f
-       where f.status = 'accepted'
++/* ===== nama pengguna + keluar di header ===== */
++.user-chip{
++  display:flex;align-items:center;gap:7px;height:34px;padding:0 6px 0 5px;margin-right:4px;
++  border-radius:999px;background:#fff;border:1px solid var(--line);
++  box-shadow:0 6px 16px rgba(18,33,31,.06);max-width:176px;flex:none;
++}
++.user-chip[hidden]{display:none}
++.user-chip__avatar{width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
++.user-chip__name{font-size:12px;font-weight:600;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++.user-chip__out{font-size:11px;font-weight:700;color:var(--orange-2);padding:4px 6px;flex:none}
++.app.dark .user-chip{background:#1a2725;border-color:rgba(255,255,255,.08)}
++.app.dark .user-chip__name{color:#f2ede4}
++@media (max-width:400px){.user-chip__name{max-width:44px}}
 -- 
 2.43.0
 

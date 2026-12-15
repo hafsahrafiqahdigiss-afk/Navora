@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=icons1">
+<link rel="stylesheet" href="styles.css?v=auth1">
 </head>
 <body>
 
@@ -82,10 +82,30 @@
         <h1>NAVORA</h1>
         <p>Discover ASEAN,<br>Travel with Confidence.</p>
       </div>
-      <div class="splash__actions">
-        <button class="btn btn--orange" data-enter data-i18n="splash.login">Masuk</button>
-        <button class="btn btn--ghost" data-enter data-i18n="splash.register">Daftar</button>
-        <button class="splash__guest" data-enter><span data-i18n-html="splash.guest">atau lanjut sebagai Tamu <span>→</span></span></button>
+      <div class="auth-card" id="authCard">
+        <div class="auth-tabs" role="tablist" aria-label="Autentikasi">
+          <button type="button" class="auth-tab is-active" id="authTabIn" data-authmode="signin" data-i18n="auth.signin">Masuk</button>
+          <button type="button" class="auth-tab" id="authTabUp" data-authmode="signup" data-i18n="auth.signup">Daftar</button>
+        </div>
+
+        <form id="signinForm" class="auth-form" novalidate>
+          <h2 data-i18n="auth.signinTitle">Selamat datang kembali</h2>
+          <p class="auth-sub" data-i18n="auth.signinSub">Masuk untuk melanjutkan perjalananmu di NAVORA.</p>
+          <label class="field auth-field"><small data-i18n="auth.email">Email / Username</small><input id="siEmail" type="text" autocomplete="username" placeholder="nama@email.com atau username"></label>
+          <label class="field auth-field"><small data-i18n="auth.pass">Kata Sandi</small><input id="siPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
+          <p class="auth-msg" id="siMsg" role="alert" hidden></p>
+          <button class="btn btn--orange" type="submit" data-i18n="auth.signin">Masuk</button>
+        </form>
+
+        <form id="signupForm" class="auth-form" hidden novalidate>
+          <h2 data-i18n="auth.signupTitle">Buat akun baru</h2>
+          <p class="auth-sub" data-i18n="auth.signupSub">Daftar gratis untuk menyimpan destinasi dan catatan perjalananmu.</p>
+          <label class="field auth-field"><small data-i18n="auth.name">Nama Lengkap</small><input id="suName" type="text" autocomplete="name" maxlength="60" placeholder="Nama lengkapmu"></label>
+          <label class="field auth-field"><small data-i18n="auth.email">Email / Username</small><input id="suEmail" type="text" autocomplete="username" placeholder="nama@email.com atau username"></label>
+          <label class="field auth-field"><small data-i18n="auth.pass">Kata Sandi</small><input id="suPass" type="password" autocomplete="new-password" placeholder="••••••"></label>
+          <p class="auth-msg" id="suMsg" role="alert" hidden></p>
+          <button class="btn btn--teal" type="submit" data-i18n="auth.registerBtn">Daftar Sekarang</button>
+        </form>
       </div>
     </div>
   </section>
@@ -101,6 +121,11 @@
           <span>NAVORA</span>
         </div>
         <div class="topbar__right">
+          <div class="user-chip" id="userChip" hidden>
+            <span class="user-chip__avatar" id="userChipAvatar">U</span>
+            <span class="user-chip__name" id="userChipName">Pengguna</span>
+            <button class="user-chip__out" id="logoutBtnTop" data-i18n="auth.logout">Keluar</button>
+          </div>
           <div class="clock" id="clock" title="Waktu lokal">
             <svg><use href="#ic-clock"/></svg>
             <b id="clockTime">--:--</b>
@@ -321,8 +346,8 @@
       <div class="profile-head">
         <img class="avatar avatar--lg" src="img/hero.jpg" alt="Foto Nabila Putri">
         <div>
-          <h3>Nabila Putri</h3>
-          <p>nabila@email.com</p>
+          <h3 id="profileName">Nabila Putri</h3>
+          <p id="profileEmail">nabila@email.com</p>
         </div>
         <svg class="chev"><use href="#ic-right"/></svg>
       </div>
@@ -382,8 +407,8 @@
         <div class="tabs-line" id="detailTabs">
           <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
-          <button data-dtab="regions" data-i18n="detail.regions">Wilayah &amp; Daerah</button>
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
+          <button data-dtab="regions" data-i18n="detail.regions">Jurnal Traveler</button>
         </div>
 
         <div class="stats" id="detailStats">
@@ -409,8 +434,8 @@
         <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
         <div class="detail-facts" id="detailFacts"></div>
         <div class="detail-info" id="detailInfo"></div>
-        <div class="detail-regions" id="detailRegions"></div>
         <div class="detail-culture" id="detailCulture" hidden></div>
+        <div class="detail-regions" id="detailRegions"></div>
 
         <button class="weather-card" id="weatherCard">
           <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
@@ -687,6 +712,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=icons1"></script>
+<script src="app.js?v=auth1"></script>
 </body>
 </html>

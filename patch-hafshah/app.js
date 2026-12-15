@@ -12,6 +12,17 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profil',
     'splash.login': 'Masuk', 'splash.register': 'Daftar',
     'splash.guest': 'atau lanjut sebagai Tamu <span>→</span>',
+    'auth.signin': 'Masuk', 'auth.signup': 'Daftar',
+    'auth.signinTitle': 'Selamat datang kembali', 'auth.signupTitle': 'Buat akun baru',
+    'auth.signinSub': 'Masuk untuk melanjutkan perjalananmu di NAVORA.',
+    'auth.signupSub': 'Daftar gratis untuk menyimpan destinasi dan catatan perjalananmu.',
+    'auth.name': 'Nama Lengkap', 'auth.email': 'Email / Username', 'auth.pass': 'Kata Sandi',
+    'auth.registerBtn': 'Daftar Sekarang', 'auth.logout': 'Keluar',
+    'auth.errFields': 'Semua kolom wajib diisi. Nama, email/username, dan kata sandi tidak boleh kosong.',
+    'auth.errDup': 'Email/username ini sudah terdaftar. Silakan masuk.',
+    'auth.errBad': 'Akun belum terdaftar atau kata sandi salah. Silakan daftar terlebih dahulu.',
+    'auth.okRegister': 'Akun berhasil dibuat. Kamu sudah masuk.',
+    'auth.welcome': 'Selamat datang, {n}',
     'search.ph': 'Cari negara atau destinasi...',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
@@ -75,13 +86,13 @@ const I18N = {
     'set.data': 'Data & Penyimpanan', 'set.help': 'Bantuan & Dukungan', 'set.about': 'Tentang NAVORA',
     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
-    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Wilayah & Daerah', 'detail.culture': 'Budaya & Kuliner',
+    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Jurnal Traveler', 'detail.culture': 'Budaya & Kuliner',
     'detail.localCulture': 'Budaya khas {c}',
     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
     'detail.plan': 'Rencanakan Perjalanan',
-    'gd.regions': 'Wilayah & Daerah',
+    'gd.regions': 'Jurnal Traveler',
     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.culture': 'Kuliner & Budaya',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
     'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
@@ -151,6 +162,17 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profile',
     'splash.login': 'Sign in', 'splash.register': 'Sign up',
     'splash.guest': 'or continue as a Guest <span>→</span>',
+    'auth.signin': 'Sign in', 'auth.signup': 'Sign up',
+    'auth.signinTitle': 'Welcome back', 'auth.signupTitle': 'Create a new account',
+    'auth.signinSub': 'Sign in to continue your trip in NAVORA.',
+    'auth.signupSub': 'Register free to save destinations and trip notes.',
+    'auth.name': 'Full name', 'auth.email': 'Email / Username', 'auth.pass': 'Password',
+    'auth.registerBtn': 'Sign up now', 'auth.logout': 'Sign out',
+    'auth.errFields': 'All fields are required. Name, email/username and password cannot be empty.',
+    'auth.errDup': 'This email/username is already registered. Please sign in.',
+    'auth.errBad': 'Account not registered or password is wrong. Please register first.',
+    'auth.okRegister': 'Account created. You are signed in.',
+    'auth.welcome': 'Welcome, {n}',
     'search.ph': 'Search country or destination...',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
@@ -214,13 +236,13 @@ const I18N = {
     'set.data': 'Data & Storage', 'set.help': 'Help & Support', 'set.about': 'About NAVORA',
     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
-    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Regions & Areas', 'detail.culture': 'Culture & Food',
+    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Traveler Journal', 'detail.culture': 'Culture & Food',
     'detail.localCulture': 'Local culture of {c}',
     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
     'detail.plan': 'Plan a Trip',
-    'gd.regions': 'Regions & Areas',
+    'gd.regions': 'Traveler Journal',
     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.culture': 'Food & Culture',
     'rg.searchPh': 'Search region, food, tradition...',
     'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
@@ -466,8 +488,8 @@ async function loadLiveWeather() {
     '&timezone=auto&forecast_days=7';
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
-    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(timer));
+    const wTimer = setTimeout(() => ctrl.abort(), 12000);
+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(wTimer));
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     const list = Array.isArray(json) ? json : [json];
@@ -874,11 +896,100 @@ function closeSheet() {
 /* ============================================================
    SPLASH & TAB
    ============================================================ */
-$$('[data-enter]').forEach(b => b.addEventListener('click', () => {
+/* ============================================================
+   AUTENTIKASI (Daftar / Masuk) — gerbang utama, data di perangkat ini
+   Akun: localStorage 'navora:users' (kata sandi disimpan sebagai sidik jari singkat)
+   Sesi: localStorage 'navora:session' = email pengguna yang sedang masuk
+   ============================================================ */
+const AUTH_USERS_KEY = 'navora:users';
+const AUTH_SESSION_KEY = 'navora:session';
+function authUsers() { const u = loadJSON(AUTH_USERS_KEY, []); return Array.isArray(u) ? u : []; }
+function authHash(s) {
+  let h = 5381; const str = String(s);
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return 'h' + h.toString(36);
+}
+function authFind(email) {
+  const e = String(email || '').trim().toLowerCase();
+  return authUsers().find(u => u.email === e) || null;
+}
+function currentUser() {
+  try { const e = localStorage.getItem(AUTH_SESSION_KEY); return e ? authFind(e) : null; } catch { return null; }
+}
+function setSession(email) {
+  try { email ? localStorage.setItem(AUTH_SESSION_KEY, email) : localStorage.removeItem(AUTH_SESSION_KEY); } catch {}
+}
+function authMsg(which, text) {
+  const el = which === 'up' ? $('#suMsg') : $('#siMsg');
+  if (!el) return;
+  el.hidden = !text;
+  el.textContent = text || '';
+}
+function showAuthMode(mode) {
+  const up = mode === 'signup';
+  const si = $('#signinForm'), su = $('#signupForm');
+  if (!si || !su) return;
+  si.hidden = up; su.hidden = !up;
+  $('#authTabIn').classList.toggle('is-active', !up);
+  $('#authTabUp').classList.toggle('is-active', up);
+  authMsg('in'); authMsg('up');
+}
+function syncUserUI(user) {
+  const chip = $('#userChip');
+  if (chip) chip.hidden = !user;
+  if (!user) return;
+  const name = user.name || user.email;
+  const cn = $('#userChipName'); if (cn) cn.textContent = name;
+  const av = $('#userChipAvatar'); if (av) av.textContent = name.trim().charAt(0).toUpperCase() || '?';
+  const pn = $('#profileName'); if (pn) pn.textContent = name;
+  const pe = $('#profileEmail'); if (pe) pe.textContent = user.email;
+  if (!loadJSON('navora:name', '')) saveJSON('navora:name', name);
+}
+function enterApp(user) {
+  if (!user) return;
+  setSession(user.email);
+  syncUserUI(user);
   $('#splash').classList.add('is-hidden');
   $('#main').hidden = false;
   setTimeout(() => { if (map) map.invalidateSize(); }, 120);
-}));
+}
+function exitApp(notify) {
+  if (typeof frStopAll === 'function') frStopAll();
+  if (notify) toast(t('toast.signedOut'));
+  setSession(null);
+  syncUserUI(null);
+  $('#main').hidden = true;
+  $('#splash').classList.remove('is-hidden');
+  showAuthMode('signin');
+  showTab('peta');
+}
+$$('.auth-tab').forEach(b => b.addEventListener('click', () => showAuthMode(b.dataset.authmode)));
+$('#signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#suName').value.trim();
+  const email = $('#suEmail').value.trim().toLowerCase();
+  const pass = $('#suPass').value;
+  if (!name || !email || !pass) return authMsg('up', t('auth.errFields'));
+  if (authFind(email)) { authMsg('up', t('auth.errDup')); return; }
+  const users = authUsers();
+  users.push({ name, email, pass: authHash(pass), at: Date.now() });
+  saveJSON(AUTH_USERS_KEY, users);
+  const user = authFind(email);
+  enterApp(user);
+  toast(fill(t('auth.welcome'), { n: name }));
+});
+$('#signinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('#siEmail').value.trim().toLowerCase();
+  const pass = $('#siPass').value;
+  if (!email || !pass) return authMsg('in', t('auth.errFields'));
+  const user = authFind(email);
+  if (!user || user.pass !== authHash(pass)) { authMsg('in', t('auth.errBad')); return; }
+  enterApp(user);
+  toast(fill(t('auth.welcome'), { n: user.name || user.email }));
+});
+const logoutTopBtn = $('#logoutBtnTop');
+if (logoutTopBtn) logoutTopBtn.addEventListener('click', () => exitApp(true));
 
 $$('.tab').forEach(tb => tb.addEventListener('click', () => showTab(tb.dataset.view)));
 $('#bellBtn').addEventListener('click', () => toast(t('toast.noNotif')));
@@ -954,14 +1065,12 @@ function initMap() {
     markers[p.key] = m;
   });
 
-  if (typeof frFriendLayer !== 'undefined' && frFriendLayer) frFriendLayer.addTo(map);
-  if (typeof onMapReady === 'function') onMapReady(map);
-
   setTimeout(() => {
     if (map) map.invalidateSize();
     const active = MAP_POINTS.find(p => p.key === state.map);
     if (active && map) map.panTo([active.lat, active.lng], { animate: true });
   }, 350);
+  if (typeof onMapReady === 'function') onMapReady(map);
 }
 
 function selectCountry(key) {
@@ -2518,12 +2627,7 @@ $$('.setting[data-soon-key]').forEach(b => b.addEventListener('click', () => {
 }));
 
 $$('[data-back-to-map]').forEach(b => b.addEventListener('click', () => showTab('peta')));
-$('#logoutBtn').addEventListener('click', () => {
-  $('#main').hidden = true;
-  $('#splash').classList.remove('is-hidden');
-  showTab('peta');
-  toast(t('toast.signedOut'));
-});
+$('#logoutBtn').addEventListener('click', () => exitApp(true));
 
 /* ============================================================
    PENERJEMAH
@@ -2958,7 +3062,9 @@ function admClose() {
   star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
 })();
 
-
+/* ============================================================
+   INIT
+   ============================================================ */
 /* ============================================================
    CARI TEMAN + GPS (patch dari Navora Next.js → Supabase)
    - Cari akun lewat RPC search_profiles (email orang lain tidak pernah terbaca)
@@ -3275,9 +3381,6 @@ function frBind() {
   });
 }
 
-/* ============================================================
-   INIT
-   ============================================================ */
 (function init() {
   let savedDark = false;
   let savedLang = 'id';
@@ -3290,6 +3393,8 @@ function frBind() {
   renderChecklist();
   renderNotes();
   renderSavedPanel();
+  const savedUser = currentUser();
+  if (savedUser) enterApp(savedUser); else showAuthMode('signin');
   renderWorldClock();
   renderWeather();
   loadJournal();
