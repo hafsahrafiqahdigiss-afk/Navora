@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal: #236e68;
+  --color-teal-2: #2f8b83;
+  --color-teal-deep: #0d3a38;
+  --color-teal-soft: #e7f1ef;
+  --color-orange: #ef8a3c;
+  --color-orange-2: #e0752a;
+  --color-cream: #fbf7f0;
+  --color-cream-2: #f3ece1;
+  --color-ink: #12211f;
+  --color-muted: #7f918e;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #e8f1ee, transparent),
+    #f4efe6;
+  color: #12211f;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(35, 110, 104, 0.22);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid rgba(18, 33, 31, 0.07);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 30px rgba(10, 45, 42, 0.07);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(18, 33, 31, 0.12);
+  background: #fff;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9rem;
+  color: #12211f;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: rgba(127, 145, 142, 0.85);
+}
+
+.input:focus {
+  border-color: rgba(35, 110, 104, 0.7);
+  box-shadow: 0 0 0 3px rgba(35, 110, 104, 0.14);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ef8a3c, #e0752a);
+  padding: 0.7rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(224, 117, 42, 0.28);
+  transition: filter 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: #236e68;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 12px 22px rgba(35, 110, 104, 0.2);
+  transition: filter 0.15s;
+  cursor: pointer;
+}
+
+.btn-teal:hover {
+  filter: brightness(1.07);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 33, 31, 0.16);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #0d3a38;
+  background: rgba(255, 255, 255, 0.6);
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: #fff;
+  border-color: rgba(18, 33, 31, 0.3);
+}
+
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 0.7rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  transition: background 0.15s;
+}
+
+.btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2f8b83;
+  font-weight: 600;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #0d3a38;
+}
+
+.brand span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ---------- peta Leaflet (gaya Hafshah) ---------- */
+.leaflet-container {
+  background: #cfe3e0;
+  font-family: inherit;
+}
+.navora-pin,
+.navora-friend-pin,
+.navora-me-pin {
+  background: transparent;
+  border: none;
+}
+.pin {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(18, 33, 31, 0.12);
+  box-shadow: 0 8px 18px rgba(10, 45, 42, 0.22);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pin.is-active {
+  background: #236e68;
+  border-color: #236e68;
+  transform: scale(1.12);
+}
+.pin-tip {
+  background: #0d3a38;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(10, 45, 42, 0.3);
+}
+.pin-tip::before {
+  display: none;
+}
+.friend-pin {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #ef8a3c;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 18px rgba(224, 117, 42, 0.45);
+  font-size: 12px;
+  font-weight: 700;
+}
+.me-pin {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #236e68;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(10, 45, 42, 0.4);
+}
+.me-pin span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fff;
+}
