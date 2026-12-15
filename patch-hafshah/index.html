@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123f3c">
+<title>NAVORA — Travel with Confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="ic-star" viewBox="0 0 64 64">
+      <polygon points="32,2 34.5,26 44.5,19.5 38,29.5 62,32 38,34.5 44.5,44.5 34.5,38 32,62 29.5,38 19.5,44.5 26,34.5 2,32 26,29.5 19.5,19.5 29.5,26" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.5-5 2 2-5.5 5-2Z"/>
+    </symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 7h7"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/>
+    </symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/>
+    </symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="ic-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4Z"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4A8 8 0 1 1 20 12Z"/></symbol>
+    <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
+    <symbol id="ic-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h9.5a3.5 3.5 0 0 0 .4-7 5.5 5.5 0 0 0-10.6-.8A3.9 3.9 0 0 0 7 18Z"/></symbol>
+    <symbol id="ic-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h9.5a3.5 3.5 0 0 0 .4-7 5.5 5.5 0 0 0-10.6-.8A3.9 3.9 0 0 0 7 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+    <symbol id="ic-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h9.5a3.5 3.5 0 0 0 .4-7 5.5 5.5 0 0 0-10.6-.8A3.9 3.9 0 0 0 7 14Z"/><path d="m13 15-3 4h3l-1 3 4-4h-3l1-3Z"/></symbol>
+    <symbol id="ic-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/><circle cx="12" cy="12" r="8.4"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></symbol>
+    <symbol id="ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 4 11l4 4M16 7l4 4-4 4"/><path d="M4 11h16"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="ic-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4v-5Z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5l1 2.2 2.4-.6 1.2 2 2.3 1-.6 2.4 1.6 2-1.6 2 .6 2.4-2.3 1-1.2 2-2.4-.6-1 2.2-1-2.2-2.4.6-1.2-2-2.3-1 .6-2.4-1.6-2 1.6-2-.6-2.4 2.3-1 1.2-2 2.4.6 1-2.2Z"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+    <symbol id="ic-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 10h17M3.5 14h17"/><path d="M12 3c2.6 2.6 3.9 5.7 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3Z"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8.5 10V7.8a3.5 3.5 0 0 1 7 0V10"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.8v.4"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15"/><path d="M9 6.5V4.6h6v1.9"/><path d="M6.5 6.5 7.4 20h9.2l.9-13.5"/><path d="M10.5 10v6M13.5 10v6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ================= SPLASH ================= -->
+  <section class="splash is-active" id="splash">
+    <img class="splash__bg" src="img/hero.jpg" alt="Kuil Thailand saat matahari terbenam">
+    <div class="splash__shade"></div>
+    <div class="splash__content">
+      <div class="splash__brand">
+        <svg class="splash__logo"><use href="#ic-star"/></svg>
+        <h1>NAVORA</h1>
+        <p>Discover ASEAN,<br>Travel with Confidence.</p>
+      </div>
+      <div class="splash__actions">
+        <button class="btn btn--orange" data-enter data-i18n="splash.login">Masuk</button>
+        <button class="btn btn--ghost" data-enter data-i18n="splash.register">Daftar</button>
+        <button class="splash__guest" data-enter><span data-i18n-html="splash.guest">atau lanjut sebagai Tamu <span>→</span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div class="main" id="main" hidden>
+
+    <!-- ---------- PETA ---------- -->
+    <section class="view is-active" id="view-peta" data-tab>
+      <header class="topbar topbar--peta">
+        <div class="brand">
+          <svg class="brand__star"><use href="#ic-star"/></svg>
+          <span>NAVORA</span>
+        </div>
+        <div class="topbar__right">
+          <div class="clock" id="clock" title="Waktu lokal">
+            <svg><use href="#ic-clock"/></svg>
+            <b id="clockTime">--:--</b>
+            <small data-i18n="clock.local">Lokal</small>
+          </div>
+          <button class="icon-btn" id="themeBtn" aria-label="Mode gelap" aria-pressed="false">
+            <svg><use href="#ic-moon"/></svg>
+          </button>
+          <button class="icon-btn" id="bellBtn" aria-label="Notifikasi">
+            <svg><use href="#ic-bell"/></svg><i class="dot"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="map-search">
+        <svg class="map-search__icon"><use href="#ic-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari negara, kota, atau destinasi..." data-i18n-ph="search.ph" autocomplete="off">
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
+
+      <div class="chips" id="mapChips">
+        <button class="chip is-active" data-chip="semua" data-i18n="chip.all">Semua</button>
+        <button class="chip" data-chip="negara" data-i18n="chip.country">Negara</button>
+        <button class="chip" data-chip="kota" data-i18n="chip.city">Kota</button>
+        <button class="chip" data-chip="destinasi" data-i18n="chip.dest">Destinasi</button>
+      </div>
+
+      <div class="map-wrap">
+        <div id="map"></div>
+        <div class="map-controls">
+          <button class="map-btn" id="locateBtn" aria-label="Lokasi saya"><svg><use href="#ic-location"/></svg></button>
+          <button class="map-btn" id="layersBtn" aria-label="Lapisan peta"><svg><use href="#ic-layers"/></svg></button>
+          <div class="map-zoom">
+            <button class="map-btn" id="zoomIn" aria-label="Perbesar"><svg><use href="#ic-zoom"/></svg></button>
+            <button class="map-btn" id="zoomOut" aria-label="Perkecil"><svg><use href="#ic-minus"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
+      <div class="fr-card" id="friendsCard">
+        <div class="fr-head">
+          <b>Cari Teman</b>
+          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
+        </div>
+        <label class="fr-toggle">
+          <span>Lokasi GPS saya</span>
+          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
+        </label>
+        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama atau email teman..." autocomplete="off">
+        <div id="friendResults" class="fr-list"></div>
+        <div id="friendIncoming" class="fr-list"></div>
+        <div id="friendList" class="fr-list"></div>
+        <p class="fr-note" id="frMsg" role="status"></p>
+      </div>
+
+      <div class="map-card" id="mapCard" role="button" tabindex="0">
+        <img src="img/watarun.jpg" alt="Thailand">
+        <div class="map-card__text">
+          <strong id="mapCardName">Thailand</strong>
+          <span id="mapCardTag">Nagara Seribu Pagoda</span>
+          <em class="map-card__time"><svg><use href="#ic-clock"/></svg><span id="mapCardTime">--:--</span></em>
+        </div>
+        <span class="map-card__go"><svg><use href="#ic-right"/></svg></span>
+      </div>
+    </section>
+
+    <!-- ---------- EKSPLORASI ---------- -->
+    <section class="view" id="view-eksplorasi" data-tab>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow" data-i18n="exp.eyebrow">Eksplorasi</p>
+          <h2 class="page-title" data-i18n="exp.title">Jelajahi ASEAN</h2>
+        </div>
+        <button class="icon-btn" id="exploreFilter" aria-label="Filter"><svg><use href="#ic-layers"/></svg></button>
+      </header>
+
+      <div class="feature-card" id="featureCard" role="button" tabindex="0">
+        <img id="featureImg" src="img/hero.jpg" alt="Bangkok, Thailand">
+        <div class="feature-card__shade"></div>
+        <div class="feature-card__body">
+          <span class="pill pill--light" data-i18n="feature.pill">Populer minggu ini</span>
+          <h3 id="featureTitle">Bangkok, Thailand</h3>
+          <p class="feature__meta"><span id="featureDesc">Nagara Seribu Pagoda</span><em id="featureWeather">32°C · --:--</em></p>
+          <div class="feature-dots" id="featureDots"></div>
+        </div>
+      </div>
+      <p class="swipe-hint" data-i18n="feature.hint">Geser atau tunggu, foto berganti ke negara lain.</p>
+
+      <div class="quick">
+        <button class="quick__card" id="openTranslator">
+          <span class="quick__ic"><svg><use href="#ic-lang"/></svg></span>
+          <b data-i18n="quick.translator">Penerjemah Offline</b>
+          <small data-i18n="quick.translatorSub">Indonesia ⇄ Inggris</small>
+        </button>
+        <button class="quick__card" id="openWeather">
+          <span class="quick__ic quick__ic--orange"><svg><use href="#ic-sun"/></svg></span>
+          <b data-i18n="quick.weather">Cuaca</b>
+          <small id="quickWeatherSub">Bangkok 32°C, Cerah</small>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h3 data-i18n="wc.title">Waktu di ASEAN</h3>
+        <span class="muted" data-i18n="wc.note">Waktu setempat</span>
+      </div>
+      <div class="worldclock" id="worldClock"></div>
+
+      <button class="guide-banner" id="openGuide">
+        <span class="guide-banner__ic"><svg><use href="#ic-book"/></svg></span>
+        <span class="guide-banner__txt">
+          <b data-i18n="gd.entry">Ensiklopedia ASEAN</b>
+          <small data-i18n="gd.entrySub">Fakta negara, provinsi, kuliner, budaya, dan mata uang</small>
+        </span>
+        <svg class="chev"><use href="#ic-right"/></svg>
+      </button>
+
+      <div class="section-head">
+        <h3 data-i18n="exp.dest">Destinasi Pilihan</h3>
+        <span class="muted" id="destCount">11 negara</span>
+      </div>
+      <div class="grid" id="destGrid"></div>
+
+      <div class="section-head">
+        <h3 data-i18n="exp.cities">Kota Populer</h3>
+        <span class="muted" data-i18n="exp.clear">Cuaca cerah</span>
+      </div>
+      <div class="city-row" id="cityRow"></div>
+    </section>
+
+    <!-- ---------- JURNAL ---------- -->
+    <section class="view" id="view-jurnal" data-tab>
+      <header class="page-head page-head--tight">
+        <div class="brand">
+          <svg class="brand__star"><use href="#ic-star"/></svg>
+          <span>NAVORA Journal</span>
+        </div>
+        <button class="text-btn" id="newPost">
+          <svg><use href="#ic-zoom"/></svg> <span data-i18n="jr.new">Unggah</span>
+        </button>
+      </header>
+      <p class="page-sub" data-i18n="jurnal.sub">Real Stories, Real Destinations.</p>
+
+      <div class="segmented" id="journalTabs">
+        <button class="is-active" data-jtab="anda" data-i18n="jurnal.you">Untuk Anda</button>
+        <button data-jtab="ikuti" data-i18n="jurnal.follow">Mengikuti</button>
+        <button data-jtab="baru" data-i18n="jurnal.new">Terbaru</button>
+      </div>
+
+      <div id="journalFeed"></div>
+    </section>
+
+    <!-- ---------- CHECKPOINT ---------- -->
+    <section class="view" id="view-checkpoint" data-tab>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow" data-i18n="cp.eyebrow">Checkpoint</p>
+          <h2 class="page-title" data-i18n="cp.title">Travel Notes</h2>
+        </div>
+        <button class="icon-btn" id="newTrip" aria-label="Catatan baru"><svg><use href="#ic-zoom"/></svg></button>
+      </header>
+
+      <div class="trip-card">
+        <div class="trip-card__head">
+          <button class="flag-lg flag-btn" id="tripFlag" aria-label="Ganti bendera negara tujuan" title="Ganti bendera">🇹🇭</button>
+          <div>
+            <h3 id="tripTitle">Trip ke Thailand</h3>
+            <p id="tripDate">12 – 18 Mei 2025</p>
+          </div>
+          <button class="icon-btn icon-btn--plain trip-edit" id="editTrip" aria-label="Ubah trip"><svg><use href="#ic-pencil"/></svg></button>
+        </div>
+        <div class="progress"><i id="tripBar" style="width:60%"></i></div>
+        <div class="progress-row"><span class="muted" data-i18n="cp.prep">Persiapan</span><strong id="tripPct">60%</strong></div>
+
+        <ul class="checklist" id="checklist"></ul>
+
+        <button class="link add-link" id="addItem">
+          <svg><use href="#ic-zoom"/></svg> <span data-i18n="cp.addItem">Tambah item checklist</span>
+        </button>
+
+        <button class="btn btn--teal" id="tripDetail"><span data-i18n-html="cp.detail">Lihat Detail <span>→</span></span></button>
+      </div>
+
+      <div class="section-head">
+        <h3 data-i18n="cp.list">Checklist Persiapan</h3>
+        <span class="muted" id="checkCount">3 / 6 Selesai</span>
+      </div>
+      <div class="progress progress--soft"><i id="checkBar" style="width:50%"></i></div>
+
+      <div class="section-head">
+        <h3 data-i18n="cp.notes">Travel Notes</h3>
+        <button class="text-btn" id="addNote">
+          <svg><use href="#ic-zoom"/></svg> <span data-i18n="cp.addNote">Catatan baru</span>
+        </button>
+      </div>
+      <div class="note-grid" id="noteList"></div>
+      <p class="gd-source" data-i18n="cp.hint">Ketuk catatan untuk mengubah. Semua catatan tersimpan di perangkat ini.</p>
+    </section>
+
+    <!-- ---------- PROFIL ---------- -->
+    <section class="view view--dark" id="view-profil" data-tab>
+      <header class="page-head">
+        <div class="brand brand--dark">
+          <svg class="brand__star"><use href="#ic-gear"/></svg>
+          <span data-i18n="profil.title">Pengaturan</span>
+        </div>
+        <button class="icon-btn icon-btn--light" data-back-to-map aria-label="Tutup"><svg><use href="#ic-close"/></svg></button>
+      </header>
+
+      <div class="profile-head">
+        <img class="avatar avatar--lg" src="img/hero.jpg" alt="Foto Nabila Putri">
+        <div>
+          <h3>Nabila Putri</h3>
+          <p>nabila@email.com</p>
+        </div>
+        <svg class="chev"><use href="#ic-right"/></svg>
+      </div>
+
+      <div class="settings">
+        <button class="setting" data-soon-key="set.account"><svg class="setting__ic setting__ic--teal"><use href="#ic-lock"/></svg><span data-i18n="set.account">Akun &amp; Keamanan</span><svg class="chev"><use href="#ic-right"/></svg></button>
+        <button class="setting" id="langBtn"><svg class="setting__ic setting__ic--teal"><use href="#ic-lang"/></svg><span data-i18n="set.lang">Bahasa</span><em class="setting__value"><span class="flag-sm" id="langFlag">🇮🇩</span> <span id="langValue">Indonesia</span></em><svg class="chev"><use href="#ic-right"/></svg></button>
+        <button class="setting" id="darkRow"><svg class="setting__ic setting__ic--teal"><use href="#ic-moon"/></svg><span data-i18n="set.appearance">Tampilan</span><em class="setting__value" data-i18n="set.dark">Mode Gelap</em><span class="switch" id="darkSwitch" role="switch" aria-checked="false"><i></i></span></button>
+        <button class="setting" data-soon-key="set.notif"><svg class="setting__ic setting__ic--teal"><use href="#ic-bell"/></svg><span data-i18n="set.notif">Notifikasi</span><svg class="chev"><use href="#ic-right"/></svg></button>
+        <button class="setting" data-soon-key="set.data"><svg class="setting__ic setting__ic--teal"><use href="#ic-download"/></svg><span data-i18n="set.data">Data &amp; Penyimpanan</span><svg class="chev"><use href="#ic-right"/></svg></button>
+        <button class="setting" data-soon-key="set.help"><svg class="setting__ic setting__ic--teal"><use href="#ic-help"/></svg><span data-i18n="set.help">Bantuan &amp; Dukungan</span><svg class="chev"><use href="#ic-right"/></svg></button>
+        <button class="setting" data-soon-key="set.about"><svg class="setting__ic setting__ic--teal"><use href="#ic-info"/></svg><span data-i18n="set.about">Tentang NAVORA</span><svg class="chev"><use href="#ic-right"/></svg></button>
+      </div>
+
+      <button class="btn btn--outline-light" id="logoutBtn" data-i18n="profil.logout">Keluar dari Akun</button>
+      <p class="app-version" data-i18n="profil.version">NAVORA v1.0 — Travel with Confidence</p>
+    </section>
+
+    <!-- ---------- DETAIL DESTINASI ---------- -->
+    <section class="view view--push" id="view-detail">
+      <div class="hero">
+        <img id="detailImg" src="img/watarun.jpg" alt="">
+        <button class="circle-btn hero__back" data-back aria-label="Kembali"><svg><use href="#ic-left"/></svg></button>
+        <button class="circle-btn hero__bookmark" id="bookmarkBtn" aria-label="Simpan"><svg><use href="#ic-bookmark"/></svg></button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-title">
+          <span class="flag-xl" id="detailFlag">🇹🇭</span>
+          <div>
+            <h2 id="detailName">Thailand</h2>
+            <p id="detailNative">Kingdom of Thailand</p>
+          </div>
+        </div>
+
+        <div class="tabs-line" id="detailTabs">
+          <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
+          <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
+          <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
+        </div>
+
+        <div class="stats" id="detailStats">
+          <div class="stat">
+            <span class="stat__badge stat__badge--orange"><svg><use href="#ic-star"/></svg></span>
+            <small data-i18n="stat.capital">Ibu Kota</small>
+            <strong id="statCity">Bangkok</strong>
+          </div>
+          <div class="stat">
+            <span class="stat__badge stat__badge--teal"><svg><use href="#ic-user"/></svg></span>
+            <small data-i18n="stat.pop">Populasi</small>
+            <strong id="statPop">71,7 juta</strong>
+          </div>
+          <div class="stat">
+            <span class="stat__badge stat__badge--teal"><svg><use href="#ic-layers"/></svg></span>
+            <small data-i18n="stat.area">Luas Wilayah</small>
+            <strong id="statArea">513.120 km²</strong>
+          </div>
+        </div>
+
+        <h3 class="detail-h"><span data-i18n="detail.about">Tentang</span> <span id="aboutName">Thailand</span></h3>
+        <p class="detail-p" id="aboutText">Thailand adalah negara di Asia Tenggara yang terkenal dengan budaya yang kaya, wisata alam yang indah, dan kulinernya yang lezat.</p>
+        <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
+
+        <button class="weather-card" id="weatherCard">
+          <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
+          <div class="weather-card__row">
+            <div class="weather-card__temp"><svg class="sun"><use href="#ic-sun"/></svg><div><strong id="detailTemp">32°C</strong><span id="detailWeatherDesc">Cerah</span></div></div>
+            <div class="weather-card__meta"><small data-i18n="w.humidity">Kelembapan</small><strong id="detailHum">68%</strong></div>
+            <div class="weather-card__meta"><small data-i18n="w.localtime">Waktu lokal</small><strong id="detailTime">--:--</strong></div>
+          </div>
+          <p class="weather-card__title" data-i18n="detail.weatherNow">Cuaca Saat Ini</p>
+          <img id="detailWeatherImg" src="img/watarun.jpg" alt="">
+        </button>
+
+        <button class="btn btn--teal" id="planTrip" data-i18n="detail.plan">Rencanakan Perjalanan</button>
+      </div>
+    </section>
+
+    <!-- ---------- CUACA ---------- -->
+    <section class="view view--push view--dark" id="view-cuaca">
+      <div class="weather-hero">
+        <img id="wxHeroImg" src="img/hero.jpg" alt="Bangkok">
+        <div class="weather-hero__shade"></div>
+        <div class="weather-hero__top">
+          <div>
+            <p class="eyebrow eyebrow--light" data-i18n="w.title">Cuaca</p>
+            <p class="weather-hero__place"><svg><use href="#ic-pin"/></svg> <span id="wxPlace">Bangkok, Thailand</span><span class="weather-hero__time" id="wClock">--:--</span></p>
+          </div>
+          <button class="circle-btn circle-btn--ghost" data-back aria-label="Kembali"><svg><use href="#ic-left"/></svg></button>
+        </div>
+        <div class="weather-hero__now">
+          <svg class="weather-hero__sun"><use href="#ic-sun"/></svg>
+          <div><strong id="wxTemp">32°C</strong><span id="wxDesc" data-i18n="wx.clear">Cerah</span></div>
+        </div>
+      </div>
+
+      <div class="weather-body">
+        <div class="weather-facts">
+          <div><svg><use href="#ic-sun"/></svg><small data-i18n="w.feels">Terasa</small><strong id="wxFeels">35°C</strong></div>
+          <div><svg><use href="#ic-download"/></svg><small data-i18n="w.rain">Hujan</small><strong id="wxRain">10%</strong></div>
+          <div><svg><use href="#ic-location"/></svg><small data-i18n="w.humidity">Kelembapan</small><strong id="wxHum">70%</strong></div>
+          <div><svg><use href="#ic-arrows"/></svg><small data-i18n="w.wind">Angin</small><strong id="wxWind">12 km/j</strong></div>
+        </div>
+
+        <div class="segmented segmented--dark" id="weatherTabs">
+          <button class="is-active" data-wtab="jam" data-i18n="w.hourly">Per Jam</button>
+          <button data-wtab="hari" data-i18n="w.daily">Harian</button>
+          <button data-wtab="minggu" data-i18n="w.weekly">Mingguan</button>
+        </div>
+        <div class="hourly" id="hourly"></div>
+
+        <div class="alert">
+          <span class="alert__ic"><svg><use href="#ic-check"/></svg></span>
+          <div>
+            <strong data-i18n="w.alert">Peringatan Bencana Alam</strong>
+            <p data-i18n="w.alertSub">Tidak ada peringatan aktif</p>
+          </div>
+        </div>
+        <p class="source"><span data-i18n="w.source">Sumber: BMKG</span> • <span data-i18n="w.updated">Diperbarui</span> <span id="srcTime">--:--</span> <span data-i18n="w.localtime">Waktu lokal</span></p>
+      </div>
+    </section>
+
+    <!-- ---------- ENSIKLOPEDIA ---------- -->
+    <section class="view view--push" id="view-panduan">
+      <header class="sub-head">
+        <button class="icon-btn icon-btn--plain" data-back aria-label="Kembali"><svg><use href="#ic-left"/></svg></button>
+        <h2 data-i18n="gd.title">Ensiklopedia ASEAN</h2>
+      </header>
+
+      <div class="segmented" id="guideTabs">
+        <button class="is-active" data-gtab="negara" data-i18n="gd.tabCountry">Negara</button>
+        <button data-gtab="uang" data-i18n="gd.tabMoney">Mata Uang</button>
+      </div>
+
+      <div class="gd-chips" id="guideChips"></div>
+      <div id="guideBody"></div>
+    </section>
+
+    <!-- ---------- PENERJEMAH ---------- -->
+    <section class="view view--push" id="view-penerjemah">
+      <header class="sub-head">
+        <button class="icon-btn icon-btn--plain" data-back aria-label="Kembali"><svg><use href="#ic-left"/></svg></button>
+        <h2 data-i18n="tr.title">Penerjemah Offline</h2>
+      </header>
+
+      <div class="lang-row">
+        <button class="lang-pill is-active" data-lang="id"><span class="flag-sm">🇮🇩</span> <span data-i18n="tr.langId">Indonesia</span></button>
+        <button class="swap" id="swapLang" aria-label="Tukar bahasa"><svg><use href="#ic-arrows"/></svg></button>
+        <button class="lang-pill" data-lang="en"><span class="flag-sm">🇺🇸</span> <span data-i18n="tr.langEn">Inggris</span></button>
+      </div>
+
+      <div class="trans-card">
+        <textarea id="transInput" rows="3" spellcheck="false">Halo, selamat datang di NAVORA!</textarea>
+        <button class="icon-btn icon-btn--plain trans-clear" id="transClear" aria-label="Hapus"><svg><use href="#ic-close"/></svg></button>
+      </div>
+
+      <button class="btn btn--teal" id="transBtn"><svg class="btn__ic"><use href="#ic-arrows"/></svg> <span data-i18n="tr.button">Terjemahkan</span></button>
+
+      <div class="trans-card trans-out">
+        <p id="transOutput">Hello, welcome to NAVORA!</p>
+        <div class="trans-actions">
+          <button class="icon-btn icon-btn--plain" id="copyBtn" aria-label="Salin"><svg><use href="#ic-copy"/></svg></button>
+          <button class="icon-btn icon-btn--plain" id="speakBtn" aria-label="Dengarkan"><svg><use href="#ic-speaker"/></svg></button>
+        </div>
+      </div>
+
+      <h3 class="phrase-head" data-i18n="tr.phrases">Frasa Populer untuk Traveler</h3>
+      <div class="phrases" id="phrases"></div>
+    </section>
+
+    <!-- ---------- TABBAR ---------- -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tab is-active" data-view="peta"><svg><use href="#ic-pin"/></svg><span data-i18n="nav.map">Peta</span></button>
+      <button class="tab" data-view="eksplorasi"><svg><use href="#ic-compass"/></svg><span data-i18n="nav.explore">Eksplorasi</span></button>
+      <button class="tab" data-view="jurnal"><svg><use href="#ic-book"/></svg><span data-i18n="nav.journal">Jurnal</span></button>
+      <button class="tab" data-view="checkpoint"><svg><use href="#ic-shield"/></svg><span data-i18n="nav.checkpoint">Checkpoint</span></button>
+      <button class="tab" data-view="profil"><svg><use href="#ic-user"/></svg><span data-i18n="nav.profile">Profil</span></button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ---------- PANEL BAHASA ---------- -->
+    <div class="sheet-backdrop" id="langBackdrop" hidden></div>
+    <div class="sheet" id="langSheet" hidden role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="langSheetTitle" data-i18n="set.lang">Bahasa</h3>
+      <p class="sheet__sub" data-i18n="lang.desc">Pilih bahasa tampilan aplikasi.</p>
+      <button class="lang-opt is-active" data-set-lang="id"><span class="flag-sm">🇮🇩</span><span>Indonesia</span><svg class="lang-opt__check"><use href="#ic-check"/></svg></button>
+      <button class="lang-opt" data-set-lang="en"><span class="flag-sm">🇬🇧</span><span>English</span><svg class="lang-opt__check"><use href="#ic-check"/></svg></button>
+      <button class="btn btn--teal sheet__close" data-close-sheet data-i18n="common.close">Tutup</button>
+    </div>
+
+    <!-- ---------- PANEL UNGGAH JURNAL ---------- -->
+    <div class="sheet-backdrop" id="postBackdrop" hidden></div>
+    <div class="sheet" id="postSheet" hidden role="dialog" aria-modal="true" aria-labelledby="postSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="postSheetTitle" data-i18n="jr.new">Unggah foto / video</h3>
+      <label class="field">
+        <small data-i18n="jr.file">Foto atau video</small>
+        <input id="postFile" type="file" accept="image/*,video/*">
+      </label>
+      <label class="field">
+        <small data-i18n="jr.name">Nama kamu</small>
+        <input id="postName" type="text" maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <small data-i18n="jr.caption">Deskripsi</small>
+        <textarea id="postCaption" rows="3" maxlength="300"></textarea>
+      </label>
+      <div class="sheet-actions">
+        <button class="btn btn--soft" id="postCancel" data-i18n="common.cancel">Batal</button>
+        <button class="btn btn--teal" id="postSend" data-i18n="jr.upload">Unggah</button>
+      </div>
+    </div>
+
+    <!-- ---------- PANEL KOMENTAR ---------- -->
+    <div class="sheet-backdrop" id="cmtBackdrop" hidden></div>
+    <div class="sheet" id="cmtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cmtSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="cmtSheetTitle" data-i18n="jr.comments">Komentar</h3>
+      <div class="cmt-list" id="cmtList"></div>
+      <label class="field">
+        <small data-i18n="jr.writeComment">Tulis komentar...</small>
+        <input id="cmtInput" type="text" maxlength="200" autocomplete="off">
+      </label>
+      <button class="btn btn--teal" id="cmtSend" data-i18n="jr.send">Kirim</button>
+    </div>
+
+    <!-- ---------- PANEL BENDERA NEGARA ---------- -->
+    <div class="sheet-backdrop" id="flagBackdrop" hidden></div>
+    <div class="sheet" id="flagSheet" hidden role="dialog" aria-modal="true" aria-labelledby="flagSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="flagSheetTitle" data-i18n="cp.pickFlag">Pilih negara tujuan</h3>
+      <p class="sheet__sub" data-i18n="cp.pickFlagSub">Bendera di kartu trip ikut negara ASEAN yang kamu pilih.</p>
+      <div class="flag-grid" id="flagGrid"></div>
+      <button class="btn btn--teal sheet__close" id="flagClose" data-i18n="common.close">Tutup</button>
+    </div>
+
+    <!-- ---------- PANEL EDIT (catatan / checklist / trip) ---------- -->
+    <div class="sheet-backdrop" id="editBackdrop" hidden></div>
+    <div class="sheet" id="editSheet" hidden role="dialog" aria-modal="true" aria-labelledby="editSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="editSheetTitle">Catatan baru</h3>
+      <label class="field">
+        <small id="fALabel">Judul</small>
+        <input id="fA" type="text" maxlength="80" autocomplete="off">
+      </label>
+      <label class="field" id="fBWrap">
+        <small id="fBLabel">Isi</small>
+        <textarea id="fB" rows="4" maxlength="600"></textarea>
+      </label>
+      <label class="field" id="fCWrap">
+        <small id="fCLabel">Label</small>
+        <input id="fC" type="text" maxlength="24" autocomplete="off">
+      </label>
+      <div class="sheet-actions">
+        <button class="btn btn--soft" id="editCancel" data-i18n="common.cancel">Batal</button>
+        <button class="btn btn--teal" id="editSave" data-i18n="common.save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- PANEL ADMIN (tersembunyi) ---------- -->
+  <div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-label="NAVORA Admin">
+    <div class="adm__top">
+      <div class="adm__brand">NAVORA <span>Admin</span></div>
+      <div class="adm__top-right">
+        <span class="adm__who" id="aWho"></span>
+        <button class="adm__x" id="aLogout" hidden>Keluar</button>
+        <button class="adm__x" id="aClose" aria-label="Tutup"><svg><use href="#ic-close"/></svg></button>
+      </div>
+    </div>
+    <div class="adm__body">
+      <form class="adm-card" id="aLogin">
+        <h3>Masuk</h3>
+        <p class="adm-sub">Khusus pengelola NAVORA.</p>
+        <label class="field"><small>Email</small><input id="aEmail" type="email" autocomplete="username" placeholder="email@contoh.com"></label>
+        <label class="field"><small>Kata sandi</small><input id="aPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
+        <button class="btn btn--teal" type="submit" id="aLoginBtn">Masuk</button>
+        <p class="adm-msg" id="aMsg"></p>
+      </form>
+
+      <section id="aPanel" hidden>
+        <div class="segmented" id="aTabs">
+          <button class="is-active" data-atab="isi">Isi ASEAN</button>
+          <button data-atab="jurnal">Jurnal</button>
+        </div>
+        <div id="aTabIsi">
+          <form class="adm-card" id="aForm">
+            <h3>Tambah isi ASEAN</h3>
+            <p class="adm-sub">Kuliner, tradisi, oleh-oleh, dan bahasa. Untuk bahasa: tulis frasa lokal di Judul dan artinya di Keterangan. Tanpa unggah audio, aplikasi membacakannya otomatis.</p>
+            <label class="field"><small>Negara</small><select id="aCountry"></select></label>
+            <label class="field"><small>Bagian</small><select id="aSection"><option value="food">Makanan khas</option><option value="tradition">Tradisi</option><option value="gift">Oleh-oleh rekomendasi</option><option value="language">Bahasa (teks + suara)</option></select></label>
+            <label class="field"><small>Judul</small><input id="aTitle" maxlength="80" required placeholder="Contoh: Pad Thai"></label>
+            <label class="field"><small>Keterangan</small><textarea id="aBody" rows="3" maxlength="500" placeholder="Cerita singkat, atau arti frasa bahasa."></textarea></label>
+            <label class="field"><small>Foto (opsional)</small><input id="aPhoto" type="file" accept="image/*"></label>
+            <label class="field" id="aAudioWrap" hidden><small>Audio bahasa (opsional, maks. 8 MB)</small><input id="aAudio" type="file" accept="audio/*"></label>
+            <button class="btn btn--teal" type="submit" id="aSave">Simpan</button>
+            <p class="adm-msg" id="aFormMsg"></p>
+          </form>
+          <div class="adm-list" id="aEntries"></div>
+        </div>
+        <div id="aTabJurnal" hidden>
+          <p class="adm-sub adm-sub--pad">Hapus postingan jurnal milik siapa pun.</p>
+          <div class="adm-list" id="aPostList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
