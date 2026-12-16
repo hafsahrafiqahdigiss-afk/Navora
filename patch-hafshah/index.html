@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=replies2">
+<link rel="stylesheet" href="styles.css?v=wisata1">
 </head>
 <body>
 
@@ -810,6 +810,7 @@
           <button type="button" data-atab="pesawat">Penerbangan</button>
           <button type="button" data-atab="foto">Foto Wisata &amp; Hotel</button>
           <button type="button" data-atab="isi">Isi ASEAN</button>
+          <button type="button" data-atab="wisata">Tempat Wisata</button>
           <button type="button" data-atab="jurnal">Jurnal</button>
         </div>
 
@@ -840,6 +841,7 @@
               </div>
               <label class="field"><small>Deskripsi singkat</small><textarea id="aHotelDesc" rows="2" maxlength="300"></textarea></label>
               <label class="field"><small>Fasilitas</small><input type="text" id="aHotelAmen" maxlength="160" autocomplete="off"></label>
+              <label class="field"><small>WhatsApp admin hotel (angka, contoh 628123456789)</small><input type="text" id="aHotelWa" maxlength="24" autocomplete="off" placeholder="628..."></label>
               <div class="adm-row">
                 <button class="btn btn--teal" type="submit">Simpan Info Hotel</button>
                 <button class="btn btn--soft2" type="button" id="aHotelCancel">Batal</button>
@@ -899,6 +901,23 @@
           <div class="adm-list" id="aEntries"></div>
         </div>
 
+        <!-- ===== Admin: Tempat Wisata ===== -->
+        <div class="adm-pane" id="aTabWisata" hidden>
+          <form class="adm-card" id="aWisataForm">
+            <h3>Tambah Tempat Wisata</h3>
+            <p class="adm-sub">Tambah tempat wisata baru (global & permanen). Hanya admin yang bisa menambah/menghapus.</p>
+            <label class="field"><small>Negara</small><select id="aWisataCountry"></select></label>
+            <label class="field"><small>Nama tempat wisata</small><input id="aWisataName" maxlength="120" required placeholder="Contoh: Candi Borobudur"></label>
+            <label class="field"><small>Kota / wilayah</small><input id="aWisataCity" maxlength="120" autocomplete="off"></label>
+            <label class="field"><small>Deskripsi singkat</small><textarea id="aWisataDesc" rows="2" maxlength="400"></textarea></label>
+            <label class="field"><small>Fakta wisata</small><textarea id="aWisataFact" rows="2" maxlength="400"></textarea></label>
+            <label class="field"><small>Foto (opsional)</small><input id="aWisataPhoto" type="file" accept="image/*"></label>
+            <button class="btn btn--teal" type="submit" id="aWisataSave">Simpan</button>
+            <p class="adm-msg" id="aWisataMsg"></p>
+          </form>
+          <div class="adm-list" id="aWisataList"></div>
+        </div>
+
         <!-- ===== Admin: Jurnal ===== -->
         <div class="adm-pane" id="aTabJurnal" hidden>
           <p class="adm-sub adm-sub--pad">Hapus postingan jurnal milik siapa pun.</p>
@@ -915,6 +934,6 @@
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
 <script src="sync-data.js?v=sync2"></script>
-<script src="culture-photos.js?v=budaya1"></script><script src="app.js?v=replies3"></script>
+<script src="culture-photos.js?v=budaya1"></script><script src="app.js?v=wisata1"></script>
 </body>
 </html>

@@ -119,7 +119,7 @@ const I18N = {
     'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
     'wz.locBtn': 'Lihat lokasi', 'wz.locTitle': 'Lokasi Rinci', 'wz.locCountry': 'Negara', 'wz.locArea': 'Kota / Wilayah', 'wz.locDesc': 'Keterangan lokasi',
     'wz.locNote': 'Lokasi ditampilkan sebagai keterangan rinci, tanpa peta, karena peta tidak bisa diperbesar sampai titik tempat ini.',
-    'wz.photoNone': 'Belum ada foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
+    'wz.photoNone': 'Belum ada foto.', 'wz.none': 'Belum ada tempat wisata untuk negara ini.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
     'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
@@ -167,7 +167,7 @@ const I18N = {
     'flights.delayNote': 'Ada keterlambatan pada penerbangan ini. Cek info terbaru sebelum berangkat ke bandara.',
     'flights.ontimeNote': 'Penerbangan ini berstatus tepat waktu. Datang lebih awal tetap disarankan.',
     'gd.regions': 'Jurnal & Budaya',
-    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
+    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner', 'rg.wisata': 'Tempat Wisata',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
     'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
     'rg.items': 'item', 'rg.noResult': 'Tidak ada wilayah yang cocok. Coba kata lain.',
@@ -354,7 +354,7 @@ const I18N = {
     'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
     'wz.locBtn': 'View location', 'wz.locTitle': 'Detailed Location', 'wz.locCountry': 'Country', 'wz.locArea': 'City / Area', 'wz.locDesc': 'Location details',
     'wz.locNote': 'The location is shown as text, without a map, because the map cannot zoom to this place.',
-    'wz.photoNone': 'No photo yet.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
+    'wz.photoNone': 'No photo yet.', 'wz.none': 'No tourist spots for this country yet.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
     'wz.photoSaved': 'Photo saved', 'wz.photoRemoved': 'Photo removed', 'wz.photoErr': 'Photo could not be saved. Use a smaller photo.',
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
@@ -402,7 +402,7 @@ const I18N = {
     'flights.delayNote': 'This flight is delayed. Check the latest info before you go to the airport.',
     'flights.ontimeNote': 'This flight is on time. Arriving early is still advised.',
     'gd.regions': 'Journal & Culture',
-    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
+    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food', 'rg.wisata': 'Tourist Spots',
     'rg.searchPh': 'Search region, food, tradition...',
     'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
     'rg.items': 'items', 'rg.noResult': 'No region matches. Try another word.',
@@ -1793,12 +1793,29 @@ function guidePlay(url, btn) {
 
 /* Isi tambahan dari admin (foto kuliner, tradisi, oleh-oleh, bahasa). */
 let gEntries = [];
+let wPlaces = [];
 async function loadGuideEntries() {
   if (!sb) return;
   const { data } = await sb.from('guide_entries').select('*').order('created_at', { ascending: false });
   gEntries = data || [];
   renderGuide();
   if (state.detail) renderDetailCulture(state.detail);
+}
+async function loadWisataPlaces() {
+  if (!sb) return;
+  const { data, error } = await sb.from('wisata_places').select('*').order('created_at', { ascending: false });
+  if (error) return;
+  wPlaces = data || [];
+  // Gabungkan ke window.WISATA agar tampil di detail, foto admin, dan panel wisata.
+  if (!window.WISATA) window.WISATA = {};
+  wPlaces.forEach(w => {
+    const key = w.country_key;
+    if (!window.WISATA[key]) window.WISATA[key] = [];
+    if (window.WISATA[key].some(x => x.id === w.id)) return;
+    window.WISATA[key].push({ id: w.id, name: w.name, city: w.city || '', desc: w.desc || '', fact: w.fact || '', photo_url: w.photo_url || '', _db: true });
+  });
+  if (state.detail) renderDetailWisata(state.detail);
+  if (typeof admRenderWisataList === 'function') admRenderWisataList();
 }
 
 const CULTURE_SECTIONS = [
@@ -1981,6 +1998,7 @@ function regionsHtml(g, key) {
         <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
         <button type="button" class="rg-tab" data-rg-tab="jurnal">${t('rg.journal')}</button>
         <button type="button" class="rg-tab" data-rg-tab="kuliner">${t('rg.culture')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="wisata">${t('rg.wisata')}</button>
       </div>
       <div class="rg-tools__row">
         <label class="rg-search">${iconSvg('search')}<input type="search" data-rg-search placeholder="${esc(t('rg.searchPh'))}" autocomplete="off"></label>
@@ -1993,6 +2011,7 @@ function regionsHtml(g, key) {
       <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload data-jtrav-country="${esc(key)}">${t('jr.new')}</button>
     </div>
     <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
+    <div class="rg-wisata" data-rg-wpane hidden></div>
   </div>`;
 }
 
@@ -2014,9 +2033,20 @@ function applyRegionFilter(box) {
   const tab = box.dataset.rgTab || 'all';
   const q = (box.dataset.rgQuery || '').trim().toLowerCase();
   const pane = box.querySelector('[data-rg-jpane]');
-  if (pane) pane.hidden = tab === 'kuliner';
+  if (pane) pane.hidden = tab === 'kuliner' || tab === 'wisata';
   const listEl = box.querySelector('.rg-list');
-  if (listEl) listEl.hidden = tab === 'jurnal';
+  if (listEl) listEl.hidden = tab === 'jurnal' || tab === 'wisata';
+  const wpane = box.querySelector('[data-rg-wpane]');
+  if (wpane) {
+    wpane.hidden = tab !== 'wisata';
+    if (tab === 'wisata') {
+      const ckey = box.dataset.rgCountry || state.detail;
+      const list = (window.WISATA && window.WISATA[ckey]) || [];
+      wpane.innerHTML = list.length
+        ? '<div class="wz-grid">' + list.map(w => wisataCardHtml(w, ckey)).join('') + '</div>'
+        : '<p class="flight-empty" style="text-align:center;padding:18px 8px">' + esc(t('wz.none')) + '</p>';
+    }
+  }
   let any = false;
   box.querySelectorAll('.rg-group').forEach(gr => {
     // Semua: postingan + fakta wilayah. Budaya & Kuliner: hanya baris makanan/tradisi/oleh-oleh yang sudah ada.
@@ -2040,7 +2070,7 @@ function applyRegionFilter(box) {
   const feed = box.querySelector('[data-jtrav-feed]');
   const hasPosts = tab !== 'kuliner' && !!feed && !!feed.querySelector('.post');
   const empty = box.querySelector('.rg-list .rg-empty');
-  if (empty) empty.hidden = any || hasPosts;
+  if (empty) empty.hidden = (tab === 'wisata') ? true : (any || hasPosts);
   syncToggleAll(box);
 }
 
@@ -3839,6 +3869,7 @@ function admSetMsg(sel, text, ok) {
 }
 const admMsg = (text, ok) => admSetMsg('#aMsg', text, ok);
 const admFormMsg = (text, ok) => admSetMsg('#aFormMsg', text, ok);
+const admWisataMsg = (text, ok) => admSetMsg('#aWisataMsg', text, ok);
 
 function admShowLogin(text) {
   $('#aLogin').hidden = false;
@@ -3849,11 +3880,12 @@ function admShowLogin(text) {
 }
 function admSetTab(tab) {
   $$('#aTabs button').forEach(x => x.classList.toggle('is-active', x.dataset.atab === tab));
-  const panes = { hotel: '#aTabHotel', pesawat: '#aTabPesawat', foto: '#aTabFoto', isi: '#aTabIsi', jurnal: '#aTabJurnal' };
+  const panes = { hotel: '#aTabHotel', pesawat: '#aTabPesawat', foto: '#aTabFoto', isi: '#aTabIsi', wisata: '#aTabWisata', jurnal: '#aTabJurnal' };
   Object.keys(panes).forEach(k => { const el = $(panes[k]); if (el) el.hidden = k !== tab; });
   if (tab === 'hotel') { admRenderHotelLink(); admRenderHotelList(); if (typeof renderAdminHotelChats === 'function') renderAdminHotelChats(); }
   if (tab === 'pesawat') admRenderFlightLink();
   if (tab === 'foto') admRenderPhotos();
+  if (tab === 'wisata') { const wc = $('#aWisataCountry'); if (wc && !wc.options.length) wc.innerHTML = admCountryOptions(); admRenderWisataList(); }
   if (tab === 'isi') admLoadEntries();
   if (tab === 'jurnal') admLoadPosts();
 }
@@ -3916,6 +3948,12 @@ function admBind() {
   $('#aForm').addEventListener('submit', admSaveEntry);
   $('#aEntries').addEventListener('click', admDeleteEntry);
   $('#aPostList').addEventListener('click', admDeletePost);
+  const wCountry = $('#aWisataCountry');
+  if (wCountry) wCountry.innerHTML = admCountryOptions();
+  const wForm = $('#aWisataForm');
+  if (wForm) wForm.addEventListener('submit', admSaveWisata);
+  const wList = $('#aWisataList');
+  if (wList) wList.addEventListener('click', admDeleteWisata);
 
   const sec = $('#aSection');
   const syncAudioField = () => { $('#aAudioWrap').hidden = sec.value !== 'language'; };
@@ -4003,6 +4041,7 @@ async function admSaveEntry(e) {
   $('#aAudio').value = '';
   admLoadEntries();
   loadGuideEntries();
+  loadWisataPlaces();
 }
 
 async function admDeleteEntry(e) {
@@ -4013,6 +4052,71 @@ async function admDeleteEntry(e) {
   if (error) return admFormMsg('Gagal menghapus: ' + error.message);
   admLoadEntries();
   loadGuideEntries();
+}
+
+function admRenderWisataList() {
+  const box = $('#aWisataList'); if (!box) return;
+  if (!wPlaces.length) { box.innerHTML = '<p class="adm-empty">Belum ada tempat wisata tambahan.</p>'; return; }
+  box.innerHTML = wPlaces.map(w => {
+    const c = COUNTRIES[w.country_key]; const cnameL = c ? (c.flag + ' ' + (typeof cname==='function'?cname(c):w.country_key)) : w.country_key;
+    return `<article class="adm-item">
+      ${w.photo_url ? `<img src="${esc(w.photo_url)}" alt="">` : ''}
+      <div class="adm-item__txt">
+        <b>${esc(w.name)}</b>
+        <small>${esc(cnameL)}${w.city ? ' · ' + esc(w.city) : ''}</small>
+        ${w.desc ? `<p>${esc(w.desc)}</p>` : ''}
+      </div>
+      <button class="adm-del" data-adelw="${w.id}">Hapus</button>
+    </article>`;
+  }).join('');
+}
+
+async function admSaveWisata(e) {
+  e.preventDefault();
+  if (!sb) return admWisataMsg('Penyimpanan online belum diatur.');
+  const name = $('#aWisataName').value.trim();
+  if (!name) return admWisataMsg('Nama tidak boleh kosong.');
+  const btn = $('#aWisataSave'); if (btn) btn.disabled = true;
+  admWisataMsg('Menyimpan...');
+  let photoUrl = null;
+  const file = $('#aWisataPhoto').files[0];
+  if (file) {
+    if (file.size > 10 * 1024 * 1024) { if (btn) btn.disabled = false; return admWisataMsg('Foto terlalu besar. Maksimal 10 MB.'); }
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    const up = await sb.storage.from('guide').upload(path, file, { cacheControl: '31536000', upsert: false });
+    if (up.error) { if (btn) btn.disabled = false; return admWisataMsg('Gagal unggah foto: ' + up.error.message); }
+    photoUrl = sb.storage.from('guide').getPublicUrl(path).data.publicUrl;
+  }
+  const row = {
+    country_key: $('#aWisataCountry').value || 'indonesia',
+    name,
+    city: $('#aWisataCity').value.trim(),
+    desc: $('#aWisataDesc').value.trim(),
+    fact: $('#aWisataFact').value.trim(),
+  };
+  if (photoUrl) row.photo_url = photoUrl;
+  const ins = await sb.from('wisata_places').insert(row);
+  if (btn) btn.disabled = false;
+  if (ins.error) return admWisataMsg('Gagal menyimpan: ' + (ins.error.message || ''));
+  admWisataMsg('Tersimpan.', true);
+  $('#aWisataName').value = '';
+  $('#aWisataCity').value = '';
+  $('#aWisataDesc').value = '';
+  $('#aWisataFact').value = '';
+  $('#aWisataPhoto').value = '';
+  await loadWisataPlaces();
+  admRenderWisataList();
+}
+
+async function admDeleteWisata(e) {
+  const b = e.target.closest('[data-adelw]');
+  if (!b || !sb) return;
+  if (!confirm('Hapus tempat wisata ini?')) return;
+  const { error } = await sb.from('wisata_places').delete().eq('id', b.dataset.adelw);
+  if (error) return admWisataMsg('Gagal menghapus: ' + error.message);
+  await loadWisataPlaces();
+  admRenderWisataList();
 }
 
 async function admLoadPosts() {
@@ -4200,8 +4304,12 @@ function toggleSavedPlace(id) {
 function wisataCardHtml(w, countryKey) {
   const pid = 'wz:' + w.id;
   const saved = !!savedPlaces[w.id];
+  const localPhoto = photoOf(pid);
+  const photoHtml = (localPhoto || w.photo_url)
+    ? `<div class="photo-frame photo-frame--place" data-photo-frame="${esc(pid)}"><img class="photo-frame__img" src="${esc(localPhoto || w.photo_url)}" alt="${esc(w.name || '')}" loading="lazy"></div>`
+    : photoFrameHtml(pid, w.name, 'place');
   return `<article class="wz-card" id="wz-${esc(w.id)}">
-    ${photoFrameHtml(pid, w.name, 'place')}
+    ${photoHtml}
     <div class="wz-card__body">
       <h4>${esc(w.name)}</h4>
       <p class="wz-card__city">${esc(w.city)}</p>
@@ -4222,7 +4330,7 @@ function openWisataLocation(id) {
   if (!body) return;
   const title = $('#wzLocTitle');
   if (title) title.textContent = t('wz.locTitle');
-  const pt = photoOf('wz:' + w.id);
+  const pt = photoOf('wz:' + w.id) || w.photo_url || '';
   const countryLabel = c ? (c.flag + ' ' + cname(c)) : w.country;
   // Tanpa peta: data wisata hanya memuat kota/wilayah, bukan koordinat yang bisa di-zoom.
   body.innerHTML = `
@@ -4637,7 +4745,17 @@ function sendHotelChat() {
 }
 document.addEventListener('click', e => {
   const chatBtn = e.target.closest('[data-hotel-chat]');
-  if (chatBtn) { openHotelChat(chatBtn.dataset.hotelChat); return; }
+  if (chatBtn) {
+    const h = allHotels().find(x => x.id === chatBtn.dataset.hotelChat);
+    const wa = h && String(h.wa || '').replace(/[^0-9]/g, '');
+    if (wa) {
+      const msg = encodeURIComponent('Halo admin ' + (h ? h.name : '') + ', saya ingin bertanya tentang kamar, harga, dan ketersediaan.');
+      window.open('https://wa.me/' + wa + '?text=' + msg, '_blank');
+      return;
+    }
+    openHotelChat(chatBtn.dataset.hotelChat);
+    return;
+  }
   const frow = e.target.closest('[data-flight-row]');
   if (frow) {
     const ap = flySelAirport(); if (!ap) return;
@@ -4768,6 +4886,7 @@ function admOpenHotelForm(h) {
   $('#aHotelTier').value = h && ['mewah', 'sedang', 'hemat'].includes(h.tier) ? h.tier : 'sedang';
   $('#aHotelDesc').value = h ? (h.desc || '') : '';
   $('#aHotelAmen').value = h ? (h.amen || '') : '';
+  $('#aHotelWa').value = h ? (h.wa || '') : '';
   try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
   const inp = $('#aHotelName'); if (inp) inp.focus();
 }
@@ -4881,7 +5000,8 @@ if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
     country: $('#aHotelCountry').value || 'indonesia',
     tier: ['mewah', 'sedang', 'hemat'].includes($('#aHotelTier').value) ? $('#aHotelTier').value : 'sedang',
     desc: $('#aHotelDesc').value.trim(),
-    amen: $('#aHotelAmen').value.trim()
+    amen: $('#aHotelAmen').value.trim(),
+    wa: $('#aHotelWa').value.trim()
   };
   const st = hotelStore();
   if (admHotelEditId) {
@@ -5141,6 +5261,7 @@ if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
   loadJournal();
   ensureAdminFlag();
   loadGuideEntries();
+  loadWisataPlaces();
   initMap();
   startFeature();
   clockTick();
