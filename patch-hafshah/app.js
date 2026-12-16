@@ -3587,7 +3587,8 @@ function trWordMap(lang) {
   return (trMaps[lang] = map);
 }
 const TR_LATIN = new Set(['id', 'en', 'vi', 'ms', 'fil', 'pt']);
-function translate(text, from, to) {
+/* Kamus offline hanya dipakai bila seluruh teks cocok persis dengan frasa/kata. */
+function translateExact(text, from, to) {
   from = from || 'id';
   to = to || 'en';
   const clean = String(text || '').trim();
@@ -3598,6 +3599,15 @@ function translate(text, from, to) {
   const words = typeof TR_WORDS !== 'undefined' ? TR_WORDS : [];
   const ph = phrases.concat(words).find(p => trNorm(p[from]) === norm);
   if (ph && ph[to]) return { text: ph[to], ok: true };
+  return { text: '', ok: false };
+}
+/* Terjemahan kata per kata offline, hanya cadangan bila terjemahan online gagal. */
+function translateWords(text, from, to) {
+  from = from || 'id';
+  to = to || 'en';
+  const clean = String(text || '').trim();
+  if (!clean) return { text: '', ok: false };
+  if (from === to) return { text: clean, ok: true };
   const map = trWordMap(from);
   const sep = (typeof TR_LANGS !== 'undefined' && TR_LANGS[to] && TR_LANGS[to].sep) || ' ';
   let hit = 0;
@@ -3618,6 +3628,11 @@ function translate(text, from, to) {
   let res = out.join(sep);
   if (TR_LATIN.has(to)) res = res.charAt(0).toUpperCase() + res.slice(1);
   return { text: res, ok: true };
+}
+function translate(text, from, to) {
+  const exact = translateExact(text, from, to);
+  if (exact.text) return exact;
+  return translateWords(text, from, to);
 }
 
 /* Terjemahan online memakai Azure AI Translator (paket gratis F0).
@@ -3653,69 +3668,139 @@ function syncTranslation(text, from, to) {
   const row = cache[key];
   return (row && row.text) ? row : null;
 }
+function trDecode(s) {
+  const named = { quot: '"', apos: "'", amp: '&', lt: '<', gt: '>', nbsp: ' ' };
+  return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
+    if (k[0] === '#') {
+      const n = k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    const v = named[k.toLowerCase()];
+    return v !== undefined ? v : m;
+  });
+}
+/* Pecah teks panjang menjadi potongan pendek (batas MyMemory sekitar 500 karakter). */
+function trChunks(text, max) {
+  max = max || 450;
+  const out = [];
+  String(text || '').split(/\r?\n/).forEach(line => {
+    if (!line.trim()) { out.push(''); return; }
+    let cur = '';
+    const parts = line.match(/[^.!?…]+[.!?…]*\s*|[.!?…]+\s*/g) || [line];
+    parts.forEach(part => {
+      if ((cur + part).length > max && cur.trim()) { out.push(cur.trim()); cur = ''; }
+      if (part.length > max) {
+        part.split(/\s+/).forEach(w => {
+          if ((cur + ' ' + w).trim().length > max && cur.trim()) { out.push(cur.trim()); cur = ''; }
+          cur = cur ? cur + ' ' + w : w;
+        });
+      } else {
+        cur += part;
+      }
+    });
+    if (cur.trim()) out.push(cur.trim());
+  });
+  return out;
+}
 async function translateMyMemory(text, from, to) {
-  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(String(text || '')) +
-    '&langpair=' + encodeURIComponent(from + '|' + to);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const d = await res.json();
-  const out = d && d.responseData && d.responseData.translatedText;
-  if (!out || Number(d.responseStatus) !== 200 || /MYMEMORY WARNING/i.test(String(out))) throw new Error('no translation');
-  return String(out);
+  const chunks = trChunks(text);
+  const lines = [];
+  for (const chunk of chunks) {
+    if (!chunk) { lines.push(''); continue; }
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) +
+      '&langpair=' + encodeURIComponent(from + '|' + to);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    const out = d && d.responseData && d.responseData.translatedText;
+    if (!out || Number(d.responseStatus) !== 200 || /MYMEMORY WARNING/i.test(String(out))) throw new Error('no translation');
+    const clean = trDecode(out).trim();
+    if (!clean || clean.toLowerCase() === chunk.toLowerCase()) throw new Error('no translation');
+    lines.push(clean);
+  }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 let trSeq = 0;
 async function runTranslate() {
   const outEl = $('#transOutput');
   const srcEl = $('#transSource');
-  const text = $('#transInput').value;
+  const inputEl = $('#transInput');
+  const text = inputEl ? inputEl.value : '';
   const normText = String(text || '').trim();
   const seq = ++trSeq;
-  const res = translate(text, state.transLang, state.transTo);
-  if (res.text) {
-    outEl.textContent = res.text;
+  if (!normText) {
+    outEl.textContent = t('tr.empty');
+    outEl.classList.add('is-muted');
+    if (srcEl) srcEl.textContent = '';
+    return { text: '', ok: false };
+  }
+  const exact = translateExact(normText, state.transLang, state.transTo);
+  if (exact.text) {
+    outEl.textContent = exact.text;
     outEl.classList.remove('is-muted');
     if (srcEl) srcEl.textContent = t('tr.offline');
-    return res;
+    return exact;
   }
-  if (normText) {
-    const cached = syncTranslation(normText, state.transLang, state.transTo);
-    if (cached) {
-      outEl.textContent = cached.text;
-      outEl.classList.remove('is-muted');
-      if (srcEl) srcEl.textContent = cached.source === 'Azure AI Translator' ? t('tr.online') : t('tr.cache');
-      return { text: cached.text, ok: true, online: true };
-    }
-    outEl.textContent = t('tr.translating');
-    outEl.classList.add('is-muted');
-    if (azureConfigured()) {
-      try {
-        const out = await translateAzure(normText, state.transLang, state.transTo);
-        if (seq !== trSeq) return { text: out, ok: !!out };
-        if (out) {
-          outEl.textContent = out;
-          outEl.classList.remove('is-muted');
-          if (srcEl) srcEl.textContent = t('tr.online');
-          return { text: out, ok: true, online: true };
-        }
-      } catch (e) { /* lanjut ke MyMemory */ }
-      if (seq !== trSeq) return { text: '', ok: false };
-    }
+  const cached = syncTranslation(normText, state.transLang, state.transTo);
+  if (cached) {
+    outEl.textContent = cached.text;
+    outEl.classList.remove('is-muted');
+    if (srcEl) srcEl.textContent = cached.source === 'Azure AI Translator' ? t('tr.online') : t('tr.cache');
+    return { text: cached.text, ok: true, online: true };
+  }
+  outEl.textContent = t('tr.translating');
+  outEl.classList.add('is-muted');
+  let onlineOut = '';
+  let onlineSrc = '';
+  if (azureConfigured()) {
+    try {
+      const out = await translateAzure(normText, state.transLang, state.transTo);
+      if (seq !== trSeq) return { text: out, ok: !!out };
+      if (out) { onlineOut = out; onlineSrc = t('tr.online'); }
+    } catch (e) { /* lanjut ke MyMemory */ }
+    if (seq !== trSeq) return { text: '', ok: false };
+  }
+  if (!onlineOut) {
     try {
       const out = await translateMyMemory(normText, state.transLang, state.transTo);
       if (seq !== trSeq) return { text: out, ok: !!out };
-      if (out) {
-        outEl.textContent = out;
-        outEl.classList.remove('is-muted');
-        if (srcEl) srcEl.textContent = t('tr.mymemory');
-        return { text: out, ok: true, online: true };
-      }
-    } catch (e) { /* jatuh ke pesan tidak ditemukan */ }
+      if (out) { onlineOut = out; onlineSrc = t('tr.mymemory'); }
+    } catch (e) { /* lanjut ke kamus offline */ }
     if (seq !== trSeq) return { text: '', ok: false };
+  }
+  if (onlineOut) {
+    outEl.textContent = onlineOut;
+    outEl.classList.remove('is-muted');
+    if (srcEl) srcEl.textContent = onlineSrc;
+    return { text: onlineOut, ok: true, online: true };
+  }
+  const words = translateWords(normText, state.transLang, state.transTo);
+  if (words.text) {
+    outEl.textContent = words.text;
+    outEl.classList.remove('is-muted');
+    if (srcEl) srcEl.textContent = t('tr.offline');
+    return words;
   }
   outEl.textContent = t('tr.notFound');
   outEl.classList.add('is-muted');
   if (srcEl) srcEl.textContent = azureConfigured() ? t('tr.offlineMode') : t('tr.offline');
   return { text: '', ok: false };
+}
+/* Sebagian browser/pengelola sandi bisa mengganti isi kotak teks dengan deretan garis bawah. */
+let transLast = '';
+const _transInputEl = $('#transInput');
+if (_transInputEl) {
+  transLast = _transInputEl.value;
+  _transInputEl.addEventListener('input', () => {
+    const raw = _transInputEl.value;
+    if (raw.length >= 4 && /^[_\s]+$/.test(raw) && !/[A-Za-z0-9]/.test(raw)) {
+      _transInputEl.value = transLast;
+      return;
+    }
+    const clean = raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '').replace(/_{4,}/g, '');
+    if (clean !== raw) _transInputEl.value = clean;
+    transLast = _transInputEl.value;
+  });
 }
 
 function renderTransTarget() {
@@ -3733,6 +3818,7 @@ $('#transBtn').addEventListener('click', () => {
 
 $('#transClear').addEventListener('click', () => {
   $('#transInput').value = '';
+  transLast = '';
   $('#transInput').focus();
   $('#transOutput').textContent = '';
   $('#transOutput').classList.remove('is-muted');
@@ -3775,7 +3861,7 @@ $('#swapLang').addEventListener('click', () => {
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === state.transLang));
   const sel = $('#transTarget');
   if (sel) sel.value = state.transTo;
-  if (swapPair && prevOut) $('#transInput').value = prevOut;
+  if (swapPair && prevOut) { $('#transInput').value = prevOut; transLast = prevOut; }
   renderPhrases();
   runTranslate();
   toast(t('toast.langChanged'));
@@ -3821,6 +3907,7 @@ $('#phrases').addEventListener('click', e => {
   const p = list[+b.dataset.ph];
   if (!p) return;
   $('#transInput').value = p.id;
+  transLast = p.id;
   state.transLang = 'id';
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === 'id'));
   runTranslate().then(res => {
