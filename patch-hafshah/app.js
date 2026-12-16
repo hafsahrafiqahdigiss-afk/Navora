@@ -597,6 +597,21 @@ const MAP_POINTS = [
   { key: 'timorleste', lat: -8.55, lng: 125.57 },
 ];
 
+/* Kotak batas tiap negara: [selatan, barat, utara, timur] untuk zoom otomatis. */
+const MAP_BOUNDS = {
+  thailand: [5.6, 97.3, 20.5, 105.6],
+  indonesia: [-11.0, 94.9, 6.1, 141.1],
+  vietnam: [8.2, 102.1, 23.4, 109.5],
+  malaysia: [0.85, 99.6, 7.4, 119.3],
+  singapura: [1.16, 103.6, 1.47, 104.05],
+  filipina: [4.2, 116.9, 21.3, 127.0],
+  kamboja: [10.3, 102.3, 14.8, 107.7],
+  laos: [13.9, 100.1, 22.6, 107.7],
+  myanmar: [9.6, 92.1, 28.6, 101.2],
+  brunei: [4.0, 114.0, 5.1, 115.4],
+  timorleste: [-9.5, 124.0, -8.1, 127.4],
+};
+
 const POPULAR_CITIES = [
   { key: 'thailand' }, { key: 'indonesia' }, { key: 'malaysia' },
   { key: 'singapura' }, { key: 'filipina' }, { key: 'vietnam' },
@@ -1362,7 +1377,7 @@ function initMap() {
   }
   map = L.map('map', {
     center: [6, 108], zoom: 4,
-    zoomControl: false, attributionControl: true,
+    zoomControl: false, attributionControl: true, zoomSnap: .25,
     scrollWheelZoom: false, tap: true,
   });
   tileLayer = L.tileLayer(TILES.std.url, {
@@ -1401,10 +1416,25 @@ function selectCountry(key) {
   $('#mapCard img').alt = cname(c);
   syncSaveButtons();
   clockTick();
+  zoomToCountry(key);
   if (markers[key]) {
     markers[key].openTooltip();
     setTimeout(() => markers[key] && markers[key].closeTooltip(), 2200);
   }
+}
+
+/* Negara yang wilayahnya lebar tetap diberi zoom minimum agar peta benar-benar mendekat. */
+const MAP_MIN_ZOOM = { indonesia: 4, thailand: 4.5, vietnam: 4.5, myanmar: 4.25 };
+
+function zoomToCountry(key) {
+  const b = MAP_BOUNDS[key];
+  if (!map || !b) return;
+  if (state.tab !== 'peta') { setTimeout(() => zoomToCountry(key), 120); return; }
+  const bounds = L.latLngBounds([[b[0], b[1]], [b[2], b[3]]]);
+  const fit = map.getBoundsZoom(bounds, false, L.point(12, 12));
+  const minZoom = MAP_MIN_ZOOM[key] || 4.5;
+  const zoom = Math.min(Math.max(fit, minZoom), 9);
+  map.flyTo(bounds.getCenter(), zoom, { duration: .9 });
 }
 
 $('#mapCard').addEventListener('click', () => openDetail(state.map));
@@ -1417,9 +1447,8 @@ $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key 
 $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
 $('#zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
 $('#locateBtn').addEventListener('click', () => {
-  const p = MAP_POINTS.find(x => x.key === state.map) || MAP_POINTS[0];
   if (!map) return;
-  map.flyTo([p.lat, p.lng], 5, { duration: .8 });
+  zoomToCountry(state.map);
   toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
 });
 $('#layersBtn').addEventListener('click', () => {
