@@ -34,7 +34,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7215136,
    "lng": 100.516885,
-   "website": "https://www.lebua.com/state-tower"
+   "website": "https://www.lebua.com/state-tower",
+   "addr": "1055 State Tower ถนนสีลม, แขวงสีลม, Bangkok 10500"
   },
   {
    "id": "osm-node-317957633",
@@ -47,7 +48,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7571598,
    "lng": 100.5218859,
-   "website": ""
+   "website": "",
+   "addr": "1 ซอยเพชรบุรี 1, ชุมชนโค้งรถไฟยมราช, แขวงทุ่งพญาไท, Bangkok 10400"
   },
   {
    "id": "osm-node-476307466",
@@ -60,7 +62,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7176464,
    "lng": 100.5254721,
-   "website": ""
+   "website": "",
+   "addr": "ซอยสาทร 13, ชุมชนเซ็นหลุยส์ 3, แขวงยานนาวา, Bangkok 10120"
   },
   {
    "id": "osm-node-776746274",
@@ -73,7 +76,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7601131,
    "lng": 100.5027895,
-   "website": "https://www.facebook.com/thefamilybkk"
+   "website": "https://www.facebook.com/thefamilybkk",
+   "addr": "1 6 ถนนประชาธิปไตย, วิสุทธิกษัตริย์, แขวงบ้านพานถม, Bangkok 10200"
   },
   {
    "id": "osm-node-951517623",
@@ -86,7 +90,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7554701,
    "lng": 100.5368263,
-   "website": ""
+   "website": "",
+   "addr": "ซอยเพชรบุรี 13, แขวงถนนพญาไท, Bangkok 10400"
   },
   {
    "id": "osm-node-1142880102",
@@ -99,7 +104,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7212127,
    "lng": 100.5154612,
-   "website": "https://www.bossotelinn.com/"
+   "website": "https://www.bossotelinn.com/",
+   "addr": "ซอยเจริญกรุง 42, แขวงบางรัก, Bangkok 10500"
   },
   {
    "id": "osm-node-1196935417",
@@ -112,7 +118,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7150996,
    "lng": 100.5146901,
-   "website": "https://www.7eleven.co.th/"
+   "website": "https://www.7eleven.co.th/",
+   "addr": "ซอยเจริญกรุง 57, แขวงยานนาวา, Bangkok 10120"
   },
   {
    "id": "osm-node-1632794902",
@@ -125,7 +132,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.764882,
    "lng": 100.5027294,
-   "website": "http://www.swanabangkok.com/"
+   "website": "http://www.swanabangkok.com/",
+   "addr": "ซอยวรผงษ์, วิสุทธิกษัตริย์, แขวงบ้านพานถม, Bangkok 10200"
   },
   {
    "id": "osm-node-1725736667",
@@ -138,7 +146,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7456331,
    "lng": 100.519515,
-   "website": ""
+   "website": "",
+   "addr": "ซอยพระรามที่ 6 ซอย 5, ประชาคมเจริญผล, แขวงรองเมือง, Bangkok 10330"
   },
   {
    "id": "osm-node-1868784630",
@@ -151,7 +160,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7199971,
    "lng": 100.5150385,
-   "website": ""
+   "website": "",
+   "addr": "ซอยเจริญกรุง 46, แขวงบางรัก, Bangkok 10500"
   },
   {
    "id": "osm-node-1887121773",
@@ -164,7 +174,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7448277,
    "lng": 100.4912739,
-   "website": ""
+   "website": "",
+   "addr": "ซอยประตูนกยูง, ชุมชนท่าเตียน, แขวงพระบรมมหาราชวัง, Bangkok 10200"
   },
   {
    "id": "osm-node-2122149474",
@@ -177,7 +188,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7178473,
    "lng": 100.5164637,
-   "website": ""
+   "website": "",
+   "addr": "ซอยสาทร 23, แขวงยานนาวา, Bangkok 10120"
   },
   {
    "id": "osm-node-2310928058",
@@ -190,7 +202,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.7521872,
    "lng": 100.5300557,
-   "website": ""
+   "website": "",
+   "addr": "359/1 ซอยเพชรบุรี 12, บ้านครัวเหนือ, แขวงถนนเพชรบุรี, Bangkok 10400"
   },
   {
    "id": "osm-node-2318670330",
@@ -203,7 +216,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 13.718451,
    "lng": 100.52671,
-   "website": ""
+   "website": "",
+   "addr": "ซอยสาทร 11, ชุมชนเซ็นหลุยส์ 3, แขวงยานนาวา, Bangkok 10120"
   },
   {
    "id": "osm-node-824317972",
@@ -216,7 +230,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.185756,
    "lng": 106.8291834,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Jaksa, Menteng, Kebon Sirih, Jakarta Pusat 10340"
   },
   {
    "id": "osm-node-1394577147",
@@ -229,7 +244,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.2192714,
    "lng": 106.8365341,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Hajjah R. Rasuna Said, Jakarta Selatan, Karet Kuningan, Daerah Khusus Ibukota Jakarta 12920"
   },
   {
    "id": "osm-node-2400155117",
@@ -242,7 +258,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.2238064,
    "lng": 106.8335263,
-   "website": ""
+   "website": "",
+   "addr": "C-22A Jalan Hajjah R. Rasuna Said, Jakarta Selatan, Karet Kuningan, Daerah Khusus Ibukota Jakarta 12940"
   },
   {
    "id": "osm-node-2560831705",
@@ -255,7 +272,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1724023,
    "lng": 106.8632249,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Letnan Jenderal Suprapto, Cempaka Putih Barat, Jakarta Pusat 10530"
   },
   {
    "id": "osm-node-3495097793",
@@ -268,7 +286,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.2173821,
    "lng": 106.8343518,
-   "website": "https://www.astonhotelsinternational.com/en/hotel/view/44/the-grove-suites-by-grand-aston"
+   "website": "https://www.astonhotelsinternational.com/en/hotel/view/44/the-grove-suites-by-grand-aston",
+   "addr": "Jalan Epicentrum Tengah, Jakarta Selatan, Karet Kuningan, Daerah Khusus Ibukota Jakarta 12940"
   },
   {
    "id": "osm-node-3697659035",
@@ -281,7 +300,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1856391,
    "lng": 106.829224,
-   "website": ""
+   "website": "",
+   "addr": "Gang Kebon Sirih Timur 03, Menteng, Kebon Sirih, Jakarta Pusat 10340"
   },
   {
    "id": "osm-node-3697659038",
@@ -294,7 +314,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1836685,
    "lng": 106.829682,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Jaksa, Menteng, Kebon Sirih, Jakarta Pusat 10340"
   },
   {
    "id": "osm-node-3733197625",
@@ -307,7 +328,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.18836,
    "lng": 106.819745,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Kebon Kacang I, Tanah Abang, Kebon Kacang, Jakarta Pusat 10240"
   },
   {
    "id": "osm-node-3768283373",
@@ -320,7 +342,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.2084117,
    "lng": 106.8225199,
-   "website": ""
+   "website": "",
+   "addr": "76-78 Jalan Jenderal Sudirman, Setiabudi, Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12920"
   },
   {
    "id": "osm-node-4047404719",
@@ -333,7 +356,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1841333,
    "lng": 106.8289567,
-   "website": ""
+   "website": "",
+   "addr": "Gang Kebon Sirih Barat Dalam I Gang 7, Menteng, Kebon Sirih, Jakarta Pusat 10340"
   },
   {
    "id": "osm-node-4146179927",
@@ -346,7 +370,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.232973,
    "lng": 106.8447543,
-   "website": ""
+   "website": "",
+   "addr": "29 Jalan Profesor Dokter Supomo SH, Tebet Barat, Daerah Khusus Ibukota Jakarta 12810"
   },
   {
    "id": "osm-node-4146360260",
@@ -359,7 +384,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1938028,
    "lng": 106.8224472,
-   "website": ""
+   "website": "",
+   "addr": "Kav. 28, No.30 Jalan Mohammad Husni Thamrin, Menteng, Gondangdia, Jakarta Pusat 10350"
   },
   {
    "id": "osm-node-4146540889",
@@ -372,7 +398,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1723652,
    "lng": 106.8344121,
-   "website": ""
+   "website": "",
+   "addr": "No.1 Jalan Lapangan Banteng Selatan, Sawah Besar, Pasar Baru, Jakarta Pusat 10710"
   },
   {
    "id": "osm-node-4146620226",
@@ -385,7 +412,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -6.1870817,
    "lng": 106.8205212,
-   "website": ""
+   "website": "",
+   "addr": "No. 135 Jalan KH Wahid Hasyim, Menteng, Kebon Sirih, Jakarta Pusat 10240"
   },
   {
    "id": "osm-node-482898720",
@@ -398,7 +426,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1588083,
    "lng": 101.7000583,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Sultan Ismail, Kampung Cendana, Chow Kit, Kuala Lumpur 50250"
   },
   {
    "id": "osm-node-534648572",
@@ -411,7 +440,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1512638,
    "lng": 101.6961245,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Melayu, Kampung Cendana, Kuala Lumpur 50050"
   },
   {
    "id": "osm-node-921975071",
@@ -424,7 +454,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1451796,
    "lng": 101.7076369,
-   "website": ""
+   "website": "",
+   "addr": "16 Jalan Alor, Bukit Bintang, Kuala Lumpur 50200"
   },
   {
    "id": "osm-node-945162649",
@@ -437,7 +468,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1333068,
    "lng": 101.6890339,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Tun Sambanthan 4, Brickfields, Kuala Lumpur 50470"
   },
   {
    "id": "osm-node-995503922",
@@ -450,7 +482,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1352656,
    "lng": 101.6857595,
-   "website": "https://www.hilton.com/en/hotels/kulhihi-hilton-kuala-lumpur/"
+   "website": "https://www.hilton.com/en/hotels/kulhihi-hilton-kuala-lumpur/",
+   "addr": "3 Jalan Stesen Sentral, Bangsar, Kuala Lumpur 50470"
   },
   {
    "id": "osm-node-1231715034",
@@ -463,7 +496,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.157215,
    "lng": 101.705384,
-   "website": "https://www.marriott.com/en-us/hotels/kulrn-renaissance-kuala-lumpur-hotel-and-convention-centre/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"
+   "website": "https://www.marriott.com/en-us/hotels/kulrn-renaissance-kuala-lumpur-hotel-and-convention-centre/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+   "addr": "Jalan Ampang, Kampung Paya, Kuala Lumpur 50450"
   },
   {
    "id": "osm-node-1326944906",
@@ -476,7 +510,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1502588,
    "lng": 101.7144661,
-   "website": "https://www.princehotelkl.com/"
+   "website": "https://www.princehotelkl.com/",
+   "addr": "4 Jalan Conlay, Bukit Bintang, Kuala Lumpur 50450"
   },
   {
    "id": "osm-node-1444606414",
@@ -489,7 +524,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1436954,
    "lng": 101.6985575,
-   "website": ""
+   "website": "",
+   "addr": "62 Jalan Sultan, Bukit Bintang, Kuala Lumpur 50000"
   },
   {
    "id": "osm-node-1543756698",
@@ -502,7 +538,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1453392,
    "lng": 101.7148947,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Imbi, Kampung Dollah, Maluri, Kuala Lumpur 55100"
   },
   {
    "id": "osm-node-1543767734",
@@ -515,7 +552,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1443335,
    "lng": 101.7121987,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Sultan Ismail, Kampung Dollah, Bukit Bintang, Kuala Lumpur 55100"
   },
   {
    "id": "osm-node-1568686703",
@@ -528,7 +566,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1453091,
    "lng": 101.7123324,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Walter Grenier, Kampung Dollah, Maluri, Kuala Lumpur 55100"
   },
   {
    "id": "osm-node-1568696148",
@@ -541,7 +580,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1450332,
    "lng": 101.7126797,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Walter Grenier, Kampung Dollah, Bukit Bintang, Kuala Lumpur 55100"
   },
   {
    "id": "osm-node-1635661887",
@@ -554,7 +594,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.135628,
    "lng": 101.6864422,
-   "website": "https://www.marriott.com/hotels/travel/kulmd-le-meridien-kuala-lumpur/"
+   "website": "https://www.marriott.com/hotels/travel/kulmd-le-meridien-kuala-lumpur/",
+   "addr": "2 Jalan Stesen Sentral, Bangsar, Kuala Lumpur 50470"
   },
   {
    "id": "osm-node-1658676264",
@@ -567,7 +608,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 3.1609525,
    "lng": 101.7289049,
-   "website": ""
+   "website": "",
+   "addr": "222 Jalan Ampang, Kampung Datuk Keramat, Kuala Lumpur 54000"
   },
   {
    "id": "osm-node-4035665835",
@@ -580,7 +622,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2463653,
    "lng": 103.842351,
-   "website": "http://www.wsingaporesentosacove.com"
+   "website": "http://www.wsingaporesentosacove.com",
+   "addr": "21 Ocean Way, Sentosa Cove, Singapura 098374"
   },
   {
    "id": "osm-node-4302903880",
@@ -593,7 +636,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2796267,
    "lng": 103.8400076,
-   "website": "https://www.dorsetthotels.com/singapore"
+   "website": "https://www.dorsetthotels.com/singapore",
+   "addr": "333 New Bridge Road, Chinatown, Tanjong Pagar, Singapura 088765"
   },
   {
    "id": "osm-node-4302903882",
@@ -606,7 +650,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2940043,
    "lng": 103.8539661,
-   "website": "https://www.fairmont.com/singapore"
+   "website": "https://www.fairmont.com/singapore",
+   "addr": "80 Bras Basah Road, City Hall, Civic District, Singapura 189560"
   },
   {
    "id": "osm-node-4302903886",
@@ -619,7 +664,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.3116463,
    "lng": 103.8549745,
-   "website": "https://owenhouse.habyt.com/"
+   "website": "https://owenhouse.habyt.com/",
+   "addr": "2 Owen Road, Farrer Park, Little India, Singapura 218842"
   },
   {
    "id": "osm-node-4302903887",
@@ -632,7 +678,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.3149698,
    "lng": 103.8910396,
-   "website": "www.fourchain.com.sg"
+   "website": "www.fourchain.com.sg",
+   "addr": "757 Geylang Road, Aljunied, Geylang, Singapura 389659"
   },
   {
    "id": "osm-node-4302903888",
@@ -645,7 +692,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.3052102,
    "lng": 103.8286527,
-   "website": "https://www.fourseasons.com/singapore"
+   "website": "https://www.fourseasons.com/singapore",
+   "addr": "190 Orchard Boulevard, Singapura 248646"
   },
   {
    "id": "osm-node-4302905381",
@@ -658,7 +706,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.3045445,
    "lng": 103.8529987,
-   "website": "www.adamsonlodge.com"
+   "website": "www.adamsonlodge.com",
+   "addr": "6 & 7 Perak Road, Little India, Singapura 208127"
   },
   {
    "id": "osm-node-4302905382",
@@ -671,7 +720,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2965141,
    "lng": 103.8553424,
-   "website": "www.hoteladonis.com"
+   "website": "www.hoteladonis.com",
+   "addr": "13 Purvis Street, Bugis, Civic District, Singapura 188592"
   },
   {
    "id": "osm-node-4302905384",
@@ -684,7 +734,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2521753,
    "lng": 103.8221922,
-   "website": "www.amarasanctuary.com"
+   "website": "www.amarasanctuary.com",
+   "addr": "1 Larkhill Road, Sentosa, Southern Islands, Singapura 099394"
   },
   {
    "id": "osm-node-4302905385",
@@ -697,7 +748,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2749407,
    "lng": 103.8436571,
-   "website": "https://www.amarahotels.com/"
+   "website": "https://www.amarahotels.com/",
+   "addr": "165 Tanjong Pagar Road, Anson, Civic District, Singapura 088539"
   },
   {
    "id": "osm-node-4302905386",
@@ -710,7 +762,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2967549,
    "lng": 103.8558647,
-   "website": ""
+   "website": "",
+   "addr": "21 Middle Road, Bugis, Civic District, Singapura 188931"
   },
   {
    "id": "osm-node-4302905812",
@@ -723,7 +776,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2875417,
    "lng": 103.8481413,
-   "website": "https://www.hotelcloverthearts.com/"
+   "website": "https://www.hotelcloverthearts.com/",
+   "addr": "58 South Bridge Road, Boat Quay, Singapore River, Singapura 058689"
   },
   {
    "id": "osm-node-4302905814",
@@ -736,7 +790,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.2883473,
    "lng": 103.8478558,
-   "website": ""
+   "website": "",
+   "addr": "16 Carpenter Street, Boat Quay, Singapore River, Singapura 059905"
   },
   {
    "id": "osm-node-4302905816",
@@ -749,7 +804,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 1.3116336,
    "lng": 103.8826879,
-   "website": ""
+   "website": "",
+   "addr": "22 Jalan Molek, Aljunied, Geylang, Singapura 399541"
   },
   {
    "id": "osm-node-255070490",
@@ -762,7 +818,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5736824,
    "lng": 120.9833401,
-   "website": ""
+   "website": "",
+   "addr": "A. Mabini Street, Barangay 699, Malate, Manila 1004"
   },
   {
    "id": "osm-node-255072468",
@@ -775,7 +832,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5654699,
    "lng": 120.9851991,
-   "website": ""
+   "website": "",
+   "addr": "Aldecoa Street, Barangay 701, Malate, Manila 1000"
   },
   {
    "id": "osm-node-530577496",
@@ -788,7 +846,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.574576,
    "lng": 120.9866717,
-   "website": ""
+   "website": "",
+   "addr": "Luis Maria Guerrero Street, Barangay 697, Malate, Manila 1004"
   },
   {
    "id": "osm-node-662711062",
@@ -801,7 +860,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5657717,
    "lng": 120.9849624,
-   "website": ""
+   "website": "",
+   "addr": "Roxas Boulevard Service Road, Barangay 701, Malate, Manila 1004"
   },
   {
    "id": "osm-node-665698212",
@@ -814,7 +874,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5735775,
    "lng": 121.0005542,
-   "website": ""
+   "website": "",
+   "addr": "Rubi Street, San Andres Bukid, Manila 1017"
   },
   {
    "id": "osm-node-994948909",
@@ -827,7 +888,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.6186202,
    "lng": 121.0100696,
-   "website": ""
+   "website": "",
+   "addr": "E. Rodriguez Sr. Avenue, Tatalon, Quezon City 1113, Manila"
   },
   {
    "id": "osm-node-1038011236",
@@ -840,7 +902,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5895912,
    "lng": 120.9756864,
-   "website": ""
+   "website": "",
+   "addr": "Urdaneta Street, Intramuros, Manila 1002"
   },
   {
    "id": "osm-node-1300516322",
@@ -853,7 +916,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5632411,
    "lng": 121.0006155,
-   "website": ""
+   "website": "",
+   "addr": "Zobel Roxas Street, Palanan, Makati 1017, Manila"
   },
   {
    "id": "osm-node-1697421274",
@@ -866,7 +930,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5753782,
    "lng": 120.9833631,
-   "website": ""
+   "website": "",
+   "addr": "M. Adriatico Street, Barangay 669, Ermita, Manila 1000"
   },
   {
    "id": "osm-node-1803974363",
@@ -879,7 +944,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.611593,
    "lng": 120.986139,
-   "website": ""
+   "website": "",
+   "addr": "Mendoza Boulevard, Barangay 317, Santa Cruz, Manila 1015"
   },
   {
    "id": "osm-node-2082861441",
@@ -892,7 +958,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5672436,
    "lng": 121.0064636,
-   "website": ""
+   "website": "",
+   "addr": "Pablo Ocampo Street, La Paz, San Antonio, Makati 1017, Manila"
   },
   {
    "id": "osm-node-2472157309",
@@ -905,7 +972,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.6083263,
    "lng": 121.0175629,
-   "website": ""
+   "website": "",
+   "addr": "Palanza Street, Araneta Village, Doña Imelda, Quezon City 1113, Manila"
   },
   {
    "id": "osm-node-2745351149",
@@ -918,7 +986,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.5778702,
    "lng": 120.9819254,
-   "website": ""
+   "website": "",
+   "addr": "Padre Faura Street, Barangay 667, Ermita, Manila 1000"
   },
   {
    "id": "osm-node-2869870706",
@@ -931,7 +1000,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 14.6080205,
    "lng": 121.003021,
-   "website": ""
+   "website": "",
+   "addr": "Craig Street, Barangay 410, Manila 1008"
   },
   {
    "id": "osm-node-335641430",
@@ -944,7 +1014,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0340035,
    "lng": 105.8471444,
-   "website": ""
+   "website": "",
+   "addr": "Phố Hàng Gà, Tổ dân phố Cửa Đông 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-442031782",
@@ -957,7 +1028,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0273109,
    "lng": 105.8435309,
-   "website": ""
+   "website": "",
+   "addr": "Phố Hai Bà Trưng, Tổ dân phố Nam Ngư, Phường Cửa Nam, Hanoi 11018"
   },
   {
    "id": "osm-node-442033049",
@@ -970,7 +1042,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0258326,
    "lng": 105.8463672,
-   "website": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-grand-hanoi"
+   "website": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-grand-hanoi",
+   "addr": "49 Phố Hai Bà Trưng, Tổ dân phố Quán Sứ, Phường Cửa Nam, Hanoi 11018"
   },
   {
    "id": "osm-node-446033479",
@@ -983,7 +1056,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0137437,
    "lng": 105.8132213,
-   "website": ""
+   "website": "",
+   "addr": "Phố Láng Hạ, Tổ dân phố 16, Phường Đống Đa, Hanoi 11527"
   },
   {
    "id": "osm-node-707253009",
@@ -996,7 +1070,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0353948,
    "lng": 105.8533211,
-   "website": ""
+   "website": "",
+   "addr": "Phố Mã Mây, Tổ dân phố Hàng Buồm 2, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-707253042",
@@ -1009,7 +1084,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0316783,
    "lng": 105.8479749,
-   "website": ""
+   "website": "",
+   "addr": "Ngõ Tạm Thương, Tổ dân phố Hàng Gai 2, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488307",
@@ -1022,7 +1098,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0326388,
    "lng": 105.8495639,
-   "website": ""
+   "website": "",
+   "addr": "Ngõ Hàng Chỉ, Tổ dân phố Hàng Gai 1, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488311",
@@ -1035,7 +1112,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0346495,
    "lng": 105.8517404,
-   "website": ""
+   "website": "",
+   "addr": "49 Ngõ Hài Tượng, Tổ dân phố Hàng Buồm 1, Khu phố cổ, Hanoi 11024"
   },
   {
    "id": "osm-node-708488313",
@@ -1048,7 +1126,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0354757,
    "lng": 105.8527489,
-   "website": ""
+   "website": "",
+   "addr": "Ngõ Đào Duy Từ, Tổ dân phố Hàng Buồm 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488315",
@@ -1061,7 +1140,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0293871,
    "lng": 105.8480711,
-   "website": ""
+   "website": "",
+   "addr": "Gang Distrik (Huyen), Tổ dân phố Hàng Trống 2, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488335",
@@ -1074,7 +1154,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0354506,
    "lng": 105.8525879,
-   "website": ""
+   "website": "",
+   "addr": "Ngõ Đào Duy Từ, Tổ dân phố Hàng Buồm 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488337",
@@ -1087,7 +1168,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0334478,
    "lng": 105.8500291,
-   "website": ""
+   "website": "",
+   "addr": "16 Phố Lương Văn Can, Tổ dân phố Hàng Gai 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488339",
@@ -1100,7 +1182,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.033677,
    "lng": 105.8476149,
-   "website": ""
+   "website": "",
+   "addr": "11 Phố Bát Đàn, Tổ dân phố Hàng Gai 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-708488342",
@@ -1113,7 +1196,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 21.0349399,
    "lng": 105.8469714,
-   "website": "https://www.littlehanoideluxehotel.com/"
+   "website": "https://www.littlehanoideluxehotel.com/",
+   "addr": "Phố Hàng Gà, Tổ dân phố Cửa Đông 3, Phường Hoàn Kiếm, Hanoi 11024"
   },
   {
    "id": "osm-node-441037965",
@@ -1126,7 +1210,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5780931,
    "lng": 104.9214465,
-   "website": ""
+   "website": "",
+   "addr": "ផ្លូវ បារាំង (៤៧), សហគមន៍​បឹងកក់, សង្កាត់ស្រះចក 120210, Phnom Penh"
   },
   {
    "id": "osm-node-442016452",
@@ -1139,7 +1224,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5690951,
    "lng": 104.9188039,
-   "website": ""
+   "website": "",
+   "addr": "មហាវិថី ព្រះមុនីវង្ស (៩៣), សង្កាត់ផ្សារថ្មីទី ២ 120202, Phnom Penh"
   },
   {
    "id": "osm-node-442016454",
@@ -1152,7 +1238,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5704667,
    "lng": 104.9182016,
-   "website": ""
+   "website": "",
+   "addr": "មហាវិថី ព្រះមុនីវង្ស (៩៣), សង្កាត់ផ្សារថ្មីទី ២ 120202, Phnom Penh"
   },
   {
    "id": "osm-node-442016457",
@@ -1165,7 +1252,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5608399,
    "lng": 104.9196502,
-   "website": ""
+   "website": "",
+   "addr": "មហាវិថី ព្រះមុនីវង្ស (៩៣), សង្កាត់បឹងរាំង 120204, Phnom Penh"
   },
   {
    "id": "osm-node-442483129",
@@ -1178,7 +1266,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5813409,
    "lng": 104.9179718,
-   "website": ""
+   "website": "",
+   "addr": "វិថី ព្រះបុទុមសុរិយ្យវង្ស (៧៥), សហគមន៍​បឹងកក់, សង្កាត់ស្រះចក 120210, Phnom Penh"
   },
   {
    "id": "osm-node-444667444",
@@ -1191,7 +1280,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5453824,
    "lng": 104.9301038,
-   "website": ""
+   "website": "",
+   "addr": "មហាវិថី សម្តេច សុធារស (៣), កោះពេជ្រ, សង្កាត់បឹងត្របែក 120101, Phnom Penh"
   },
   {
    "id": "osm-node-444720298",
@@ -1204,7 +1294,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5587319,
    "lng": 104.9362175,
-   "website": ""
+   "website": "",
+   "addr": "315 តីរវិថី ព្រះស៊ីសុវត្តិ, សង្កាត់ជ័យជំនះ 120208, Phnom Penh"
   },
   {
    "id": "osm-node-445237257",
@@ -1217,7 +1308,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5667327,
    "lng": 104.9263829,
-   "website": ""
+   "website": "",
+   "addr": "ផ្លូវ ១៧២, សង្កាត់ផ្សារកណ្ដាលទី ២ 120206, Phnom Penh"
   },
   {
    "id": "osm-node-445243330",
@@ -1230,7 +1322,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5811565,
    "lng": 104.9199314,
-   "website": ""
+   "website": "",
+   "addr": "ផ្លូវ បារាំង (៤៧), សហគមន៍​បឹងកក់, សង្កាត់ស្រះចក 120210, Phnom Penh"
   },
   {
    "id": "osm-node-445259390",
@@ -1243,7 +1336,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5730367,
    "lng": 104.9286396,
-   "website": ""
+   "website": "",
+   "addr": "តីរវិថី ព្រះស៊ីសុវត្តិ, សង្កាត់ផ្សារកណ្ដាលទី ១ 120205, Phnom Penh"
   },
   {
    "id": "osm-node-445263628",
@@ -1256,7 +1350,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5723724,
    "lng": 104.9291303,
-   "website": ""
+   "website": "",
+   "addr": "វិថី ក្រឡាហោម (១១៨), សង្កាត់ផ្សារចាស់ 120209, Phnom Penh"
   },
   {
    "id": "osm-node-445264551",
@@ -1269,7 +1364,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5699308,
    "lng": 104.9299629,
-   "website": ""
+   "website": "",
+   "addr": "ផ្លូវ ១៤៨, សង្កាត់ផ្សារកណ្ដាលទី ១ 120205, Phnom Penh"
   },
   {
    "id": "osm-node-445272621",
@@ -1282,7 +1378,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.5693396,
    "lng": 104.9301694,
-   "website": ""
+   "website": "",
+   "addr": "តីរវិថី ព្រះស៊ីសុវត្តិ, សង្កាត់ផ្សារកណ្ដាលទី ១ 120205, Phnom Penh"
   },
   {
    "id": "osm-node-445341002",
@@ -1295,7 +1392,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 11.571302,
    "lng": 104.9295723,
-   "website": ""
+   "website": "",
+   "addr": "តីរវិថី ព្រះស៊ីសុវត្តិ, សង្កាត់ផ្សារកណ្ដាលទី ១ 120205, Phnom Penh"
   },
   {
    "id": "osm-node-258808516",
@@ -1308,7 +1406,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9652611,
    "lng": 102.6086063,
-   "website": "https://www.malinamphuhotel.com/"
+   "website": "https://www.malinamphuhotel.com/",
+   "addr": "114 Jalan Pangkhām, ບ. ຊຽງຍືນ, ບ້ານຊຽງຍືນ, Vientiane 01000"
   },
   {
    "id": "osm-node-476448271",
@@ -1321,7 +1420,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9640742,
    "lng": 102.6058438,
-   "website": "www.vongkhamsenehotel.com"
+   "website": "www.vongkhamsenehotel.com",
+   "addr": "ຖະໜົນ ມັນທາຕຸລາດ, ບ. ມີໄຊ, ບ້ານມີໄຊ, Vientiane 01001"
   },
   {
    "id": "osm-node-477397417",
@@ -1334,7 +1434,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9635326,
    "lng": 102.6051507,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໜົນ ໜໍ່ແກ້ວກຸມມານ, ບ. ມີໄຊ, ບ້ານມີໄຊ, Vientiane 01001"
   },
   {
    "id": "osm-node-477408047",
@@ -1347,7 +1448,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9633947,
    "lng": 102.6046487,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໝົນ ຟ້າງຸ່ມ, ບ. ມີໄຊ, ບ້ານວັດຈັນ, Vientiane 01005"
   },
   {
    "id": "osm-node-477408072",
@@ -1360,7 +1462,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9649129,
    "lng": 102.6047035,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໜົນ ຝລັ່ງຊົວງິນ, ບ. ມີໄຊ, ບ້ານມີໄຊ, Vientiane 01001"
   },
   {
    "id": "osm-node-486300947",
@@ -1373,7 +1476,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9665162,
    "lng": 102.5939553,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໝົນ ຟ້າງຸ່ມ, ບ້ານສີຖານເໜືອ, Vientiane 01010"
   },
   {
    "id": "osm-node-486300949",
@@ -1386,7 +1490,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.966514,
    "lng": 102.5936606,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໝົນ ຟ້າງຸ່ມ, ບ້ານສີຖານເໜືອ, Vientiane 01010"
   },
   {
    "id": "osm-node-513607021",
@@ -1399,7 +1504,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9537973,
    "lng": 102.6186836,
-   "website": ""
+   "website": "",
+   "addr": "ທະຫນົນທາດກາວ, ບ. ພະໂພ, Vientiane 01006"
   },
   {
    "id": "osm-node-513632406",
@@ -1412,7 +1518,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9653676,
    "lng": 102.5991714,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໜົນສີຖານ, ບ້ານສີຖານເໜືອ, Vientiane 01010"
   },
   {
    "id": "osm-node-513632413",
@@ -1425,7 +1532,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9659025,
    "lng": 102.6019775,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໜົນ ຂຸນບູລົມ, ບ. ວັດຈັນ, ບ້ານວັດຈັນ, Vientiane 01010"
   },
   {
    "id": "osm-node-519002141",
@@ -1438,7 +1546,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9641217,
    "lng": 102.6021011,
-   "website": ""
+   "website": "",
+   "addr": "ຖະໝົນ ຟ້າງຸ່ມ, ບ. ວັດຈັນ, ບ້ານວັດຈັນ, Vientiane 01005"
   },
   {
    "id": "osm-node-524296632",
@@ -1451,7 +1560,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9654853,
    "lng": 102.609896,
-   "website": ""
+   "website": "",
+   "addr": "ທະຫນົນສາມແສນໄທ, ບ. ຊຽງຍືນ, ບ້ານສີຫອມ, Vientiane 01001"
   },
   {
    "id": "osm-node-524296655",
@@ -1464,7 +1574,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9656268,
    "lng": 102.6091324,
-   "website": ""
+   "website": "",
+   "addr": "ທະຫນົນສາມແສນໄທ, ບ. ຊຽງຍືນ, ບ້ານສີຫອມ, Vientiane 01001"
   },
   {
    "id": "osm-node-524396221",
@@ -1477,7 +1588,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 17.9670474,
    "lng": 102.6096302,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Pangkhām, ບ. ສີສະເກດ, ບ້ານຊຽງຍືນ, Vientiane 01001"
   },
   {
    "id": "osm-node-419780982",
@@ -1490,7 +1602,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.815944,
    "lng": 96.1522157,
-   "website": ""
+   "website": "",
+   "addr": "ပုလဲလမ်း, ရွှေတောင်ကြားအမှတ် (၂) ရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-686048946",
@@ -1503,7 +1616,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8659972,
    "lng": 96.1429992,
-   "website": "http://www.hotelyangonmyanmar.com"
+   "website": "http://www.hotelyangonmyanmar.com",
+   "addr": "91/93 ကမ္ဘာအေးစေတီလမ်း, အမှတ် (၇) ရပ်ကွက်(ရွာတန်းရှည်), မရမ်းကုန်း, Yangon 11061"
   },
   {
    "id": "osm-node-1947685253",
@@ -1516,7 +1630,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8070478,
    "lng": 96.1713302,
-   "website": ""
+   "website": "",
+   "addr": "မိုးမခလမ်း, ဂျမား (၂) ရပ်ကွက် (ဗိုလ်ချို(၂)ရပ်ကွက်), Yangon 11211"
   },
   {
    "id": "osm-node-2055983359",
@@ -1529,7 +1644,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8070368,
    "lng": 96.1713767,
-   "website": ""
+   "website": "",
+   "addr": "Moe Ma Kha Lane, ဝေဇယန္တာဥယျာဉ်အိမ်ရာ, ဇ-ရပ်ကွက် (တောင်), Yangon 11071"
   },
   {
    "id": "osm-node-2127820371",
@@ -1542,7 +1658,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8142999,
    "lng": 96.1495788,
-   "website": ""
+   "website": "",
+   "addr": "53(B) ရွှေတောင်ကြားလမ်း Shwe Taung Gyar ( 2 ) Street, ရွှေတောင်ကြားအမှတ် (၂) ရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-2578264079",
@@ -1555,7 +1672,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.836977,
    "lng": 96.1547953,
-   "website": ""
+   "website": "",
+   "addr": "ကမ္ဘာအေးဘုရားလမ်း, အမှတ် (၁၀) ရပ်ကွက် (ချော်တွင်းကုန်း), မရမ်းကုန်း, Yangon 11081"
   },
   {
    "id": "osm-node-2920086645",
@@ -1568,7 +1686,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8261095,
    "lng": 96.1472613,
-   "website": ""
+   "website": "",
+   "addr": "University Avenue Road, ရွှေတောင်ကြားအမှတ် (၁) ရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-2920087424",
@@ -1581,7 +1700,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8177561,
    "lng": 96.1555604,
-   "website": ""
+   "website": "",
+   "addr": "ကမ္ဘောဇ လမ်း Kan Bawza Street, ရွှေတောင်ကြားအမှတ် (၁) ရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-2952052367",
@@ -1594,7 +1714,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8076003,
    "lng": 96.1548884,
-   "website": ""
+   "website": "",
+   "addr": "ကမ္ဘာအေးဘုရားလမ်း, ကိုယ့်မင်းကိုယ့်ချင်းရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-2952114084",
@@ -1607,7 +1728,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8088361,
    "lng": 96.1556814,
-   "website": ""
+   "website": "",
+   "addr": "ကမ္ဘာအေးဘုရားလမ်း, ကိုယ့်မင်းကိုယ့်ချင်းရပ်ကွက်, Yangon 11201"
   },
   {
    "id": "osm-node-2953926463",
@@ -1620,7 +1742,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8234591,
    "lng": 96.1544945,
-   "website": ""
+   "website": "",
+   "addr": "150(D) တက္ကသိုလ်ရိပ်သာ လမ်းသစ်, အဇစ်ကုန်းရပ်ကွက် (ဆရာစံရပ်ကွက်), Yangon 11201"
   },
   {
    "id": "osm-node-2953929956",
@@ -1633,7 +1756,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8230573,
    "lng": 96.1577672,
-   "website": ""
+   "website": "",
+   "addr": "Aye Yeik Thar 2 Street, အဇစ်ကုန်းရပ်ကွက် (ဆရာစံရပ်ကွက်), Yangon 11201"
   },
   {
    "id": "osm-node-2953934677",
@@ -1646,7 +1770,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.8230013,
    "lng": 96.157989,
-   "website": ""
+   "website": "",
+   "addr": "Aye Yeik Thar 1 Street, အဇစ်ကုန်းရပ်ကွက် (ဆရာစံရပ်ကွက်), Yangon 11201"
   },
   {
    "id": "osm-node-2959453014",
@@ -1659,7 +1784,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 16.835472,
    "lng": 96.197492,
-   "website": "http://motherhomemotel.com/"
+   "website": "http://motherhomemotel.com/",
+   "addr": "လေးထောင့်ကန်လမ်း, မေခအိမ်ယာ, ဆ/ခ-ရပ်ကွက်, Yangon 11071"
   },
   {
    "id": "osm-node-1002631706",
@@ -1672,7 +1798,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9173377,
    "lng": 114.9137291,
-   "website": ""
+   "website": "",
+   "addr": "Lebuhraya Tungku, Pangkalan Gadong, Daerah Brunei-Muara, Bandar Seri Begawan BE3719"
   },
   {
    "id": "osm-node-1012286528",
@@ -1685,7 +1812,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9053931,
    "lng": 114.9175715,
-   "website": ""
+   "website": "",
+   "addr": "Simpang 137, Pangkalan Gadong, Daerah Brunei-Muara, Bandar Seri Begawan BE4119"
   },
   {
    "id": "osm-node-1694584462",
@@ -1698,7 +1826,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.907437,
    "lng": 114.9156984,
-   "website": ""
+   "website": "",
+   "addr": "Simpang 137, Pangkalan Gadong, Daerah Brunei-Muara, Bandar Seri Begawan BE4119"
   },
   {
    "id": "osm-node-2077177545",
@@ -1711,7 +1840,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.8954733,
    "lng": 114.9415107,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Tasek, Tasek Lama, Saba, Bandar Seri Begawan BS8611"
   },
   {
    "id": "osm-node-3354310654",
@@ -1724,7 +1854,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.939476,
    "lng": 114.9400406,
-   "website": ""
+   "website": "",
+   "addr": "Simpang 13-41, Jaya Setia, Daerah Brunei-Muara, Bandar Seri Begawan BB2713"
   },
   {
    "id": "osm-node-3354315754",
@@ -1737,7 +1868,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9299989,
    "lng": 114.9499969,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Stadium, Anggerek Desa, Daerah Brunei-Muara, Bandar Seri Begawan BB3713"
   },
   {
    "id": "osm-node-3354663325",
@@ -1750,7 +1882,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9075818,
    "lng": 114.9154358,
-   "website": ""
+   "website": "",
+   "addr": "Simpang 137, Pangkalan Gadong, Daerah Brunei-Muara, Bandar Seri Begawan BE3519"
   },
   {
    "id": "osm-node-4210218506",
@@ -1763,7 +1896,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.8880929,
    "lng": 114.944209,
-   "website": ""
+   "website": "",
+   "addr": "41 Jalan Cator, Pusat Bandar, Saba, Bandar Seri Begawan BS8811"
   },
   {
    "id": "osm-node-4210218507",
@@ -1776,7 +1910,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.8888807,
    "lng": 114.9440143,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Pemancha, Pusat Bandar, Saba, Bandar Seri Begawan BS8611"
   },
   {
    "id": "osm-node-4292119990",
@@ -1789,7 +1924,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.875091,
    "lng": 114.955239,
-   "website": "http://apekutamahotel.com"
+   "website": "http://apekutamahotel.com",
+   "addr": "229 Simpang 231, Pintu Malim, Bandar Seri Begawan BD1317"
   },
   {
    "id": "osm-node-4727915522",
@@ -1802,7 +1938,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9000557,
    "lng": 114.9023339,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Gadong, Daerah Brunei-Muara, Mata-Mata, Bandar Seri Begawan BE1718"
   },
   {
    "id": "osm-node-5010593771",
@@ -1815,7 +1952,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.8914783,
    "lng": 114.9458783,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Kampong Kianggeh, Daerah Brunei-Muara, Saba, Bandar Seri Begawan BS8610"
   },
   {
    "id": "osm-node-5098974289",
@@ -1828,7 +1966,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.9006606,
    "lng": 114.9289408,
-   "website": ""
+   "website": "",
+   "addr": "Simpang 88, Anggerek Desa, Pulaie, Bandar Seri Begawan BB4313"
   },
   {
    "id": "osm-node-5471058065",
@@ -1841,7 +1980,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": 4.8992149,
    "lng": 114.9292315,
-   "website": ""
+   "website": "",
+   "addr": "Jalan Jame 'Asr, Daerah Brunei-Muara, Kiulap, Bandar Seri Begawan BE1518"
   },
   {
    "id": "osm-node-503791935",
@@ -1854,7 +1994,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5536276,
    "lng": 125.5771779,
-   "website": ""
+   "website": "",
+   "addr": "Avenida Marginal, Soslodade, Dili"
   },
   {
    "id": "osm-node-503791939",
@@ -1867,7 +2008,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.56252,
    "lng": 125.60633,
-   "website": ""
+   "website": "",
+   "addr": "Avenida de Becora, Ailoklaran, Dili"
   },
   {
    "id": "osm-node-503791946",
@@ -1880,7 +2022,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.55209,
    "lng": 125.58554,
-   "website": ""
+   "website": "",
+   "addr": "Rua 30 de Agosto, Lecidere 0602, Dili"
   },
   {
    "id": "osm-node-503791949",
@@ -1893,7 +2036,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.56025,
    "lng": 125.55867,
-   "website": ""
+   "website": "",
+   "addr": "Avenida de Hudi-Laran, Bairo Pite, Dili"
   },
   {
    "id": "osm-node-503791953",
@@ -1906,7 +2050,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.55656,
    "lng": 125.58802,
-   "website": ""
+   "website": "",
+   "addr": "Avenida Liberdade de Imprensa, Masau de Baixo, Dili"
   },
   {
    "id": "osm-node-503791965",
@@ -1919,7 +2064,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.55255,
    "lng": 125.58255,
-   "website": ""
+   "website": "",
+   "addr": "Rua 30 de Agosto, Grilos, Dili"
   },
   {
    "id": "osm-node-671151378",
@@ -1932,7 +2078,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5524225,
    "lng": 125.5843839,
-   "website": ""
+   "website": "",
+   "addr": "Rua 30 de Agosto, Grilos, Dili"
   },
   {
    "id": "osm-node-671151379",
@@ -1945,7 +2092,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5524668,
    "lng": 125.5842156,
-   "website": ""
+   "website": "",
+   "addr": "Rua 30 de Agosto, Grilos, Dili"
   },
   {
    "id": "osm-node-3784191502",
@@ -1958,7 +2106,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5490407,
    "lng": 125.5880158,
-   "website": ""
+   "website": "",
+   "addr": "Rua de Lecidere, Bairro Ledidere, Dili"
   },
   {
    "id": "osm-node-3785721951",
@@ -1971,7 +2120,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5550673,
    "lng": 125.5483571,
-   "website": ""
+   "website": "",
+   "addr": "Rua de Ai Mutin, Fomento, Dili"
   },
   {
    "id": "osm-node-4359365334",
@@ -1984,7 +2134,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5483579,
    "lng": 125.5587787,
-   "website": ""
+   "website": "",
+   "addr": "Avenida de Portugal, Karketu, Dili"
   },
   {
    "id": "osm-node-4370964528",
@@ -1997,7 +2148,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5557112,
    "lng": 125.5500321,
-   "website": ""
+   "website": "",
+   "addr": "Avenida Nicolau Lobato, Fomento, Dili"
   },
   {
    "id": "osm-node-7743963430",
@@ -2010,7 +2162,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5520088,
    "lng": 125.5587067,
-   "website": "https://www.palmspringshoteldili.com/"
+   "website": "https://www.palmspringshoteldili.com/",
+   "addr": "Rua De Manu Tafui, Moro, Dili"
   },
   {
    "id": "osm-node-9220573679",
@@ -2023,7 +2176,8 @@ window.NAVORA_SYNC = {
    "src": "osm",
    "lat": -8.5392071,
    "lng": 125.5366811,
-   "website": ""
+   "website": "",
+   "addr": "Avenida Praia dos Coqueiros, Faularan, Dili"
   }
  ],
  "culture": {
@@ -2583,7 +2737,7 @@ window.NAVORA_SYNC = {
     "year": 2024
    },
    "internetUsers": {
-    "value": 98.0,
+    "value": 98,
     "year": 2024
    },
    "touristArrivals": {
@@ -2627,7 +2781,7 @@ window.NAVORA_SYNC = {
     "year": 2025
    },
    "gdpPerCapita": {
-    "value": 98814.0,
+    "value": 98814,
     "year": 2025
    },
    "lifeExpectancy": {
@@ -2675,7 +2829,7 @@ window.NAVORA_SYNC = {
     "year": 2025
    },
    "gdpPerCapita": {
-    "value": 1341.0,
+    "value": 1341,
     "year": 2025
    },
    "lifeExpectancy": {
@@ -2683,7 +2837,7 @@ window.NAVORA_SYNC = {
     "year": 2024
    },
    "internetUsers": {
-    "value": 35.0,
+    "value": 35,
     "year": 2021
    }
   },
@@ -2697,7 +2851,7 @@ window.NAVORA_SYNC = {
     "year": 2025
    },
    "gdpPerCapita": {
-    "value": 5066.0,
+    "value": 5066,
     "year": 2025
    },
    "lifeExpectancy": {
@@ -3873,7 +4027,7 @@ window.NAVORA_SYNC = {
    "tmin": 25.1,
    "sunrise": "2026-12-14T23:33:17+00:00",
    "sunset": "2026-12-15T10:52:40+00:00",
-   "offset": 7.0,
+   "offset": 7,
    "timezone": "Asia/Bangkok",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -3887,10 +4041,10 @@ window.NAVORA_SYNC = {
    "rain": 35,
    "rainToday": 100,
    "tmax": 31.8,
-   "tmin": 25.0,
+   "tmin": 25,
    "sunrise": "2026-12-14T21:55:18+00:00",
    "sunset": "2026-12-15T10:32:51+00:00",
-   "offset": 8.0,
+   "offset": 8,
    "timezone": "Asia/Makassar",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -3907,7 +4061,7 @@ window.NAVORA_SYNC = {
    "tmin": 24.1,
    "sunrise": "2026-12-14T23:09:54+00:00",
    "sunset": "2026-12-15T11:06:32+00:00",
-   "offset": 8.0,
+   "offset": 8,
    "timezone": "Asia/Kuala_Lumpur",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -3924,7 +4078,7 @@ window.NAVORA_SYNC = {
    "tmin": 25.8,
    "sunrise": "2026-12-14T22:58:04+00:00",
    "sunset": "2026-12-15T11:01:04+00:00",
-   "offset": 8.0,
+   "offset": 8,
    "timezone": "Asia/Singapore",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -3933,21 +4087,21 @@ window.NAVORA_SYNC = {
    "temp": 27.4,
    "feels": 32.1,
    "hum": 73,
-   "wind": 2.0,
+   "wind": 2,
    "code": 1,
    "rain": 2,
    "rainToday": 59,
-   "tmax": 33.0,
-   "tmin": 25.0,
+   "tmax": 33,
+   "tmin": 25,
    "sunrise": "2026-12-14T22:12:53+00:00",
    "sunset": "2026-12-15T09:29:11+00:00",
-   "offset": 8.0,
+   "offset": 8,
    "timezone": "Asia/Manila",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "vietnam": {
-   "temp": 28.0,
+   "temp": 28,
    "feels": 32.6,
    "hum": 76,
    "wind": 6.7,
@@ -3958,7 +4112,7 @@ window.NAVORA_SYNC = {
    "tmin": 25.9,
    "sunrise": "2026-12-14T23:03:09+00:00",
    "sunset": "2026-12-15T10:33:11+00:00",
-   "offset": 7.0,
+   "offset": 7,
    "timezone": "Asia/Ho_Chi_Minh",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -3967,24 +4121,24 @@ window.NAVORA_SYNC = {
    "temp": 26.3,
    "feels": 30.8,
    "hum": 79,
-   "wind": 4.0,
+   "wind": 4,
    "code": 2,
    "rain": 0,
    "rainToday": 2,
    "tmax": 32.8,
-   "tmin": 25.0,
+   "tmin": 25,
    "sunrise": "2026-12-14T23:19:08+00:00",
    "sunset": "2026-12-15T10:39:56+00:00",
-   "offset": 7.0,
+   "offset": 7,
    "timezone": "Asia/Phnom_Penh",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "laos": {
-   "temp": 23.0,
+   "temp": 23,
    "feels": 27.1,
    "hum": 87,
-   "wind": 1.0,
+   "wind": 1,
    "code": 0,
    "rain": 0,
    "rainToday": 36,
@@ -3992,7 +4146,7 @@ window.NAVORA_SYNC = {
    "tmin": 20.4,
    "sunrise": "2026-12-14T23:38:13+00:00",
    "sunset": "2026-12-15T10:34:37+00:00",
-   "offset": 7.0,
+   "offset": 7,
    "timezone": "Asia/Vientiane",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -4026,13 +4180,13 @@ window.NAVORA_SYNC = {
    "tmin": 26.1,
    "sunrise": "2026-12-14T22:19:54+00:00",
    "sunset": "2026-12-15T10:10:30+00:00",
-   "offset": 8.0,
+   "offset": 8,
    "timezone": "Asia/Brunei",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "timorleste": {
-   "temp": 27.0,
+   "temp": 27,
    "feels": 34.4,
    "hum": 96,
    "wind": 1.5,
@@ -4040,10 +4194,10 @@ window.NAVORA_SYNC = {
    "rain": 6,
    "rainToday": 40,
    "tmax": 31.4,
-   "tmin": 26.0,
+   "tmin": 26,
    "sunrise": "2026-12-14T21:14:06+00:00",
    "sunset": "2026-12-15T09:51:19+00:00",
-   "offset": 9.0,
+   "offset": 9,
    "timezone": "Asia/Dili",
    "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
@@ -4053,7 +4207,7 @@ window.NAVORA_SYNC = {
   "thailand": {
    "iana": "Asia/Bangkok",
    "iso2": "TH",
-   "offsetHours": 7.0,
+   "offsetHours": 7,
    "abbr": "+07",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4061,7 +4215,7 @@ window.NAVORA_SYNC = {
   "indonesia": {
    "iana": "Asia/Makassar",
    "iso2": "ID",
-   "offsetHours": 8.0,
+   "offsetHours": 8,
    "abbr": "WITA",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4069,7 +4223,7 @@ window.NAVORA_SYNC = {
   "vietnam": {
    "iana": "Asia/Ho_Chi_Minh",
    "iso2": "VN",
-   "offsetHours": 7.0,
+   "offsetHours": 7,
    "abbr": "+07",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4077,7 +4231,7 @@ window.NAVORA_SYNC = {
   "malaysia": {
    "iana": "Asia/Kuala_Lumpur",
    "iso2": "MY",
-   "offsetHours": 8.0,
+   "offsetHours": 8,
    "abbr": "+08",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4085,7 +4239,7 @@ window.NAVORA_SYNC = {
   "singapura": {
    "iana": "Asia/Singapore",
    "iso2": "SG",
-   "offsetHours": 8.0,
+   "offsetHours": 8,
    "abbr": "+08",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4093,7 +4247,7 @@ window.NAVORA_SYNC = {
   "filipina": {
    "iana": "Asia/Manila",
    "iso2": "PH",
-   "offsetHours": 8.0,
+   "offsetHours": 8,
    "abbr": "PST",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4101,7 +4255,7 @@ window.NAVORA_SYNC = {
   "kamboja": {
    "iana": "Asia/Phnom_Penh",
    "iso2": "KH",
-   "offsetHours": 7.0,
+   "offsetHours": 7,
    "abbr": "+07",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4109,7 +4263,7 @@ window.NAVORA_SYNC = {
   "laos": {
    "iana": "Asia/Vientiane",
    "iso2": "LA",
-   "offsetHours": 7.0,
+   "offsetHours": 7,
    "abbr": "+07",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4125,7 +4279,7 @@ window.NAVORA_SYNC = {
   "brunei": {
    "iana": "Asia/Brunei",
    "iso2": "BN",
-   "offsetHours": 8.0,
+   "offsetHours": 8,
    "abbr": "+08",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"
@@ -4133,7 +4287,7 @@ window.NAVORA_SYNC = {
   "timorleste": {
    "iana": "Asia/Dili",
    "iso2": "TL",
-   "offsetHours": 9.0,
+   "offsetHours": 9,
    "abbr": "+09",
    "dst": false,
    "at": "2026-12-15T15:04:15Z"

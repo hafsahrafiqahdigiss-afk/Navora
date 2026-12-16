@@ -1300,12 +1300,17 @@ img{display:block}
 .hotel-card__top{display:flex;align-items:flex-start;gap:10px}
 .hotel-card__top h4{flex:1}
 .hotel-tier{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:var(--cream-2);color:var(--teal-deep)}
+.wz-card__loc{font-size:12.5px;line-height:1.55;background:var(--teal-soft);border-radius:12px;padding:9px 11px;margin:0 0 8px;color:var(--ink)}
+.wz-card__loc b{color:var(--teal-deep)}
+.wz-card__coord{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .film-tier--mewah{background:#f6e8c8;color:#7a5b12}
 .film-tier--sedang{background:var(--teal-soft);color:var(--teal-deep)}
 .film-tier--hemat{background:#e6f0e8;color:#2c5f3a}
 @media(min-width:640px){.dep-controls{grid-template-columns:1fr 1fr}.hotel-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:980px){.hotel-grid{grid-template-columns:1fr 1fr 1fr}}
 .app.dark .dep-table{background:#1a2725}
+.app.dark .wz-card__loc{background:#16211f;color:#d8e6e2}
+.app.dark .wz-card__coord{color:#9db8b4}
 .app.dark .dep-table th{background:#223330;color:#9db8b4}
 .app.dark .dep-table td{border-bottom-color:rgba(255,255,255,.08)}
 .app.dark .dep-select,.app.dark .dep-search{background:#1c2b29;border-color:rgba(255,255,255,.1);color:#eae5db}

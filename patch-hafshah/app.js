@@ -147,7 +147,7 @@ const I18N = {
     'hotels.allCountries': 'Semua negara', 'hotels.searchPh': 'Cari hotel atau kota...',
     'hotels.count': 'hotel', 'hotels.noResults': 'Tidak ada hotel yang cocok. Coba kata lain.',
     'hotels.tier.mewah': 'Mewah', 'hotels.tier.sedang': 'Sedang', 'hotels.tier.hemat': 'Hemat',
-    'hotels.amenities': 'Fasilitas', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Chat hotel belum tersedia. Coba lagi nanti.',
+    'hotels.amenities': 'Fasilitas', 'hotels.location': 'Lokasi', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Chat hotel belum tersedia. Coba lagi nanti.',
     'hotels.note': 'Tekan Chat Hotel untuk chat langsung dengan admin hotel/penginapan ini di dalam NAVORA. Tidak membuka Traveloka atau situs luar lain.',
     'hotels.adminUrl': 'URL link pesan hotel (berlaku untuk semua hotel)', 'hotels.adminLabel': 'Nama singkat (opsional)',
     'hotels.adminSave': 'Simpan Link Hotel', 'hotels.adminClear': 'Hapus Link Hotel', 'hotels.saved': 'Link hotel disimpan', 'hotels.cleared': 'Link hotel dihapus',
@@ -382,7 +382,7 @@ const I18N = {
     'hotels.allCountries': 'All countries', 'hotels.searchPh': 'Search hotel or city...',
     'hotels.count': 'hotels', 'hotels.noResults': 'No matching hotel. Try other words.',
     'hotels.tier.mewah': 'Luxury', 'hotels.tier.sedang': 'Mid-range', 'hotels.tier.hemat': 'Budget',
-    'hotels.amenities': 'Amenities', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Hotel chat is not available yet. Please try again later.',
+    'hotels.amenities': 'Amenities', 'hotels.location': 'Location', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Hotel chat is not available yet. Please try again later.',
     'hotels.note': 'Tap Chat Hotel to message this hotel admin directly inside NAVORA. Traveloka and other outside sites are not opened.',
     'hotels.adminUrl': 'Hotel booking link URL (applies to all hotels)', 'hotels.adminLabel': 'Short name (optional)',
     'hotels.adminSave': 'Save Hotel Link', 'hotels.adminClear': 'Clear Hotel Link', 'hotels.saved': 'Hotel link saved', 'hotels.cleared': 'Hotel link cleared',
@@ -1376,7 +1376,7 @@ function initMap() {
     return;
   }
   map = L.map('map', {
-    center: [6, 108], zoom: 4,
+    center: [6, 108], zoom: 4, minZoom: 3, maxZoom: 11,
     zoomControl: false, attributionControl: true, zoomSnap: .25,
     scrollWheelZoom: false, tap: true,
   });
@@ -1423,17 +1423,21 @@ function selectCountry(key) {
   }
 }
 
-/* Negara yang wilayahnya lebar tetap diberi zoom minimum agar peta benar-benar mendekat. */
-const MAP_MIN_ZOOM = { indonesia: 4, thailand: 4.5, vietnam: 4.5, myanmar: 4.25 };
+/* Zoom minimum tiap negara dibuat besar agar peta langsung mendekat ke wilayah negara itu. */
+const MAP_MIN_ZOOM = {
+  indonesia: 5.25, thailand: 6, vietnam: 6, malaysia: 5.5, singapura: 11,
+  filipina: 5.75, kamboja: 6.5, laos: 6, myanmar: 5.5, brunei: 10, timorleste: 8.5,
+};
+const MAP_MAX_ZOOM = 11;
 
 function zoomToCountry(key) {
   const b = MAP_BOUNDS[key];
   if (!map || !b) return;
   if (state.tab !== 'peta') { setTimeout(() => zoomToCountry(key), 120); return; }
   const bounds = L.latLngBounds([[b[0], b[1]], [b[2], b[3]]]);
-  const fit = map.getBoundsZoom(bounds, false, L.point(12, 12));
-  const minZoom = MAP_MIN_ZOOM[key] || 4.5;
-  const zoom = Math.min(Math.max(fit, minZoom), 9);
+  const fit = map.getBoundsZoom(bounds, false, L.point(8, 8));
+  const minZoom = MAP_MIN_ZOOM[key] || 6;
+  const zoom = Math.min(Math.max(fit, minZoom), MAP_MAX_ZOOM);
   map.flyTo(bounds.getCenter(), zoom, { duration: .9 });
 }
 
@@ -4749,16 +4753,40 @@ function allHotels() {
   st.added.forEach(push);
   return out;
 }
+function cleanHotelAddr(s) {
+  return String(s || '').replace(/\s+/g, ' ').replace(/[\s.,;]+$/, '').trim();
+}
+function hotelAddr(h) {
+  const own = cleanHotelAddr(h.addr);
+  if (own) return own;
+  const m = String(h.desc || '').match(/Alamat:\s*(.+)$/i);
+  if (m) return cleanHotelAddr(m[1]);
+  return cleanHotelAddr(h.city);
+}
+function hotelDesc(h) {
+  return String(h.desc || '').replace(/\s*Alamat:\s*.+$/i, '').trim();
+}
+function hotelCoord(h) {
+  if (typeof h.lat !== 'number' || typeof h.lng !== 'number' || !isFinite(h.lat) || !isFinite(h.lng)) return '';
+  return h.lat.toFixed(5) + ', ' + h.lng.toFixed(5);
+}
 function hotelCardHtml(h) {
   const c = COUNTRIES[h.country] || {};
   const { cfg } = hotelLinkConfig();
   const pid = 'hotel:' + h.id;
   const photo = photoFrameHtml(pid, h.name, 'place');
   const osmTag = h.src === 'osm' ? ' <span class="hotel-src">OpenStreetMap</span>' : '';
+  const addr = hotelAddr(h);
+  const countryName = cname(c) || h.country;
+  const hasCountry = !!countryName && addr.toLowerCase().includes(countryName.toLowerCase());
+  const fullLoc = addr ? (hasCountry || !countryName ? addr : addr + ', ' + countryName) : countryName;
+  const coord = hotelCoord(h);
+  const desc = hotelDesc(h);
   return '<article class="wz-card hotel-card">' + photo +
     '<div class="wz-card__body"><div class="hotel-card__top"><h4>' + esc(h.name) + '</h4><span class="hotel-tier film-tier--' + esc(h.tier) + '">' + esc(t('hotels.tier.' + h.tier)) + '</span></div>' +
-    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + osmTag + '</p>' +
-    '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
+    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + countryName + ' · ' + h.city) + osmTag + '</p>' +
+    (fullLoc ? '<p class="wz-card__loc"><b>' + esc(t('hotels.location')) + ':</b> ' + esc(fullLoc) + (coord ? '<small class="wz-card__coord">' + esc(coord) + '</small>' : '') + '</p>' : '') +
+    (desc ? '<p class="wz-card__desc">' + esc(desc) + '</p>' : '') +
     '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
     '<button type="button" class="btn btn--teal wz-save" style="display:flex" data-hotel-chat="' + esc(h.id) + '">' + esc(t('hotels.book')) + '</button></div></article>';
 }
@@ -4778,7 +4806,7 @@ function renderHotels() {
     if (hotelSel.country && h.country !== hotelSel.country) return false;
     if (!q) return true;
     const c = COUNTRIES[h.country];
-    return (h.name + ' ' + h.city + ' ' + h.country + ' ' + (c ? cname(c) : '')).toLowerCase().includes(q);
+    return (h.name + ' ' + h.city + ' ' + h.country + ' ' + (c ? cname(c) : '') + ' ' + hotelAddr(h)).toLowerCase().includes(q);
   });
   if (count) count.textContent = list.length + ' ' + t('hotels.count');
   if (empty) { empty.hidden = list.length > 0; empty.textContent = t('hotels.noResults'); }
@@ -5001,6 +5029,7 @@ function admOpenHotelForm(h) {
   $('#aHotelCountry').value = h ? h.country : (hotelSel.country || 'indonesia');
   $('#aHotelTier').value = h && ['mewah', 'sedang', 'hemat'].includes(h.tier) ? h.tier : 'sedang';
   $('#aHotelDesc').value = h ? (h.desc || '') : '';
+  const addrInp = $('#aHotelAddr'); if (addrInp) addrInp.value = h ? (hotelAddr(h) || '') : '';
   $('#aHotelAmen').value = h ? (h.amen || '') : '';
   $('#aHotelWa').value = h ? (h.wa || '') : '';
   try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
@@ -5116,6 +5145,7 @@ if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
     country: $('#aHotelCountry').value || 'indonesia',
     tier: ['mewah', 'sedang', 'hemat'].includes($('#aHotelTier').value) ? $('#aHotelTier').value : 'sedang',
     desc: $('#aHotelDesc').value.trim(),
+    addr: $('#aHotelAddr') ? $('#aHotelAddr').value.trim() : '',
     amen: $('#aHotelAmen').value.trim(),
     wa: $('#aHotelWa').value.trim()
   };
